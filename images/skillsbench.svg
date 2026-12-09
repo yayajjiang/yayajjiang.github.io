@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" width="640" height="360">
+  <defs>
+    <linearGradient id="sbBg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#1e1b4b"/>
+    </linearGradient>
+    <linearGradient id="sbAccent" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#38bdf8"/>
+      <stop offset="100%" stop-color="#818cf8"/>
+    </linearGradient>
+  </defs>
+  <rect width="640" height="360" rx="18" fill="url(#sbBg)"/>
+  <rect x="10" y="10" width="620" height="340" rx="14" fill="none" stroke="#334155" stroke-width="1.5"/>
+
+  <rect x="28" y="26" width="132" height="28" rx="14" fill="#1e293b" stroke="#38bdf8"/>
+  <text x="94" y="45" text-anchor="middle" font-family="Inter, sans-serif" font-size="12" font-weight="700" fill="#38bdf8">Agent Benchmark</text>
+
+  <text x="28" y="92" font-family="Inter, -apple-system, sans-serif" font-size="30" font-weight="800" fill="#f8fafc">SkillsBench</text>
+  <text x="28" y="118" font-family="Inter, sans-serif" font-size="14" fill="#94a3b8">Benchmarking Modular Agent Skills in Containerized Tasks</text>
+
+  <!-- Skill Card -->
+  <rect x="28" y="144" width="260" height="176" rx="14" fill="#1e293b" stroke="#475569"/>
+  <text x="48" y="174" font-family="monospace" font-size="14" font-weight="700" fill="#a5b4fc">📦 /skills/SKILL.md</text>
+  <rect x="48" y="190" width="220" height="28" rx="6" fill="#0f172a"/>
+  <text x="60" y="209" font-family="monospace" font-size="12" fill="#38bdf8">+ Procedural Workflows</text>
+  <rect x="48" y="226" width="220" height="28" rx="6" fill="#0f172a"/>
+  <text x="60" y="245" font-family="monospace" font-size="12" fill="#34d399">+ Verification Scripts</text>
+  <rect x="48" y="262" width="220" height="28" rx="6" fill="#0f172a"/>
+  <text x="60" y="281" font-family="monospace" font-size="12" fill="#f472b6">+ Docker / Modal Harness</text>
+
+  <!-- Right: Pass Rate Gain -->
+  <rect x="312" y="144" width="300" height="176" rx="14" fill="#1e293b" stroke="#475569"/>
+  <text x="462" y="174" text-anchor="middle" font-family="Inter, sans-serif" font-size="14" font-weight="700" fill="#e2e8f0">Agent Pass Rate Impact</text>
+
+  <text x="334" y="212" font-family="Inter, sans-serif" font-size="12" fill="#94a3b8">No Skill</text>
+  <rect x="404" y="198" width="108" height="20" rx="5" fill="#475569"/>
+
+  <text x="334" y="250" font-family="Inter, sans-serif" font-size="12" font-weight="700" fill="#38bdf8">+ Curated</text>
+  <rect x="404" y="236" width="182" height="20" rx="5" fill="url(#sbAccent)"/>
+
+  <rect x="334" y="274" width="256" height="30" rx="8" fill="#0f172a"/>
+  <text x="462" y="294" text-anchor="middle" font-family="Inter, sans-serif" font-size="13" font-weight="700" fill="#34d399">+16.2% Avg Task Pass Rate</text>
+</svg>

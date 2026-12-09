@@ -1,0 +1,103 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 440" width="960" height="440">
+  <defs>
+    <linearGradient id="bg2" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f8fafc"/>
+      <stop offset="100%" stop-color="#ecfeff"/>
+    </linearGradient>
+    <linearGradient id="tealGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0284c7"/>
+      <stop offset="100%" stop-color="#0d9488"/>
+    </linearGradient>
+    <linearGradient id="emeraldGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#10b981"/>
+      <stop offset="100%" stop-color="#059669"/>
+    </linearGradient>
+    <filter id="cardShadow" x="-5%" y="-5%" width="110%" height="115%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#0f172a" flood-opacity="0.08"/>
+    </filter>
+  </defs>
+
+  <rect width="960" height="440" rx="18" fill="url(#bg2)"/>
+  <rect x="8" y="8" width="944" height="424" rx="14" fill="none" stroke="#bae6fd" stroke-width="1.5"/>
+
+  <!-- Header -->
+  <text x="36" y="46" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="20" font-weight="700" fill="#0f172a">Better Plans, Better Outcomes: Data-Driven Student Planning</text>
+  <rect x="752" y="23" width="172" height="30" rx="15" fill="#e0f2fe"/>
+  <text x="838" y="43" text-anchor="middle" font-family="Inter, -apple-system, sans-serif" font-size="13" font-weight="700" fill="#0369a1">SIGCSE TS 2027</text>
+
+  <!-- Card 1: Historical Cohort Data -->
+  <g filter="url(#cardShadow)">
+    <rect x="36" y="76" width="268" height="324" rx="14" fill="#ffffff" stroke="#e2e8f0"/>
+  </g>
+  <text x="170" y="108" text-anchor="middle" font-family="Inter, -apple-system, sans-serif" font-size="15" font-weight="700" fill="#0f172a">1. Historical Cohort Data</text>
+  <text x="170" y="128" text-anchor="middle" font-family="Inter, -apple-system, sans-serif" font-size="12" fill="#64748b">Past Effort &amp; Difficulty Benchmarks</text>
+
+  <!-- Distribution Curve Illustration -->
+  <g transform="translate(62, 152)">
+    <rect x="0" y="0" width="216" height="122" rx="10" fill="#f8fafc" stroke="#e2e8f0"/>
+    <path d="M 16 100 Q 58 96, 84 52 T 134 38 T 200 100" fill="#bae6fd" fill-opacity="0.55" stroke="#0284c7" stroke-width="2.5"/>
+    <line x1="112" y1="24" x2="112" y2="100" stroke="#0f766e" stroke-width="2" stroke-dasharray="4 3"/>
+    <text x="116" y="34" font-family="Inter, sans-serif" font-size="11" font-weight="700" fill="#0f766e">Median: 8.5h</text>
+    <text x="108" y="115" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" fill="#64748b">Assignment Time Distribution</text>
+  </g>
+
+  <rect x="62" y="292" width="216" height="38" rx="9" fill="#f0f9ff"/>
+  <text x="170" y="316" text-anchor="middle" font-family="Inter, sans-serif" font-size="12.5" font-weight="600" fill="#0369a1">Task Previews + Difficulty Stats</text>
+
+  <rect x="62" y="342" width="216" height="38" rx="9" fill="#ecfdf5"/>
+  <text x="170" y="366" text-anchor="middle" font-family="Inter, sans-serif" font-size="12.5" font-weight="600" fill="#047857">Embedded in CompassX (CS2)</text>
+
+  <!-- Arrow 1 -->
+  <path d="M312 238 L344 238" stroke="#0284c7" stroke-width="3" stroke-linecap="round"/>
+  <polygon points="342,231 354,238 342,245" fill="#0284c7"/>
+
+  <!-- Card 2: Student Planning Workflow -->
+  <g filter="url(#cardShadow)">
+    <rect x="360" y="76" width="276" height="324" rx="14" fill="#ffffff" stroke="#e2e8f0"/>
+  </g>
+  <text x="498" y="108" text-anchor="middle" font-family="Inter, -apple-system, sans-serif" font-size="15" font-weight="700" fill="#0f172a">2. Self-Regulated Planning</text>
+  <text x="498" y="128" text-anchor="middle" font-family="Inter, -apple-system, sans-serif" font-size="12" fill="#64748b">252 Students · 5 Programming Labs</text>
+
+  <rect x="386" y="152" width="224" height="58" rx="12" fill="url(#tealGrad)"/>
+  <text x="498" y="177" text-anchor="middle" font-family="Inter, sans-serif" font-size="13.5" font-weight="700" fill="#ffffff">Realistic Milestone Plans</text>
+  <text x="498" y="196" text-anchor="middle" font-family="Inter, sans-serif" font-size="11.5" fill="#e0f2fe">Conservative &amp; Executable Schedules</text>
+
+  <path d="M498 216 L498 236" stroke="#0284c7" stroke-width="2.5"/>
+  <polygon points="492,234 498,244 504,234" fill="#0284c7"/>
+
+  <rect x="386" y="248" width="224" height="58" rx="12" fill="#f0fdfa" stroke="#2dd4bf" stroke-width="1.5"/>
+  <text x="498" y="273" text-anchor="middle" font-family="Inter, sans-serif" font-size="13.5" font-weight="700" fill="#0f766e">Higher Plan Adherence</text>
+  <text x="498" y="292" text-anchor="middle" font-family="Inter, sans-serif" font-size="11.5" fill="#115e59">Consistent Progress Across Deadlines</text>
+
+  <rect x="386" y="342" width="224" height="38" rx="9" fill="#fefce8"/>
+  <text x="498" y="366" text-anchor="middle" font-family="Inter, sans-serif" font-size="12.5" font-weight="600" fill="#a16207">Lower Stress &amp; Workload Anxiety</text>
+
+  <!-- Arrow 2 -->
+  <path d="M644 238 L676 238" stroke="#0284c7" stroke-width="3" stroke-linecap="round"/>
+  <polygon points="674,231 686,238 674,245" fill="#0284c7"/>
+
+  <!-- Card 3: Learning Outcomes -->
+  <g filter="url(#cardShadow)">
+    <rect x="692" y="76" width="232" height="324" rx="14" fill="#ffffff" stroke="#e2e8f0"/>
+  </g>
+  <text x="808" y="108" text-anchor="middle" font-family="Inter, -apple-system, sans-serif" font-size="15" font-weight="700" fill="#0f172a">3. Academic Outcomes</text>
+  <text x="808" y="128" text-anchor="middle" font-family="Inter, -apple-system, sans-serif" font-size="12" fill="#64748b">Assignments &amp; Exam Gains</text>
+
+  <!-- Outcome Metrics -->
+  <g transform="translate(716, 154)">
+    <rect x="0" y="0" width="184" height="54" rx="10" fill="#f0fdf4" stroke="#86efac"/>
+    <text x="92" y="23" text-anchor="middle" font-family="Inter, sans-serif" font-size="14" font-weight="800" fill="#15803d">↑ Plan Adherence</text>
+    <text x="92" y="42" text-anchor="middle" font-family="Inter, sans-serif" font-size="11.5" fill="#166534">Significant Completion Boost</text>
+
+    <rect x="0" y="66" width="184" height="54" rx="10" fill="#eff6ff" stroke="#93c5fd"/>
+    <text x="92" y="89" text-anchor="middle" font-family="Inter, sans-serif" font-size="14" font-weight="800" fill="#1d4ed8">↑ Assignment Scores</text>
+    <text x="92" y="108" text-anchor="middle" font-family="Inter, sans-serif" font-size="11.5" fill="#1e40af">Higher Code Quality &amp; Grades</text>
+
+    <rect x="0" y="132" width="184" height="54" rx="10" fill="#f5f3ff" stroke="#c4b5fd"/>
+    <text x="92" y="155" text-anchor="middle" font-family="Inter, sans-serif" font-size="14" font-weight="800" fill="#6d28d9">↑ Exam Performance</text>
+    <text x="92" y="174" text-anchor="middle" font-family="Inter, sans-serif" font-size="11.5" fill="#5b21b6">Stronger Concept Retention</text>
+  </g>
+
+  <rect x="716" y="352" width="184" height="30" rx="8" fill="#e0f2fe"/>
+  <text x="808" y="372" text-anchor="middle" font-family="Inter, sans-serif" font-size="12" font-weight="700" fill="#0369a1">Quant + Qual Validated</text>
+</svg>

@@ -1,5 +1,5 @@
-<!DOCTYPE HTML>
-<html>
+<!DOCTYPE html>
+<html lang="en">
   <head>
     <!-- Google analytics tag (gtag.js) -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-STGLQW4BJX"></script>
@@ -10,537 +10,1038 @@
       gtag('config', 'G-STGLQW4BJX');
     </script>
 
-    <!-- Title -->
-    <title>Yaya Jiang - UC San Diego</title>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=1000">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Yaya (Jinya Jiang) - AI Agents &amp; Machine Learning</title>
+    <meta name="description" content="Yaya (Jinya Jiang) — AI Researcher &amp; Engineer building AI Agents, Agent Skills &amp; Benchmarks (SkillsBench, SciTra, PaperTrace), and Efficient Multi-Agent LLM Systems. M.S. CS '26 @ UC San Diego." />
+    <meta property="og:title" content="Yaya (Jinya Jiang) - AI Agents &amp; Machine Learning" />
+    <meta property="og:description" content="AI Agents, Agent Skills &amp; Long-Horizon Benchmarks, Multi-Agent &amp; High-Throughput LLM Serving Systems. M.S. CS '26 @ UC San Diego." />
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content="images/profile.png" />
+    <meta name="twitter:card" content="summary" />
+    <link rel="icon" href="favicon.ico" />
 
-    <!-- Isotope JS -->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.1/jquery.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/jqueryui/1.13.2/jquery-ui.min.js"></script>
-    <script src="https://unpkg.com/isotope-layout@3/dist/isotope.pkgd.min.js"></script>
+    <!-- Prevent flash of wrong theme -->
+    <script>
+      (function() {
+        var savedTheme = localStorage.getItem('yaya-theme');
+        if (savedTheme === 'dark' || (!savedTheme && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+          document.documentElement.setAttribute('data-theme', 'dark');
+        }
+      })();
+    </script>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet" />
 
     <!-- Custom Style -->
-    <link rel="stylesheet" href="style.css">
-    <!-- use times new roman instead -->
-    <!-- Google Font -->
-    <!-- <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin> -->
-    <!-- <link href="https://fonts.googleapis.com/css2?family=Asap:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;1,100;1,200;1,300;1,400;1,500;1,600;1,700&display=swap" rel="stylesheet"> -->
-    <!-- <style>
-      @import url('https://fonts.googleapis.com/css2?family=Asap:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;1,100;1,200;1,300;1,400;1,500;1,600;1,700&display=swap');
-    </style> -->
+    <link rel="stylesheet" href="style.css" />
   </head>
 
-  <body id="body">
+  <body id="body" class="aurora-home">
+    <!-- Ambient Aurora Background & Interactive Spotlight -->
+    <div class="aurora-bg" aria-hidden="true">
+      <div class="aurora-orb orb-1"></div>
+      <div class="aurora-orb orb-2"></div>
+      <div class="aurora-orb orb-3"></div>
+    </div>
+    <div class="aurora-grid-overlay" aria-hidden="true"></div>
 
     <div id="main">
-      <div id="intro">
-        <div id="intro-text">
-          <h1>Yaya</h1>
-          <div id="more-contact" style="display: None">
-            <p class="grey_box"><a href="mailto:j9jiang@ucsd.edu">Email</a>: j9jiang [at] ucsd [dot] edu</p> 
-            <p class="grey_box"><a href="mailto:yayajinyajiang@gmail.com">Personal Email</a>: yayajinyajiang [at] gmail [dot] com</p> 
-            <p class="grey_box">9500 Gilman Dr, La Jolla, CA 92093</p> 
-            <br>
-          </div>
-          <p>
-            I'm Yaya (Jinya Jiang) <sup id="fnref1"><a href="#fn1" class="footnote-ref"><u>1</u></a></sup>, a first-year Master student in Machine Learning, Computer Science and Engineering at <a href="https://ucsd.edu/">University of California, San Diego(UCSD)</a>. 
-            Expected graduation time: June 2026.
-            <br>
-            <br>
-            <div id="more-bio" style="display: None">
-              <p>
-                I earned my BS in Computer Science at UCSD in 2024.
-                <br><br>
-                I have had the privilege of working with Prof. <a href="https://shangjingbo1226.github.io/">Jingbo Shang</a> 
-                as an research assistant in Shang Lab through the <a href="https://ersp.ucsd.edu/home">ERSP</a> program at UCSD, where I began my journey in machine learning. I have also worked with 
-                Prof. <a href="https://sites.google.com/ucsd.edu/alvarado/home">Chrsitine Alvarado</a> through ERSP Summer program at UCSD to explore computing education. 
-                <br><br>
-                <i>Last updated: May 2025.</i>
-                <br><br>
-              </p>
-            </div>
-            My research focuses on text classification, especially addressing the long tail of application domains: <a href="https://aclanthology.org/2024.emnlp-main.841/">open-world multi-label text classification with extremely weak supervision.</a>
-
-            </p>
-
-            <br>
-            I am also broadly interested in the various applications of AI, e.g. LLM Agents, and AI in education.
-            <br>
-            
-
-            <br>
-            <a href="javascript:toggle_bio()">Bio</a>&nbsp;&nbsp;&nbsp;&nbsp;
-            <a href="javascript:toggle_contact()">Contact</a>&nbsp;&nbsp;&nbsp;&nbsp;
-            <a href="https://github.com/yayajjiang">Github</a>&nbsp;&nbsp;&nbsp;&nbsp;
-            <a href="https://scholar.google.com/citations?hl=en&user=nPpqJiYAAAAJ">G. Scholar</a>&nbsp;&nbsp;&nbsp;&nbsp;
-            <a href="https://www.linkedin.com/in/jinya-jiang/">LinkedIn</a>&nbsp;&nbsp;&nbsp;&nbsp;
-            <!-- <a href="https://x.com/Williamiumli">Twitter</a>&nbsp;&nbsp;&nbsp;&nbsp; -->
-            <!-- <a href="https://growing-ai-like-a-child.github.io/">GrowAI</a> -->
-            <!-- <a href="https://williamium3000.github.io/myblog/">My Blog</a>&nbsp;&nbsp;&nbsp;&nbsp; -->
-            <br><br>
-          </p>
+      <!-- Floating Glass Navigation -->
+      <header class="top-nav">
+        <a href="#" class="nav-brand" onclick="selectFilter('.highlight'); return false;">
+          <span class="brand-dot"></span>
+          <span>Yaya Jiang</span>
+        </a>
+        <div class="nav-actions">
+          <a href="me/" class="about-me-pill duck-cursor">🐣 About Me 🐣</a>
+          <button id="theme-toggle" class="theme-toggle" onclick="toggleTheme()" aria-label="Toggle color theme" title="Switch Dark / Light Mode">
+            <span id="theme-icon">🌙</span>
+          </button>
         </div>
-        <div id="intro-image">
-          <img src="images/profile.png">
-          <div class="clustrmaps-container">
-            <script async src="//busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script>
-            <!-- <script type="text/javascript" id="clstr_globe" src="//clustrmaps.com/globe.js?d=pi_aBfz8hTCBS3WHemYOzgxUrTI0ZhA9NxrqTe8uKw4"></script> -->
-            <!-- <script type="text/javascript" id="mapmyvisitors" src="//mapmyvisitors.com/map.js?d=b6vMWZCDQfn4tRzodLA32LMcmHZigA7aKBFC-qT-fdo&cl=ffffff&w=a"></script> -->
-            <!-- <script type="text/javascript" id="mmvst_globe" src="//mapmyvisitors.com/globe.js?d=CoSab8uPsiHGg39goNOTRj06Fh8gaIAj-GIO8L1nrbY"></script> -->
-            <!-- <script type='text/javascript' id='mapmyvisitors' src='https://mapmyvisitors.com/map.js?cl=b2aaaa&w=180&t=n&d=b6vMWZCDQfn4tRzodLA32LMcmHZigA7aKBFC-qT-fdo&co=479fdd&cmo=ff8e52&cmn=005aff'></script> -->
-            <script type='text/javascript' id='mapmyvisitors' src='https://mapmyvisitors.com/map.js?cl=b2aaaa&w=190&t=n&d=b6vMWZCDQfn4tRzodLA32LMcmHZigA7aKBFC-qT-fdo&co=ffffff&cmo=ff0000&cmn=30d830&ct=808080'></script>
+      </header>
+
+      <!-- Hero Bento Glass Card -->
+      <section id="intro">
+        <div id="intro-text">
+          <div class="hero-greeting">
+            <span class="status-pulse"></span>
+            <span>AI Agents &amp; ML Systems · M.S. CS '26 @ UC San Diego</span>
+          </div>
+
+          <div class="hero-title-row">
+            <h1 class="hero-name">Yaya</h1>
+            <span class="hero-subname">
+              (Jinya Jiang)<sup id="fnref1"><a href="#fn1" class="footnote-ref" title="江金雅 · Jee-ahng Jin Yah">1</a></sup>
+            </span>
+          </div>
+
+          <p class="hero-lead">
+            Hi! I'm <strong>Yaya (Jinya Jiang)</strong>, an AI researcher &amp; engineer building <strong>AI Agents and Efficient LLM Systems</strong>. I earned my <strong>M.S. in Computer Science (Machine Learning)</strong> from <a href="https://ucsd.edu/" target="_blank" rel="noopener">UC San Diego</a> in June 2026 and my B.S. in Computer Science (Minor in Mathematics) at UCSD in 2024.
+          </p>
+
+          <p class="hero-lead">
+            My work focuses on <strong>agentic capabilities, skills &amp; long-horizon evaluation</strong> (<a href="https://github.com/benchflow-ai/skillsbench" target="_blank" rel="noopener">SkillsBench</a>, <a href="https://scitra.org" target="_blank" rel="noopener">SciTra</a>, <a href="https://github.com/yayajjiang/PaperTrace" target="_blank" rel="noopener">PaperTrace</a>, <a href="https://arxiv.org/abs/2602.00169" target="_blank" rel="noopener">Scientific Agents</a>) and <strong>multi-agent &amp; high-throughput LLM serving systems</strong> (<a href="https://arxiv.org/search/?query=Multi-Agent+LLM+Serving+Is+a+Full-Stack+Problem&amp;searchtype=title" target="_blank" rel="noopener">Multi-Agent LLM Serving</a>, <a href="https://arxiv.org/abs/2606.02544" target="_blank" rel="noopener">SimSD @ NeurIPS '26</a>), alongside <a href="https://aclanthology.org/2024.emnlp-main.841/" target="_blank" rel="noopener">weakly-supervised NLP</a> and human-centered computing education.
+          </p>
+
+          <div class="interest-tags">
+            <span class="interest-tag">🤖 AI Agents &amp; Agent Skills</span>
+            <span class="interest-tag">🖧 Multi-Agent LLM Systems</span>
+            <span class="interest-tag">🧭 Agent Benchmarks &amp; Trajectories</span>
+            <span class="interest-tag">⚡ Efficient LLM Inference</span>
+            <span class="interest-tag">🎓 Human-AI &amp; Education</span>
+          </div>
+
+          <!-- Expandable Bio Drawer -->
+          <div id="more-bio" class="drawer-box">
+            <p>
+              At UC San Diego, I worked with Prof. <a href="https://shangjingbo1226.github.io/" target="_blank" rel="noopener">Jingbo Shang</a> in the Shang Data Lab (beginning through the <a href="https://ersp.ucsd.edu/home" target="_blank" rel="noopener">ERSP</a> program) on LLM efficiency, multi-agent systems, and weakly-supervised NLP, as well as with Prof. <a href="https://sites.google.com/ucsd.edu/alvarado/home" target="_blank" rel="noopener">Christine Alvarado</a> and Prof. <a href="https://datascience.ucsd.edu/people/soohyun-nam-liao/" target="_blank" rel="noopener">Soohyun Nam Liao</a> on data-driven learning systems.
+            </p>
+            <p style="margin-top: 0.6rem;">
+              In industry and open source, I worked as a Jr. Applied Scientist Intern at <strong>Amazon</strong> (2025–2026) and a Software Engineer Intern at <strong>Meituan</strong> (2024), while actively building open-source agent evaluation harnesses and modular coding-agent skill ecosystems.
+            </p>
+          </div>
+
+          <!-- Expandable Contact Drawer -->
+          <div id="more-contact" class="drawer-box">
+            <div class="contact-grid">
+              <div class="contact-row">
+                <span>📧 <strong>UCSD Email:</strong> <a href="mailto:j9jiang@ucsd.edu">j9jiang [at] ucsd [dot] edu</a></span>
+                <button class="copy-chip" onclick="copyText('j9jiang@ucsd.edu', this)">Copy</button>
+              </div>
+              <div class="contact-row">
+                <span>✉️ <strong>Personal Email:</strong> <a href="mailto:yayajinyajiang@gmail.com">yayajinyajiang [at] gmail [dot] com</a></span>
+                <button class="copy-chip" onclick="copyText('yayajinyajiang@gmail.com', this)">Copy</button>
+              </div>
+              <div class="contact-row">
+                <span>📍 San Diego / Bay Area, CA</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Action & Social Links -->
+          <div class="social-links">
+            <button id="btn-bio" class="social-btn" onclick="toggleDrawer('more-bio', 'btn-bio')">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+              <span>Bio</span>
+            </button>
+            <button id="btn-contact" class="social-btn" onclick="toggleDrawer('more-contact', 'btn-contact')">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+              <span>Contact</span>
+            </button>
+            <a class="social-btn" href="https://github.com/yayajjiang" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.09 3.29 9.4 7.86 10.92.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.18-3.09-.12-.29-.51-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11.02 11.02 0 0 1 5.78 0c2.2-1.49 3.16-1.18 3.16-1.18.63 1.59.24 2.76.12 3.05.74.81 1.18 1.83 1.18 3.09 0 4.41-2.69 5.38-5.26 5.67.41.36.78 1.06.78 2.14 0 1.55-.01 2.79-.01 3.17 0 .31.21.68.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg>
+              <span>GitHub</span>
+            </a>
+            <a class="social-btn" href="https://scholar.google.com/citations?hl=en&user=nPpqJiYAAAAJ" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3 1 9l11 6 9-4.91V17h2V9L12 3Zm0 14.18L5 13.36V17c0 2.76 3.13 5 7 5s7-2.24 7-5v-3.64l-7 3.82Z"/></svg>
+              <span>Google Scholar</span>
+            </a>
+            <a class="social-btn" href="https://www.linkedin.com/in/jinya-jiang/" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77Z"/></svg>
+              <span>LinkedIn</span>
+            </a>
+            <button class="social-btn" onclick="selectFilter('.projects')">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+              <span>Open Source</span>
+            </button>
+            <button class="social-btn" onclick="selectFilter('.cv')">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+              <span>CV</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="hero-Visual">
+          <div class="avatar-ring">
+            <img src="images/profile.png" alt="Yaya (Jinya Jiang)" />
+          </div>
+          <div class="visitor-card">
+            <div class="clustrmaps-map-wrap">
+              <script async src="//busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script>
+              <script type="text/javascript" id="mapmyvisitors" src="https://mapmyvisitors.com/map.js?cl=b2aaaa&w=175&t=n&d=b6vMWZCDQfn4tRzodLA32LMcmHZigA7aKBFC-qT-fdo&co=ffffff&cmo=6366f1&cmn=10b981&ct=808080"></script>
+            </div>
             <span id="busuanzi_container_site_uv">
-              Hi there, visitor <span id="busuanzi_value_site_pv"></span>. Welcome!
+              👋 Visitor #<span id="busuanzi_value_site_pv"></span> · Welcome!
             </span>
           </div>
         </div>
-      </div>
-      <hr>
-      <div id="about-me" class="button-group">
-        <button class="button duck-cursor" onclick="window.location.href='me/'">🐣 About Me 🐣</button>
-      </div>
-      <div id="filters" class="button-group">
-        <!-- <button class="button" data-filter="*">Show All</button> -->
-        <button class="button is-checked" data-filter=".highlight">🔥News</button>
-        <button class="button" data-filter=".publication">💡Pubs</button>
-        <button class="button" data-filter=".intern">👩‍💻Interns</button>
-        <button class="button" data-filter=".edu">🎓Edu</button>
-        <button class="button" data-filter=".projects">⭐Projects</button>
-        <button class="button" data-filter=".service">📚Service</button>
-        <button class="button" data-filter=".cv">📃CV</button>
-        <button class="button" data-filter=".misc">🧩Misc</button>
-        <button class="button" data-filter=".links">🔗Links</button>
-        <!-- <button class="button" data-filter=".blog" onclick="window.location.href='/'">📝Blog</button> -->
+      </section>
+
+      <!-- Segmented Glass Filter Tabs -->
+      <div class="filter-bar-wrap">
+        <div id="filters" class="button-group" role="tablist" aria-label="Content Sections">
+          <button class="button is-checked" data-filter=".highlight">🔥 News</button>
+          <button class="button" data-filter=".publication">💡 Pubs <span class="tab-count">6</span></button>
+          <button class="button" data-filter=".projects">🚀 Open Source <span class="tab-count">5</span></button>
+          <button class="button" data-filter=".intern">👩‍💻 Interns</button>
+          <button class="button" data-filter=".edu">🎓 Edu</button>
+          <button class="button" data-filter=".service">📚 Service</button>
+          <button class="button" data-filter=".cv">📃 CV</button>
+          <button class="button" data-filter=".misc">🧩 Misc</button>
+          <button class="button" data-filter=".links">🔗 Links</button>
+          <button class="button" data-filter="*">✨ All</button>
+        </div>
       </div>
 
+      <!-- Content Cards Grid -->
       <div class="grid">
-        
-        <div class="list-item cv" data-category="cv">
-          <iframe src="files/Yaya_resume_website.pdf" style="width:100%; height:1000px;" frameborder="0">
-              This browser fails to spport inline PDF reader. Please download the PDF file.
-          </iframe>
-      </div>
 
+        <!-- ==================== NEWS / HIGHLIGHTS ==================== -->
+        <div class="list-item all-only-heading" data-all-only="true">
+          <h2>🔥 Latest News</h2>
+        </div>
 
-      <div class="list-item highlight description" data-category="highlight">
-        <p class="date">2025.06</p> <div class="description">🏅 Selected for the 2025 <a href="https://cseaabscholarships.ucsd.edu/home">CSE Alumni Advisory Board Leadership Scholarships</a> at UC San Diego!</div>
-      </div>
-      <div class="list-item highlight description" data-category="highlight">
-        <p class="date">2024.11</p> <div class="description">I attended EMNLP 2024, held November 12–16, 2024, in Miami, Florida, USA! </div>
-      </div> 
+        <div class="list-item highlight is-new" data-category="highlight">
+          <span class="news-date-pill">2026.11</span>
+          <div class="description">
+            <span class="news-tag-new">Agent Sys</span>
+            🖧 New preprint <strong>"Multi-Agent LLM Serving Is a Full-Stack Problem: A Small Step Towards Algorithm–System Co-Design"</strong> is out! Check it out on <a href="https://arxiv.org/search/?query=Multi-Agent+LLM+Serving+Is+a+Full-Stack+Problem&amp;searchtype=title" target="_blank" rel="noopener">arXiv</a> / <a href="https://openreview.net/search?term=Multi-Agent+LLM+Serving+Is+a+Full-Stack+Problem" target="_blank" rel="noopener">OpenReview</a>.
+          </div>
+        </div>
 
-      <div class="list-item highlight description" data-category="highlight">
-        <p class="date">2024.09</p> <div class="description">🎉 One paper accepted by EMNLP. Check out <a href="https://aclanthology.org/2024.emnlp-main.841/">here</a>!</div>
-      </div> 
+        <div class="list-item highlight is-new" data-category="highlight">
+          <span class="news-date-pill">2026.10</span>
+          <div class="description">
+            <span class="news-tag-new">New</span>
+            🎉 Our paper <strong>"Better Plans, Better Outcomes: Integrating Historical Data into Student Planning in a Computing Course"</strong> has been accepted to <strong>SIGCSE TS 2027</strong>! Check out the preprint <a href="https://arxiv.org/abs/2611.05143" target="_blank" rel="noopener">here</a>.
+          </div>
+        </div>
 
-      <div class="list-item highlight description" data-category="highlight">
-        <p class="date">2024.09</p> <div class="description">I started my Master in Computer Science (CS75 - Artificial Intelligence track) at UC San Diego!</div>
-      </div>
+        <div class="list-item highlight is-new" data-category="highlight">
+          <span class="news-date-pill">2026.09</span>
+          <div class="description">
+            <span class="news-tag-new">New</span>
+            🎉 Our paper <strong>"SimSD: Simple Speculative Decoding in Diffusion Language Models"</strong> has been accepted to <strong>NeurIPS 2026</strong>! Check out the <a href="https://arxiv.org/abs/2606.02544" target="_blank" rel="noopener">paper</a> and <a href="https://github.com/airevo2/SimSD-release" target="_blank" rel="noopener">code</a>.
+          </div>
+        </div>
 
-      <div class="list-item highlight description" data-category="highlight">
-        <p class="date">2024.03</p> <div class="description">I attended and volunteered at SIGCSE 2024, held March 20–23, 2024, in Portland, Oregon, USA!</div>
-      </div>
+        <div class="list-item highlight is-new" data-category="highlight">
+          <span class="news-date-pill">2026.07</span>
+          <div class="description">
+            <span class="news-tag-new">Agent</span>
+            🛠️ Released <a href="https://github.com/yayajjiang/PaperTrace" target="_blank" rel="noopener"><strong>PaperTrace</strong></a> — interactive bilingual ML paper deep-dives paired with modular <strong>Claude Code Agent Skills</strong> for autonomous research tracking and synthesis, alongside contributions to <a href="https://scitra.org" target="_blank" rel="noopener"><strong>SciTra</strong></a>!
+          </div>
+        </div>
 
-      <div class="list-item highlight description" data-category="highlight">
-        <p class="date">2023.10</p> <div class="description">🎉 One paper accepted by SIGCSE. Check out <a href="https://dl.acm.org/doi/10.1145/3626252.3630956">here</a>!</div>
-      </div> 
+        <div class="list-item highlight is-new" data-category="highlight">
+          <span class="news-date-pill">2026.06</span>
+          <div class="description">
+            🎓 Graduated with my <strong>M.S. in Computer Science (Machine Learning)</strong> from <strong>UC San Diego</strong>!
+          </div>
+        </div>
 
-      <div class="list-item highlight description" data-category="highlight">
-        <p class="date">2021.09</p> <div class="description">I started my Bachelor in Computer Science at UC San Diego!</div>
-      </div>
+        <div class="list-item highlight is-new" data-category="highlight">
+          <span class="news-date-pill">2026.02</span>
+          <div class="description">
+            🤖 Contributed containerized agent tasks &amp; evaluation tooling to <a href="https://github.com/benchflow-ai/skillsbench" target="_blank" rel="noopener"><strong>SkillsBench</strong></a> (<a href="https://arxiv.org/abs/2602.12670" target="_blank" rel="noopener">arXiv:2602.12670</a>) and co-authored <a href="https://arxiv.org/abs/2602.00169" target="_blank" rel="noopener"><strong>Towards Agentic Intelligence for Materials Science</strong></a>!
+          </div>
+        </div>
 
+        <div class="list-item highlight" data-category="highlight">
+          <span class="news-date-pill">2025.06</span>
+          <div class="description">
+            🏅 Selected for the 2025 <a href="https://cseaabscholarships.ucsd.edu/home" target="_blank" rel="noopener">CSE Alumni Advisory Board Leadership Scholarship</a> at UC San Diego!
+          </div>
+        </div>
 
-        <!-- Publications -->
+        <div class="list-item highlight" data-category="highlight">
+          <span class="news-date-pill">2024.11</span>
+          <div class="description">
+            ✈️ Attended <strong>EMNLP 2024</strong> (November 12–16, 2024) in Miami, Florida, USA!
+          </div>
+        </div>
+
+        <div class="list-item highlight" data-category="highlight">
+          <span class="news-date-pill">2024.09</span>
+          <div class="description">
+            🎉 One paper accepted by <strong>EMNLP 2024</strong>! Check it out <a href="https://aclanthology.org/2024.emnlp-main.841/" target="_blank" rel="noopener">here</a>.
+          </div>
+        </div>
+
+        <div class="list-item highlight" data-category="highlight">
+          <span class="news-date-pill">2024.09</span>
+          <div class="description">
+            🚀 Started my M.S. in Computer Science (CS75 — Artificial Intelligence / Machine Learning track) at UC San Diego!
+          </div>
+        </div>
+
+        <div class="list-item highlight" data-category="highlight">
+          <span class="news-date-pill">2024.03</span>
+          <div class="description">
+            🎤 Attended and volunteered at <strong>SIGCSE 2024</strong> (March 20–23, 2024) in Portland, Oregon, USA!
+          </div>
+        </div>
+
+        <div class="list-item highlight" data-category="highlight">
+          <span class="news-date-pill">2023.10</span>
+          <div class="description">
+            🎉 One paper accepted by <strong>SIGCSE 2024</strong>! Check it out <a href="https://dl.acm.org/doi/10.1145/3626252.3630956" target="_blank" rel="noopener">here</a>.
+          </div>
+        </div>
+
+        <div class="list-item highlight" data-category="highlight">
+          <span class="news-date-pill">2021.09</span>
+          <div class="description">
+            🌊 Started my B.S. in Computer Science at UC San Diego!
+          </div>
+        </div>
+
+        <!-- ==================== PUBLICATIONS ==================== -->
+        <div class="list-item all-only-heading" data-all-only="true">
+          <h2>💡 Publications</h2>
+        </div>
+
+        <!-- Pub 0: Multi-Agent LLM Serving (arXiv 2026) -->
         <div class="list-item publication" data-category="publication">
-          <a href="https://aclanthology.org/2024.emnlp-main.841/" class="thumbnail">
-            <img src="images/emnlp.png" alt="https://aclanthology.org/2024.emnlp-main.841/" />
-            <!-- <video playsinline="" muted="" autoplay="" loop="" width="180px">
-              <source src="images/daynight.mp4" type="video/mp4">
-            </video> -->
-          </a>
-          <div class="project-description">
-            <h3><a href="https://aclanthology.org/2024.emnlp-main.841/">Open-world Multi-label Text Classification with Extremely Weak Supervision</a></h3>
-            <p>
-              Xintong Li, <u>Jinya Jiang</u>, Ria Dharmani, Jayanth Srinivasa, Gaowen Liu, Jingbo Shang<br>
-              <i>EMNLP 2024.</i><br>
-
-                <a href="https://aclanthology.org/2024.emnlp-main.841.pdf">Paper</a> &nbsp;&nbsp;&bull;&nbsp;&nbsp; 
-                <a href="https://github.com/Kaylee0501/X-MLClass">Code</a>
-                <br> 
-            </p>
-          </div>
-        </div>
-
-        <div class="list-item publication" data-category="publication">
-          <a href="https://dl.acm.org/doi/10.1145/3626252.3630956" class="thumbnail">
-            <img src="images/sigcse.png" alt="https://dl.acm.org/doi/10.1145/3626252.3630956" />
-
-          </a>
-          <div class="project-description">
-            <h3><a href="https://dl.acm.org/doi/10.1145/3626252.3630956">Understanding California's Computer Science Transfer Pathways</a></h3>
-            <p>
-              <u>Jinya Jiang†</u>, Richa Kafle†, Christa Lehr†, Simone Wright†, Clarissa Guitierrez-Godoy, Christine Alvarado <br>
-              <i>†: equal contribution</i><br>
-              <i>SIGCSE 2024.</i><br>
-
-                <a href="https://dl.acm.org/doi/10.1145/3626252.3630956">Paper</a> &nbsp;&nbsp;&bull;&nbsp;&nbsp;
-                <a href="https://docs.google.com/presentation/d/1vrgg681R9jkdtI9GlqRqajY2YeR7eINN_7HcwxBrP5I/edit?slide=id.p#slide=id.p">Slides</a>
-                <br>
-            </p>
-          </div>
-        </div>
-
-      
-       
-      
-        
-
-        
-
-        <div class="list-item intern" data-category="intern">
-          <a href="https://www.amazon.com/" class="thumbnail"><img src="images/Amazon_Logo.png" alt="" /></a>
-          <div class="project-description">
-            <h3><a href="">Amazon</a></h3>
-            <p>
-              Jr Applied Sicentist Intern | Jun. 2025 - Jun. 2026<br>
-              <br>
-            </p>
-          </div>
-        </div>
-
-        <div class="list-item intern" data-category="intern">
-          <a href="https://www.meituan.com/en-US/about-us" class="thumbnail"><img src="images/meituan-300x300.png" alt="" /></a>
-          <div class="project-description">
-            <h3><a href="">Meituan</a></h3>
-            <p>
-              Software Engineer Intern | Jun. 2024 - Sep. 2024<br>
-              <br>
-            </p>
-          </div>
-        </div>
-
-        <!-- <div class="list-item intern" data-category="intern">
-          <a href="" class="thumbnail"><img src="images/webank_logo.png" alt="" /></a>
-          <div class="project-description">
-            <h3><a href="">WeBank</a></h3>
-            <p>
-              Machine Learning Engineer | Jun. 2020 - Sep. 2020<br>
-              Large-scale Public Sentiment and Risk Control<br>
-            </p>
-          </div>
-        </div> -->
-        
-        <div class="list-item edu" data-category="edu">
-          <a href="" class="thumbnail"><img src="images/ucsd_logo.png" alt="" /></a>
-          <div class="project-description">
-            <h3><a href="">University of California San Diego</a></h3>
-            <p>
-              BS/MS in Computer Science, Machine Learning (Minor: Math)<br>
-              Sep. 2021 - Jun. 2026<br>
-              GPA: 3.7, 3.95 / 4.0<br>
-            </p>
-          </div>
-        </div>
-
-
-
-        <div class="list-item projects" data-category="projects">
-          <a href="https://compassx.ucsd.edu/compassx/homepage" class="thumbnail">
-            <img src="images/compassx.png" alt="CompassX Project" />
-          </a>
-          <div class="project-description">
-            <h3>Python (Flask), JavaScript, HTML, CSS, PostgreSQL | UC San Diego </a></h3>
-            <p>
-              Web developer & Researcher | Nov. 2024 - Present<br>
-              <!-- <a href="https://github.com/ersp-project-repo">Code</a> &nbsp;&nbsp;&bull;&nbsp;&nbsp;  -->
-            </p>
-            <br>
-            <p>
-              Helped developed CompassX, a learning platform designed to promote metacognitive study behaviors, including planning, monitoring, and evaluation among students.
-            </p>
-
-          </div>
-        </div>
-
-        <div class="list-item projects" data-category="projects">
-          <a href="https://drive.google.com/file/d/1eHBalP8zwOkklIgFU8JS1zAzAvL0DcaB/view?usp=sharing" class="thumbnail">
-            <img src="images/ERSP.png" alt="ERSP Project" />
-          </a>
-          <div class="project-description">
-            <h3>Machine Learning, Python (Flask) | <a href="https://ersp.ucsd.edu/">ERSP (Early Research Scholars Program), UC San Diego </a></h3>
-            <p>
-              Undergraduate Machine Learning Researcher | Sep. 2022 - Jun. 2023<br>
-              <!-- <a href="https://github.com/ersp-project-repo">Code</a> &nbsp;&nbsp;&bull;&nbsp;&nbsp;  -->
-            </p>
-            <br>
-            <p>
-              Efficient Document Processing at ISPO, helps speeding up the document review process.
-            </p>
-          </div>
-        </div>
-
-        
-        
-
-      
-        <div class="list-item service" data-category="service">
-          <h2>Teaching Assistant</h2>
-        </div>
-
-          <div class="list-item service" data-category="service">
-            <a href="" class="thumbnail"><img src="images/ucsd_logo.png" alt="" /></a>
-            <div class="project-description">
-              <h3> <a href ="https://shangjingbo1226.github.io/teaching/2025-winter-MGTA415-Unstructured-Data">MGTA 415: Analyzing Unstructured Data (Winter 2025)</a></h3>
-              <p>
-                Teaching Assistant | Instructor: Prof. <a href="https://shangjingbo1226.github.io/">Jingbo Shang</a>
+          <div class="glass-card pub-card">
+            <a href="https://arxiv.org/search/?query=Multi-Agent+LLM+Serving+Is+a+Full-Stack+Problem&amp;searchtype=title" target="_blank" rel="noopener" class="pub-thumb">
+              <img src="images/mas_serving.svg" alt="Multi-Agent LLM Serving Is a Full-Stack Problem (arXiv 2026)" />
+            </a>
+            <div class="pub-body">
+              <div class="pub-badges">
+                <span class="venue-badge venue-arxiv">arXiv 2026</span>
+                <span class="highlight-metric">🖧 Multi-Agent Algorithm–System Co-Design</span>
+              </div>
+              <h3 class="pub-title">
+                <a href="https://arxiv.org/search/?query=Multi-Agent+LLM+Serving+Is+a+Full-Stack+Problem&amp;searchtype=title" target="_blank" rel="noopener">Multi-Agent LLM Serving Is a Full-Stack Problem: A Small Step Towards Algorithm–System Co-Design</a>
+              </h3>
+              <p class="pub-authors">
+                Zhongkai Yu, <span class="author-me">Jinya Jiang</span>, Longtian Bao, Junxia Cui, Jingyi Zhang, Zhengan Cheng, Zaifeng Pan, Jingbo Shang, Yufei Ding
               </p>
-              <br>
-              <h3>DSC 30: Data Structures and Algorithms for Data Science (Spring 2025)</a></h3>
-              <p>
-                Teaching Assistant | Instructor: Prof. <a href="https://datascience.ucsd.edu/people/soohyun-nam-liao/"> Soohyun Nam Liao </a>
+              <p class="pub-summary">
+                Formulates multi-agent LLM workflows as typed graphs paired with a phase-aware cost model (capturing prefill bursts, KV-cache residency, and fan-in barrier slack), enabling static runtime optimizations (up to 2.42× faster TTFT) and dynamic graph rewrites.
               </p>
-              <br>
-            </div>
-          </div>
-
-          <div class="list-item service" data-category="service">
-            <h2>Tutor</h2>
-          </div>
-            <div class="list-item service" data-category="service">
-              <a href="" class="thumbnail"><img src="images/ucsd_logo.png" alt="" /></a>
-              <div class="project-description">
-                <h3>CSE 30: Computer Organization (Fall 2022)</a></h3>
-                <p>
-                  Tutor | Instructor: Prof. <a href="https://cseweb.ucsd.edu/~muller/">Keith Muller</a>
-                </p>
-                <br>
-                <h3> <a href ="https://sites.google.com/ucsd.edu/cse8awi24/home?authuser=0">CSE 8A: Introduction to Programming 1 (Winter 2024)</a></h3>
-                <p>
-                  Tutor | Instructor: Prof. <a href="https://sites.google.com/ucsd.edu/alvarado/home">Christine Alvarado</a>
-                </p>
-                <br>
+              <div class="pub-actions">
+                <a class="action-chip" href="https://arxiv.org/search/?query=Multi-Agent+LLM+Serving+Is+a+Full-Stack+Problem&amp;searchtype=title" target="_blank" rel="noopener">📄 arXiv</a>
+                <a class="action-chip" href="https://openreview.net/search?term=Multi-Agent+LLM+Serving+Is+a+Full-Stack+Problem" target="_blank" rel="noopener">🔎 OpenReview</a>
+                <button class="action-chip" onclick="toggleBibtex('bib-masserving26')">📋 BibTeX</button>
+              </div>
+              <div id="bib-masserving26" class="bibtex-drawer">
+                <button class="bibtex-copy-btn" onclick="copyBibtex('bib-masserving26-code', this)">Copy</button>
+                <pre id="bib-masserving26-code">@article{yu2026multiagent,
+  title={Multi-Agent LLM Serving Is a Full-Stack Problem: A Small Step Towards Algorithm--System Co-Design},
+  author={Yu, Zhongkai and Jiang, Jinya and Bao, Longtian and Cui, Junxia and Zhang, Jingyi and Cheng, Zhengan and Pan, Zaifeng and Shang, Jingbo and Ding, Yufei},
+  journal={arXiv preprint},
+  year={2026}
+}</pre>
               </div>
             </div>
+          </div>
+        </div>
 
-          <!-- Misc -->
-
-          <div class="list-item misc" data-category="misc">
-            
-            <div class="project-description football-block">
-
-              <p>
-                I am interested in sports, including table tennis, badminton, skating, and tennis... I also enjoy hiking, traveling🌏️ and photography.
+        <!-- Pub 1: SIGCSE 2027 -->
+        <div class="list-item publication" data-category="publication">
+          <div class="glass-card pub-card">
+            <a href="https://arxiv.org/abs/2611.05143" target="_blank" rel="noopener" class="pub-thumb">
+              <img src="images/sigcse27.svg" alt="Better Plans, Better Outcomes (SIGCSE 2027)" />
+            </a>
+            <div class="pub-body">
+              <div class="pub-badges">
+                <span class="venue-badge venue-sigcse">SIGCSE TS 2027</span>
+                <span class="highlight-metric">✨ Data-Driven Planning Intervention</span>
+              </div>
+              <h3 class="pub-title">
+                <a href="https://arxiv.org/abs/2611.05143" target="_blank" rel="noopener">Better Plans, Better Outcomes: Integrating Historical Data into Student Planning in a Computing Course</a>
+              </h3>
+              <p class="pub-authors">
+                Jiaen Yu, <span class="author-me">Jinya Jiang</span>, Soohyun Nam Liao
               </p>
+              <p class="pub-summary">
+                Embeds cohort-level historical effort &amp; difficulty benchmarks into the CompassX workflow across 252 students, driving realistic milestone planning, higher plan adherence, and stronger programming &amp; exam outcomes.
+              </p>
+              <div class="pub-actions">
+                <a class="action-chip" href="https://arxiv.org/abs/2611.05143" target="_blank" rel="noopener">📄 Paper</a>
+                <a class="action-chip" href="https://arxiv.org/pdf/2611.05143" target="_blank" rel="noopener">📥 PDF</a>
+                <button class="action-chip" onclick="toggleBibtex('bib-sigcse27')">📋 BibTeX</button>
+              </div>
+              <div id="bib-sigcse27" class="bibtex-drawer">
+                <button class="bibtex-copy-btn" onclick="copyBibtex('bib-sigcse27-code', this)">Copy</button>
+                <pre id="bib-sigcse27-code">@inproceedings{yu2027better,
+  title={Better Plans, Better Outcomes: Integrating Historical Data into Student Planning in a Computing Course},
+  author={Yu, Jiaen and Jiang, Jinya and Liao, Soohyun Nam},
+  booktitle={Proceedings of the 58th ACM Technical Symposium on Computer Science Education (SIGCSE TS)},
+  year={2027}
+}</pre>
+              </div>
+            </div>
+          </div>
+        </div>
 
-              <h2>Chat?</h2>
-                <p>I am happy to chat about anything. Please select a time slot and drop me a note below.</p>
-              <br><br>
+        <!-- Pub 2: NeurIPS 2026 -->
+        <div class="list-item publication" data-category="publication">
+          <div class="glass-card pub-card">
+            <a href="https://arxiv.org/abs/2606.02544" target="_blank" rel="noopener" class="pub-thumb">
+              <img src="images/simsd.svg" alt="SimSD: Simple Speculative Decoding in Diffusion Language Models (NeurIPS 2026)" />
+            </a>
+            <div class="pub-body">
+              <div class="pub-badges">
+                <span class="venue-badge venue-neurips">NeurIPS 2026</span>
+                <span class="highlight-metric">⚡ Up to 7.46× Decoding Speedup</span>
+              </div>
+              <h3 class="pub-title">
+                <a href="https://arxiv.org/abs/2606.02544" target="_blank" rel="noopener">SimSD: Simple Speculative Decoding in Diffusion Language Models</a>
+              </h3>
+              <p class="pub-authors">
+                Junxia Cui, Haotian Ye, Runchu Tian, Hongcan Guo, <span class="author-me">Jinya Jiang</span>, Haoru Li, Chaojie Ren, Yiming Huang, Kaijie Zhu, Zhongkai Yu, Kun Zhou, Jingbo Shang
+              </p>
+              <p class="pub-summary">
+                Introduces a training-free temporal causal attention mask and RoPE alignment that enables plug-and-play token-level speculative decoding in diffusion LLMs with up to 7.46× throughput acceleration.
+              </p>
+              <div class="pub-actions">
+                <a class="action-chip" href="https://arxiv.org/abs/2606.02544" target="_blank" rel="noopener">📄 Paper</a>
+                <a class="action-chip" href="https://arxiv.org/pdf/2606.02544" target="_blank" rel="noopener">📥 PDF</a>
+                <a class="action-chip" href="https://github.com/airevo2/SimSD-release" target="_blank" rel="noopener">💻 Code</a>
+                <button class="action-chip" onclick="toggleBibtex('bib-simsd')">📋 BibTeX</button>
+              </div>
+              <div id="bib-simsd" class="bibtex-drawer">
+                <button class="bibtex-copy-btn" onclick="copyBibtex('bib-simsd-code', this)">Copy</button>
+                <pre id="bib-simsd-code">@inproceedings{cui2026simsd,
+  title={SimSD: Simple Speculative Decoding in Diffusion Language Models},
+  author={Cui, Junxia and Ye, Haotian and Tian, Runchu and Guo, Hongcan and Jiang, Jinya and Li, Haoru and Ren, Chaojie and Huang, Yiming and Zhu, Kaijie and Yu, Zhongkai and Zhou, Kun and Shang, Jingbo},
+  booktitle={Advances in Neural Information Processing Systems (NeurIPS)},
+  year={2026}
+}</pre>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Pub 3: Agentic Materials Science (arXiv 2026) -->
+        <div class="list-item publication" data-category="publication">
+          <div class="glass-card pub-card">
+            <a href="https://arxiv.org/abs/2602.00169" target="_blank" rel="noopener" class="pub-thumb">
+              <img src="images/agentic_matsci.svg" alt="Towards Agentic Intelligence for Materials Science (arXiv 2026)" />
+            </a>
+            <div class="pub-body">
+              <div class="pub-badges">
+                <span class="venue-badge venue-arxiv">arXiv 2026</span>
+                <span class="highlight-metric">🤖 Autonomous Scientific Agents</span>
+              </div>
+              <h3 class="pub-title">
+                <a href="https://arxiv.org/abs/2602.00169" target="_blank" rel="noopener">Towards Agentic Intelligence for Materials Science</a>
+              </h3>
+              <p class="pub-authors">
+                Huan Zhang, Yizhan Li, Wenhao Huang, Ziyu Hou, Yu Song, Xuye Liu, Farshid Effaty, <span class="author-me">Jinya Jiang</span>, Sifan Wu, Qianggang Ding, Izumi Takahara, Leonard R. MacGillivray, Teruyasu Mizoguchi, Tianshu Yu, Lizi Liao, Yuyu Luo, Yu Rong, Jia Li, Ying Diao, Heng Ji, Bang Liu
+              </p>
+              <p class="pub-summary">
+                Establishes a full-stack agentic framework for scientific discovery—bridging multimodal foundation models, hypothesis generation, uncertainty-aware experiment planning, simulation tools, and closed-loop lab execution.
+              </p>
+              <div class="pub-actions">
+                <a class="action-chip" href="https://arxiv.org/abs/2602.00169" target="_blank" rel="noopener">📄 Paper</a>
+                <a class="action-chip" href="https://arxiv.org/pdf/2602.00169" target="_blank" rel="noopener">📥 PDF</a>
+                <button class="action-chip" onclick="toggleBibtex('bib-matsci26')">📋 BibTeX</button>
+              </div>
+              <div id="bib-matsci26" class="bibtex-drawer">
+                <button class="bibtex-copy-btn" onclick="copyBibtex('bib-matsci26-code', this)">Copy</button>
+                <pre id="bib-matsci26-code">@article{zhang2026towards,
+  title={Towards Agentic Intelligence for Materials Science},
+  author={Zhang, Huan and Li, Yizhan and Huang, Wenhao and Hou, Ziyu and Song, Yu and Liu, Xuye and Effaty, Farshid and Jiang, Jinya and Wu, Sifan and Ding, Qianggang and Takahara, Izumi and MacGillivray, Leonard R. and Mizoguchi, Teruyasu and Yu, Tianshu and Liao, Lizi and Luo, Yuyu and Rong, Yu and Li, Jia and Diao, Ying and Ji, Heng and Liu, Bang},
+  journal={arXiv preprint arXiv:2602.00169},
+  year={2026}
+}</pre>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Pub 4: EMNLP 2024 -->
+        <div class="list-item publication" data-category="publication">
+          <div class="glass-card pub-card">
+            <a href="https://aclanthology.org/2024.emnlp-main.841/" target="_blank" rel="noopener" class="pub-thumb">
+              <img src="images/emnlp.png" alt="Open-world Multi-label Text Classification with Extremely Weak Supervision" />
+            </a>
+            <div class="pub-body">
+              <div class="pub-badges">
+                <span class="venue-badge venue-emnlp">EMNLP 2024</span>
+                <span class="highlight-metric">🏷️ Open-World Weak Supervision</span>
+              </div>
+              <h3 class="pub-title">
+                <a href="https://aclanthology.org/2024.emnlp-main.841/" target="_blank" rel="noopener">Open-world Multi-label Text Classification with Extremely Weak Supervision</a>
+              </h3>
+              <p class="pub-authors">
+                Xintong Li, <span class="author-me">Jinya Jiang</span>, Ria Dharmani, Jayanth Srinivasa, Gaowen Liu, Jingbo Shang
+              </p>
+              <p class="pub-summary">
+                Discovers emerging long-tail label spaces directly from raw unlabeled corpora via LLM keyphrase clustering and zero-shot entailment refinement without human-curated taxonomies.
+              </p>
+              <div class="pub-actions">
+                <a class="action-chip" href="https://aclanthology.org/2024.emnlp-main.841/" target="_blank" rel="noopener">📄 Paper</a>
+                <a class="action-chip" href="https://aclanthology.org/2024.emnlp-main.841.pdf" target="_blank" rel="noopener">📥 PDF</a>
+                <a class="action-chip" href="https://github.com/Kaylee0501/X-MLClass" target="_blank" rel="noopener">💻 Code</a>
+                <button class="action-chip" onclick="toggleBibtex('bib-emnlp24')">📋 BibTeX</button>
+              </div>
+              <div id="bib-emnlp24" class="bibtex-drawer">
+                <button class="bibtex-copy-btn" onclick="copyBibtex('bib-emnlp24-code', this)">Copy</button>
+                <pre id="bib-emnlp24-code">@inproceedings{li2024openworld,
+  title={Open-world Multi-label Text Classification with Extremely Weak Supervision},
+  author={Li, Xintong and Jiang, Jinya and Dharmani, Ria and Srinivasa, Jayanth and Liu, Gaowen and Shang, Jingbo},
+  booktitle={Proceedings of the 2024 Conference on Empirical Methods in Natural Language Processing (EMNLP)},
+  pages={15118--15134},
+  year={2024}
+}</pre>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Pub 5: SIGCSE 2024 -->
+        <div class="list-item publication" data-category="publication">
+          <div class="glass-card pub-card">
+            <a href="https://dl.acm.org/doi/10.1145/3626252.3630956" target="_blank" rel="noopener" class="pub-thumb">
+              <img src="images/sigcse.png" alt="Understanding California's Computer Science Transfer Pathways" />
+            </a>
+            <div class="pub-body">
+              <div class="pub-badges">
+                <span class="venue-badge venue-sigcse">SIGCSE 2024</span>
+                <span class="highlight-metric">🎓 Co-First Author</span>
+              </div>
+              <h3 class="pub-title">
+                <a href="https://dl.acm.org/doi/10.1145/3626252.3630956" target="_blank" rel="noopener">Understanding California's Computer Science Transfer Pathways</a>
+              </h3>
+              <p class="pub-authors">
+                <span class="author-me">Jinya Jiang†</span>, Richa Kafle†, Christa Lehr†, Simone Wright†, Clarissa Guitierrez-Godoy, Christine Alvarado
+              </p>
+              <p class="pub-note">† Equal contribution</p>
+              <div class="pub-actions">
+                <a class="action-chip" href="https://dl.acm.org/doi/10.1145/3626252.3630956" target="_blank" rel="noopener">📄 Paper</a>
+                <a class="action-chip" href="https://docs.google.com/presentation/d/1vrgg681R9jkdtI9GlqRqajY2YeR7eINN_7HcwxBrP5I/edit?slide=id.p#slide=id.p" target="_blank" rel="noopener">📊 Slides</a>
+                <button class="action-chip" onclick="toggleBibtex('bib-sigcse24')">📋 BibTeX</button>
+              </div>
+              <div id="bib-sigcse24" class="bibtex-drawer">
+                <button class="bibtex-copy-btn" onclick="copyBibtex('bib-sigcse24-code', this)">Copy</button>
+                <pre id="bib-sigcse24-code">@inproceedings{jiang2024understanding,
+  title={Understanding California's Computer Science Transfer Pathways},
+  author={Jiang, Jinya and Kafle, Richa and Lehr, Christa and Wright, Simone and Guitierrez-Godoy, Clarissa and Alvarado, Christine},
+  booktitle={Proceedings of the 55th ACM Technical Symposium on Computer Science Education V. 2 (SIGCSE 2024)},
+  year={2024}
+}</pre>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ==================== OPEN SOURCE & PROJECTS ==================== -->
+        <div class="list-item all-only-heading" data-all-only="true">
+          <h2>🚀 Open Source &amp; Projects</h2>
+        </div>
+
+        <!-- Project 1: SkillsBench -->
+        <div class="list-item projects" data-category="projects">
+          <div class="glass-card pub-card">
+            <a href="https://github.com/benchflow-ai/skillsbench" target="_blank" rel="noopener" class="pub-thumb" style="background: #0f172a; border-color: rgba(99,102,241,0.28);">
+              <img src="images/skillsbench.svg" alt="SkillsBench: Agent Skills Benchmark" />
+            </a>
+            <div class="pub-body">
+              <div class="pub-badges">
+                <span class="venue-badge venue-neurips">🌟 Open-Source Agent Benchmark</span>
+                <span class="highlight-metric">Docker · Modal · BenchFlow</span>
+              </div>
+              <h3 class="pub-title">
+                <a href="https://github.com/benchflow-ai/skillsbench" target="_blank" rel="noopener">SkillsBench: Benchmarking How Well Agent Skills Work Across Diverse Tasks</a>
+              </h3>
+              <div class="meta-subtitle" style="margin-bottom: 0.1rem;">Task &amp; Code Contributor · 2026</div>
+              <p class="pub-summary">
+                An open-source evaluation benchmark treating modular <strong>Agent Skills</strong> (procedural instructions, scripts, and domain references mounted at inference time) as first-class artifacts across containerized tasks—demonstrating +16.2% higher agent pass rates with curated skills.
+              </p>
+              <div class="pub-actions">
+                <a class="action-chip" href="https://github.com/benchflow-ai/skillsbench" target="_blank" rel="noopener">💻 GitHub</a>
+                <a class="action-chip" href="https://skillsbench.ai" target="_blank" rel="noopener">🌐 Website</a>
+                <a class="action-chip" href="https://arxiv.org/abs/2602.12670" target="_blank" rel="noopener">📄 arXiv:2602.12670</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Project 2: PaperTrace -->
+        <div class="list-item projects" data-category="projects">
+          <div class="glass-card pub-card">
+            <a href="https://github.com/yayajjiang/PaperTrace" target="_blank" rel="noopener" class="pub-thumb">
+              <img src="images/papertrace.svg" alt="PaperTrace & Claude Code Agent Skills" />
+            </a>
+            <div class="pub-body">
+              <div class="pub-badges">
+                <span class="venue-badge venue-arxiv">🌟 Creator &amp; Maintainer</span>
+                <span class="highlight-metric">Claude Code Skills · TypeScript</span>
+              </div>
+              <h3 class="pub-title">
+                <a href="https://github.com/yayajjiang/PaperTrace" target="_blank" rel="noopener">PaperTrace: Interactive ML Paper Deep-Dives &amp; Autonomous Research Agent Skills</a>
+              </h3>
+              <div class="meta-subtitle" style="margin-bottom: 0.1rem;">Author · Open-Source Agentic Research Workflow · 2026</div>
+              <p class="pub-summary">
+                Combines bilingual interactive visual walkthroughs of frontier AI papers with 5 modular <strong>Claude Code Agent Skills</strong> (<code>papertrace-deep-dive</code>, <code>ai-research</code>, <code>daily-digest</code>, <code>weekly-research-narrative</code>, <code>research-signal-curator</code>) for anti-hallucination research curation and experiment design.
+              </p>
+              <div class="cmd-snippet">
+                <span>npx -y skills add yayajjiang/PaperTrace --agent claude-code</span>
+                <button class="copy-chip" onclick="copyText('npx -y skills add yayajjiang/PaperTrace --agent claude-code', this)">Copy</button>
+              </div>
+              <div class="pub-actions">
+                <a class="action-chip" href="https://github.com/yayajjiang/PaperTrace" target="_blank" rel="noopener">💻 GitHub Repo</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Project 3: SciTra -->
+        <div class="list-item projects" data-category="projects">
+          <div class="glass-card pub-card">
+            <a href="https://scitra.org" target="_blank" rel="noopener" class="pub-thumb" style="background: #042f2e; border-color: rgba(45,212,191,0.3);">
+              <img src="images/scitra.svg" alt="SciTra: Cost-Aware Science Trajectory" />
+            </a>
+            <div class="pub-body">
+              <div class="pub-badges">
+                <span class="venue-badge venue-emnlp">🌟 Scientific Agent Evaluation</span>
+                <span class="highlight-metric">Long-Horizon Trajectories · Docker</span>
+              </div>
+              <h3 class="pub-title">
+                <a href="https://scitra.org" target="_blank" rel="noopener">SciTra: Cost-Aware Science Trajectory Evaluation Framework</a>
+              </h3>
+              <div class="meta-subtitle" style="margin-bottom: 0.1rem;">Open Community &amp; Task Evaluation Ecosystem · 2026</div>
+              <p class="pub-summary">
+                Standardizes trajectory representations, agent-neutral Docker workspaces, and deterministic rubric scoring for long-horizon scientific AI agents—jointly benchmarking task quality against wall-clock time, API spend, and token/compute budgets.
+              </p>
+              <div class="pub-actions">
+                <a class="action-chip" href="https://scitra.org" target="_blank" rel="noopener">🌐 scitra.org</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Project 4: CompassX -->
+        <div class="list-item projects" data-category="projects">
+          <div class="glass-card pub-card">
+            <a href="https://arxiv.org/abs/2611.05143" target="_blank" rel="noopener" class="pub-thumb">
+              <img src="images/compassx.png" alt="CompassX Project" />
+            </a>
+            <div class="pub-body">
+              <div class="pub-badges">
+                <span class="venue-badge venue-sigcse">🎓 EdTech Platform</span>
+                <span class="highlight-metric">Python (Flask) · JS · PostgreSQL</span>
+              </div>
+              <h3 class="pub-title">
+                <a href="https://arxiv.org/abs/2611.05143" target="_blank" rel="noopener">CompassX Learning Platform · UC San Diego</a>
+              </h3>
+              <div class="meta-subtitle" style="margin-bottom: 0.1rem;">Web Developer &amp; Researcher · Nov. 2024 – 2026</div>
+              <p class="pub-summary">
+                Co-developed CompassX, an interactive learning platform fostering metacognitive study behaviors—including historical-data-guided assignment planning, progress monitoring, and self-evaluation—deployed across 250+ undergraduate CS students.
+              </p>
+              <div class="pub-actions">
+                <a class="action-chip" href="https://arxiv.org/abs/2611.05143" target="_blank" rel="noopener">📄 SIGCSE '27 Paper</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Project 5: ERSP -->
+        <div class="list-item projects" data-category="projects">
+          <div class="glass-card pub-card">
+            <a href="https://drive.google.com/file/d/1eHBalP8zwOkklIgFU8JS1zAzAvL0DcaB/view?usp=sharing" target="_blank" rel="noopener" class="pub-thumb">
+              <img src="images/ERSP.png" alt="ERSP Project" />
+            </a>
+            <div class="pub-body">
+              <div class="pub-badges">
+                <span class="venue-badge venue-sigcse">📄 Applied ML System</span>
+                <span class="highlight-metric">Machine Learning · Python (Flask)</span>
+              </div>
+              <h3 class="pub-title">
+                <a href="https://ersp.ucsd.edu/" target="_blank" rel="noopener">Efficient Document Processing · ERSP, UC San Diego</a>
+              </h3>
+              <div class="meta-subtitle" style="margin-bottom: 0.1rem;">Undergraduate ML Researcher · Sep. 2022 – Jun. 2023</div>
+              <p class="pub-summary">
+                Built automated ML document verification workflows for the International Students &amp; Programs Office (ISPO) to accelerate student document review.
+              </p>
+              <div class="pub-actions">
+                <a class="action-chip" href="https://drive.google.com/file/d/1eHBalP8zwOkklIgFU8JS1zAzAvL0DcaB/view?usp=sharing" target="_blank" rel="noopener">🖼️ Poster</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ==================== INTERNSHIPS ==================== -->
+        <div class="list-item all-only-heading" data-all-only="true">
+          <h2>👩‍💻 Industry Experience</h2>
+        </div>
+
+        <div class="list-item intern" data-category="intern">
+          <div class="glass-card media-card">
+            <a href="https://www.amazon.com/" target="_blank" rel="noopener" class="logo-box">
+              <img src="images/Amazon_Logo.png" alt="Amazon" />
+            </a>
+            <div class="card-info">
+              <h3><a href="https://www.amazon.com/" target="_blank" rel="noopener">Amazon</a></h3>
+              <div class="meta-subtitle">Jr. Applied Scientist Intern · Jun. 2025 – Jun. 2026</div>
+              <p class="card-desc">Applied machine learning, LLM agent workflows, and large-scale modeling &amp; experimentation.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="list-item intern" data-category="intern">
+          <div class="glass-card media-card">
+            <a href="https://www.meituan.com/en-US/about-us" target="_blank" rel="noopener" class="logo-box">
+              <img src="images/meituan-300x300.png" alt="Meituan" />
+            </a>
+            <div class="card-info">
+              <h3><a href="https://www.meituan.com/en-US/about-us" target="_blank" rel="noopener">Meituan</a></h3>
+              <div class="meta-subtitle">Software Engineer Intern · Jun. 2024 – Sep. 2024</div>
+              <p class="card-desc">Backend &amp; platform engineering for high-throughput production services.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- ==================== EDUCATION ==================== -->
+        <div class="list-item all-only-heading" data-all-only="true">
+          <h2>🎓 Education</h2>
+        </div>
+
+        <div class="list-item edu" data-category="edu">
+          <div class="glass-card media-card">
+            <a href="https://ucsd.edu/" target="_blank" rel="noopener" class="logo-box">
+              <img src="images/ucsd_logo.png" alt="UC San Diego" />
+            </a>
+            <div class="card-info">
+              <h3><a href="https://ucsd.edu/" target="_blank" rel="noopener">University of California, San Diego</a></h3>
+              <div class="meta-subtitle">M.S. in Computer Science (Machine Learning) · Sep. 2024 – Jun. 2026</div>
+              <p class="card-desc">
+                <strong>GPA:</strong> 3.95 / 4.0 · 2025 CSE Alumni Advisory Board Leadership Scholar<br />
+                <strong>B.S. in Computer Science</strong> (Minor in Mathematics) · Sep. 2021 – Jun. 2024 (GPA: 3.7 / 4.0)
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- ==================== TEACHING & SERVICE ==================== -->
+        <div class="list-item service section-heading-item" data-category="service">
+          <h2>👩‍🏫 Teaching Assistant</h2>
+        </div>
+
+        <div class="list-item service" data-category="service">
+          <div class="glass-card media-card">
+            <div class="logo-box">
+              <img src="images/ucsd_logo.png" alt="UC San Diego" />
+            </div>
+            <div class="card-info course-list">
+              <div class="course-entry">
+                <h3>DSC 30: Data Structures and Algorithms for Data Science (Spring 2025)</h3>
+                <p class="card-desc">Teaching Assistant · Instructor: Prof. <a href="https://datascience.ucsd.edu/people/soohyun-nam-liao/" target="_blank" rel="noopener">Soohyun Nam Liao</a></p>
+              </div>
+              <div class="course-entry">
+                <h3><a href="https://shangjingbo1226.github.io/teaching/2025-winter-MGTA415-Unstructured-Data" target="_blank" rel="noopener">MGTA 415: Analyzing Unstructured Data (Winter 2025)</a></h3>
+                <p class="card-desc">Teaching Assistant · Instructor: Prof. <a href="https://shangjingbo1226.github.io/" target="_blank" rel="noopener">Jingbo Shang</a></p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="list-item service section-heading-item" data-category="service">
+          <h2>💡 Undergraduate Tutor</h2>
+        </div>
+
+        <div class="list-item service" data-category="service">
+          <div class="glass-card media-card">
+            <div class="logo-box">
+              <img src="images/ucsd_logo.png" alt="UC San Diego" />
+            </div>
+            <div class="card-info course-list">
+              <div class="course-entry">
+                <h3><a href="https://sites.google.com/ucsd.edu/cse8awi24/home" target="_blank" rel="noopener">CSE 8A: Introduction to Programming 1 (Winter 2024)</a></h3>
+                <p class="card-desc">Tutor · Instructor: Prof. <a href="https://sites.google.com/ucsd.edu/alvarado/home" target="_blank" rel="noopener">Christine Alvarado</a></p>
+              </div>
+              <div class="course-entry">
+                <h3>CSE 30: Computer Organization (Fall 2022)</h3>
+                <p class="card-desc">Tutor · Instructor: Prof. <a href="https://cseweb.ucsd.edu/~muller/" target="_blank" rel="noopener">Keith Muller</a></p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ==================== CV ==================== -->
+        <div class="list-item all-only-heading" data-all-only="true">
+          <h2>📃 Curriculum Vitae</h2>
+        </div>
+
+        <div class="list-item cv" data-category="cv">
+          <div class="glass-card cv-frame-card">
+            <div class="cv-toolbar">
+              <div>
+                <strong>Curriculum Vitae</strong>
+                <span style="color: var(--text-muted); font-size: 0.88rem; margin-left: 0.5rem;">Inline preview</span>
+              </div>
+              <a class="action-chip" href="files/Yaya_resume_website.pdf" target="_blank" rel="noopener">📥 Open / Download PDF</a>
+            </div>
+            <iframe id="cv-iframe" class="cv-iframe" data-src="files/Yaya_resume_website.pdf" title="Yaya Resume PDF">
+              This browser does not support inline PDFs. Please download the PDF directly.
+            </iframe>
+          </div>
+        </div>
+
+        <!-- ==================== MISC ==================== -->
+        <div class="list-item all-only-heading" data-all-only="true">
+          <h2>🧩 Life &amp; Coffee Chat</h2>
+        </div>
+
+        <div class="list-item misc" data-category="misc">
+          <div class="glass-card" style="flex-direction: column; width: 100%;">
+            <div>
+              <h3 style="font-size: 1.18rem; font-weight: 700; margin-bottom: 0.45rem;">🏓 Life &amp; Hobbies</h3>
+              <p class="card-desc">
+                Outside of research and coding, I love racket sports and staying active—table tennis, badminton, tennis, and skating! I also enjoy hiking, traveling 🌏️, and photography 📷.
+              </p>
+            </div>
+            <div style="width: 100%; margin-top: 0.5rem;">
+              <h3 style="font-size: 1.18rem; font-weight: 700; margin-bottom: 0.35rem;">☕ Coffee Chat?</h3>
+              <p class="card-desc" style="margin-bottom: 1rem;">
+                I'm always happy to chat about AI agents, research, grad school, or anything fun—feel free to grab a time slot below!
+              </p>
               <!-- Calendly inline widget begin -->
-              <div class="calendly-inline-widget" data-url="https://calendly.com/yayajinyajiang/30min" style="min-width:320px;height:700px;"></div>
+              <div class="calendly-inline-widget" data-url="https://calendly.com/yayajinyajiang/30min" style="min-width:280px;height:700px;border-radius:14px;overflow:hidden;"></div>
               <script type="text/javascript" src="https://assets.calendly.com/assets/external/widget.js" async></script>
               <!-- Calendly inline widget end -->
             </div>
           </div>
+        </div>
 
-          <div class="list-item links" data-category="links">
-            <div class="friend-section">
-              <div class="friend-header">Friends:</div>
-            
-              <div class="friend-timeline">
-                <div class="friend-item">
-                  <div class="timeline-left">
-                    <div class="timeline-dot"></div>
-                  </div>
-                  <div class="friend-content">
-                    <img src="friends/huanzhang.jpg" class="avatar" alt="Eleanor">
-                    <div class="friend-info">
-                      <a href="https://eleanor825.github.io/" class="domain friend-link">eleanor825.github.io</a>
-                      <div class="name">Huan Zhang (Eleanor)</div>
-                    </div>
-                  </div>
-                </div>
-            
-                <div class="friend-item">
-                  <div class="timeline-left">
-                    <div class="timeline-dot"></div>
-                  </div>
-                  <div class="friend-content">
-                    <img src="friends/yijiangli.png" class="avatar" alt="William">
-                    <div class="friend-info">
-                      <a href="https://williamium3000.github.io/" class="domain friend-link">williamium3000.github.io</a>
-                      <div class="name">Yijiang Li (William)</div>
-                    </div>
-                  </div>
-                </div>
+        <!-- ==================== FRIENDS / LINKS ==================== -->
+        <div class="list-item all-only-heading" data-all-only="true">
+          <h2>🔗 Friends</h2>
+        </div>
 
-                <div class="friend-timeline">
-                  <div class="friend-item">
-                    <div class="timeline-left">
-                      <div class="timeline-dot"></div>
-                    </div>
-                    <div class="friend-content">
-                      <img src="friends/KeXuProfile.jpeg" class="avatar" alt="Eleanor">
-                      <div class="friend-info">
-                        <a href="https://hugoxk.github.io" class="domain friend-link">hugoxk.github.io</a>
-                        <div class="name">Ke Xu (Hugo)</div>
-                      </div>
-                    </div>
-                  </div>
+        <div class="list-item links" data-category="links">
+          <div class="glass-card" style="flex-direction: column; width: 100%;">
+            <h3 style="font-size: 1.15rem; font-weight: 700;">✨ Friends Around the Web</h3>
+            <div class="friends-grid">
+              <a href="https://eleanor825.github.io/" target="_blank" rel="noopener" class="friend-glass-card">
+                <img src="friends/huanzhang.jpg" class="friend-avatar" alt="Huan Zhang (Eleanor)" />
+                <div class="friend-meta">
+                  <div class="friend-name">Huan Zhang (Eleanor)</div>
+                  <div class="friend-domain">eleanor825.github.io</div>
                 </div>
+              </a>
 
-              </div>
+              <a href="https://williamium3000.github.io/" target="_blank" rel="noopener" class="friend-glass-card">
+                <img src="friends/yijiangli.png" class="friend-avatar" alt="Yijiang Li (William)" />
+                <div class="friend-meta">
+                  <div class="friend-name">Yijiang Li (William)</div>
+                  <div class="friend-domain">williamium3000.github.io</div>
+                </div>
+              </a>
+
+              <a href="https://hugoxk.github.io" target="_blank" rel="noopener" class="friend-glass-card">
+                <img src="friends/KeXuProfile.jpeg" class="friend-avatar" alt="Ke Xu (Hugo)" />
+                <div class="friend-meta">
+                  <div class="friend-name">Ke Xu (Hugo)</div>
+                  <div class="friend-domain">hugoxk.github.io</div>
+                </div>
+              </a>
             </div>
           </div>
-          
-          <!-- <div class="list-item misc" data-category="misc">
-            <div class="project-description football-block">
-              <h2>Football</h2>
-              <p>I love playing football and enjoy being part of the Football Varsity Team of School of Computer Science and Engineering. 
-                Check out the trophies we won (left) and our team (right)!</p>
-              <br><br>
-              <div class="misc-images" style="display: flex; gap: 2%;">
-                <img 
-                  src="images/football2.jpg" 
-                  alt="team photo on the pitch"
-                  style="flex: 1 1 0; max-width: 49%; height: auto; display: block; object-fit: cover;"
-                >
-                <img 
-                  src="images/football1.jpg" 
-                  alt="trophies we won"
-                  style="flex: 1 1 0; max-width: 49%; height: auto; display: block; object-fit: cover;"
-                >
-              </div>
-            </div>
-          </div> -->
+        </div>
 
-          <!-- <div class="list-item misc" data-category="misc">
-            <div class="project-description football-block">
-              <h2>Travel</h2>
-            <p>Check out some pics from my travel! Here are Meili Snow Mountains(left) and Humble Administrator’s Garden(right).</p>
-              <br><br>
-              <div class="misc-images" style="display: flex; gap: 2%;">
-                <img 
-                  src="images/meili.jpg" 
-                  alt="Meili Snow Mountains"
-                  style="flex: 1 1 0; max-width: 49%; height: auto; display: block; object-fit: cover;"
-                >
-                <img 
-                  src="images/suzhou2.jpg" 
-                  alt="Humble Administrator’s Garden"
-                  style="flex: 1 1 0; max-width: 49%; height: auto; display: block; object-fit: cover;"
-                >
-              </div>
-            </div> -->
-          </div>
       </div>
 
-      <!-- <div id="footer">Template from <a href="https://github.com/andyzeng/andyzeng.github.io">here</a>.</div> -->
-      <div id="footer">
-        <hr>
+      <!-- Footer -->
+      <footer id="footer">
         <ol>
           <li id="fn1">
-            Written in Chinese as 江金雅 and pronunced as Jee-ahng Jin Yah <a href="#fnref1" class="footnote-backref">↩︎</a>
+            Written in Chinese as <strong>江金雅</strong> and pronounced as <em>Jee-ahng Jin Yah</em> <a href="#fnref1" class="footnote-backref">↩︎</a>
           </li>
-          <!-- add more <li>…</li> for each footnote -->
         </ol>
-        Template from <a href="https://github.com/andyzeng/andyzeng.github.io">here</a>.
-        <br>
-        Updated: June 2025.
+        <div class="footer-bottom">
+          <span>© 2026 Yaya (Jinya Jiang)</span>
+          <span>Last updated: Dec 2026</span>
+        </div>
+      </footer>
+    </div>
+
+    <!-- Full-Size Diagram Lightbox -->
+    <div id="lightbox" class="lightbox-backdrop" onclick="closeLightbox(event)" role="dialog" aria-modal="true" aria-label="Diagram preview">
+      <div class="lightbox-content" onclick="event.stopPropagation()">
+        <img id="lightbox-img" src="" alt="" />
+        <div class="lightbox-bar">
+          <span id="lightbox-caption"></span>
+          <div style="display: flex; gap: 0.5rem; align-items: center;">
+            <a id="lightbox-link" class="action-chip" href="#" target="_blank" rel="noopener">Open Link ↗</a>
+            <button class="lightbox-close" onclick="closeLightbox()">Close (Esc)</button>
+          </div>
+        </div>
       </div>
     </div>
 
     <script>
-
-      // Isotope grid.
-      var $grid = $('.grid').isotope({
-        itemSelector: '.list-item',
-        layoutMode: 'fitRows',
-        transitionDuration: 0,
-        stagger: 10,
-        initLayout: false,
-        getSortData: {
-          name: '.name',
-          symbol: '.symbol',
-          number: '.number parseInt',
-          category: '[data-category]',
-          weight: function( itemElem ) {
-            var weight = $( itemElem ).find('.weight').text();
-            return parseFloat( weight.replace( /[\(\)]/g, '') );
-          }
-        }
+      // Interactive mouse aurora spotlight
+      document.addEventListener('mousemove', function(e) {
+        document.documentElement.style.setProperty('--mouse-x', e.clientX + 'px');
+        document.documentElement.style.setProperty('--mouse-y', e.clientY + 'px');
       });
 
-      // Bind filter button click.
-      $('#filters').on( 'click', 'button', function() {
-        var filterValue = $( this ).attr('data-filter');
+      // Theme initialization & toggle
+      function syncThemeIcon() {
+        var isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+        var icon = document.getElementById('theme-icon');
+        if (icon) {
+          icon.textContent = isDark ? '☀️' : '🌙';
+        }
+      }
+
+      function toggleTheme() {
+        var isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+        if (isDark) {
+          document.documentElement.removeAttribute('data-theme');
+          localStorage.setItem('yaya-theme', 'light');
+        } else {
+          document.documentElement.setAttribute('data-theme', 'dark');
+          localStorage.setItem('yaya-theme', 'dark');
+        }
+        syncThemeIcon();
+      }
+
+      var hashToFilter = {
+        '#news': '.highlight',
+        '#pubs': '.publication',
+        '#publications': '.publication',
+        '#opensource': '.projects',
+        '#projects': '.projects',
+        '#interns': '.intern',
+        '#edu': '.edu',
+        '#service': '.service',
+        '#cv': '.cv',
+        '#misc': '.misc',
+        '#links': '.links',
+        '#all': '*'
+      };
+
+      var filterToHash = {
+        '.highlight': '#news',
+        '.publication': '#pubs',
+        '.projects': '#opensource',
+        '.intern': '#interns',
+        '.edu': '#edu',
+        '.service': '#service',
+        '.cv': '#cv',
+        '.misc': '#misc',
+        '.links': '#links',
+        '*': '#all'
+      };
+
+      // Smooth category filtering with staggered entrance animation & deep-link hashes
+      function selectFilter(filterValue, updateUrlHash) {
+        if (!filterValue) filterValue = '.highlight';
         localStorage.setItem('filterValue', filterValue);
-        $grid.isotope({ filter: filterValue });
-      });
 
-      // Change is-checked class on buttons.
-      $('.button-group').each( function( i, buttonGroup ) {
-        var $buttonGroup = $( buttonGroup );
-        $buttonGroup.on( 'click', 'button', function() {
-          $buttonGroup.find('.is-checked').removeClass('is-checked');
-          $( this ).addClass('is-checked');
-        });
-      });
-
-      function update_isotope() {
-        // Retrieve cached button click.
-        var defaultFilterValue = localStorage.getItem('filterValue');
-        if (defaultFilterValue == null) {
-          defaultFilterValue = ".highlight"
+        if (updateUrlHash && filterToHash[filterValue] && history.replaceState) {
+          history.replaceState(null, '', filterToHash[filterValue]);
         }
-        $grid.isotope({ filter: defaultFilterValue });
-        var buttons = document.getElementsByClassName("button");
-        for (var currButton of buttons) {
-          if (currButton.getAttribute('data-filter') == defaultFilterValue) {
-            currButton.classList.add('is-checked');
-          } else {
-            currButton.classList.remove('is-checked');
+
+        // Lazy-load CV PDF iframe only when needed
+        if (filterValue === '.cv' || filterValue === '*') {
+          var cvFrame = document.getElementById('cv-iframe');
+          if (cvFrame && !cvFrame.getAttribute('src')) {
+            cvFrame.setAttribute('src', cvFrame.getAttribute('data-src'));
           }
         }
+
+        var items = document.querySelectorAll('.grid .list-item');
+        var visibleIndex = 0;
+        items.forEach(function(item) {
+          var isAllHeading = item.getAttribute('data-all-only') === 'true';
+          var matches = isAllHeading ? (filterValue === '*') : ((filterValue === '*') || item.matches(filterValue));
+          if (matches) {
+            item.classList.remove('is-hidden');
+            item.style.animation = 'none';
+            item.offsetHeight; // trigger reflow
+            item.style.animation = 'cardEnter 0.34s cubic-bezier(0.22, 1, 0.36, 1) ' + Math.min(visibleIndex * 0.03, 0.25) + 's both';
+            visibleIndex++;
+          } else {
+            item.classList.add('is-hidden');
+          }
+        });
+
+        var buttons = document.querySelectorAll('#filters .button');
+        buttons.forEach(function(btn) {
+          if (btn.getAttribute('data-filter') === filterValue) {
+            btn.classList.add('is-checked');
+          } else {
+            btn.classList.remove('is-checked');
+          }
+        });
       }
 
-      function toggle_bio() {
-        var x = document.getElementById("more-bio");
-        if (x.style.display === "none") {
-          x.style.display = "block";
-        } else {
-          x.style.display = "none";
+      document.getElementById('filters').addEventListener('click', function(e) {
+        var btn = e.target.closest('button[data-filter]');
+        if (!btn) return;
+        selectFilter(btn.getAttribute('data-filter'), true);
+      });
+
+      // Diagram Lightbox preview on thumbnail click
+      document.querySelector('.grid').addEventListener('click', function(e) {
+        var thumb = e.target.closest('a.pub-thumb');
+        if (!thumb) return;
+        var img = thumb.querySelector('img');
+        if (!img) return;
+        e.preventDefault();
+        var lb = document.getElementById('lightbox');
+        document.getElementById('lightbox-img').src = img.getAttribute('src');
+        document.getElementById('lightbox-img').alt = img.getAttribute('alt') || '';
+        document.getElementById('lightbox-caption').textContent = img.getAttribute('alt') || '';
+        document.getElementById('lightbox-link').href = thumb.getAttribute('href');
+        lb.classList.add('open');
+      });
+
+      function closeLightbox() {
+        document.getElementById('lightbox').classList.remove('open');
+      }
+
+      document.addEventListener('keydown', function(e) {
+        if (e.key === 'Escape') closeLightbox();
+      });
+
+      // Bio & Contact expandable drawers
+      function toggleDrawer(drawerId, btnId) {
+        var el = document.getElementById(drawerId);
+        var btn = document.getElementById(btnId);
+        if (!el) return;
+        var isOpen = el.classList.toggle('open');
+        if (btn) btn.classList.toggle('active', isOpen);
+      }
+
+      // BibTeX toggle & copy
+      function toggleBibtex(id) {
+        var el = document.getElementById(id);
+        if (el) el.classList.toggle('open');
+      }
+
+      function copyText(text, btn) {
+        if (!navigator.clipboard) return;
+        navigator.clipboard.writeText(text).then(function() {
+          var prev = btn.textContent;
+          btn.textContent = '✓ Copied';
+          setTimeout(function() { btn.textContent = prev; }, 1600);
+        });
+      }
+
+      function copyBibtex(codeId, btn) {
+        var codeEl = document.getElementById(codeId);
+        if (!codeEl) return;
+        copyText(codeEl.textContent, btn);
+      }
+
+      // Initialize state on load (URL hash overrides cached tab)
+      syncThemeIcon();
+      var currentHash = (window.location.hash || '').toLowerCase();
+      var initialFilter = hashToFilter[currentHash] || localStorage.getItem('filterValue') || '.highlight';
+      if (!document.querySelector('#filters button[data-filter="' + initialFilter + '"]')) {
+        initialFilter = '.highlight';
+      }
+      selectFilter(initialFilter, false);
+
+      window.addEventListener('hashchange', function() {
+        var h = (window.location.hash || '').toLowerCase();
+        if (hashToFilter[h]) {
+          selectFilter(hashToFilter[h], false);
         }
-      }
-      function toggle_contact() {
-        var x = document.getElementById("more-contact");
-        if (x.style.display === "none") {
-          x.style.display = "block";
-        } else {
-          x.style.display = "none";
-        }
-      }
-
-      function toggle_highlights() {
-        var x = document.getElementById("main-highlights");
-        var y = document.getElementById("more-highlights");
-        var b = document.getElementById("toggle_highlights_button")
-        if (y.style.display === "none") {
-          x.style.display = "none";
-          y.style.display = "block";
-          b.innerHTML = "Show less"
-          update_isotope();
-        } else {
-          x.style.display = "block";
-          y.style.display = "none";
-          b.innerHTML = "Show more"
-          update_isotope();
-        }
-      }
-
-      update_isotope();
-
+      });
     </script>
   </body>
 </html>
