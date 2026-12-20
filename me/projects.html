@@ -1,100 +1,110 @@
-<!DOCTYPE HTML>
-<html>
+<!DOCTYPE html>
+<html lang="zh-CN">
   <head>
-    <title>个人项目 - 我的个人空间</title>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=1000">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>个人项目 · Yaya's Life 🐣</title>
+    <link rel="icon" href="../favicon.ico" />
 
-    <link rel="stylesheet" href="../style.css">
-    <link rel="stylesheet" href="blog-style.css">
+    <script>
+      (function() {
+        var t = localStorage.getItem('yaya-theme');
+        if (t === 'dark' || (!t && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+          document.documentElement.setAttribute('data-theme', 'dark');
+        }
+      })();
+    </script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Noto+Sans+SC:wght@400;500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+    <link rel="stylesheet" href="../style.css" />
+    <link rel="stylesheet" href="blog-style.css" />
   </head>
 
-  <body id="body">
+  <body id="body" class="life-home" data-category="projects">
+    <div id="scroll-progress" class="life-scroll-progress" aria-hidden="true"></div>
+    <div class="life-aurora-bg" aria-hidden="true">
+      <div class="life-orb orb-a"></div>
+      <div class="life-orb orb-b"></div>
+      <div class="life-orb orb-c"></div>
+    </div>
+    <div class="life-grid-overlay" aria-hidden="true"></div>
+
     <div id="main">
-      <div id="blog-header">
-        <h1><a href="index.html">我的个人空间</a></h1>
-        <nav id="blog-nav">
-          <a href="articles.html" class="nav-link">文章</a>
-          <a href="links.html" class="nav-link">链接</a>
-          <a href="reading.html" class="nav-link">读书</a>
-          <a href="media.html" class="nav-link">影视</a>
-          <a href="life.html" class="nav-link">日常</a>
-          <a href="projects.html" class="nav-link active">个人项目</a>
-          <a href="../index.html" class="nav-link">主页</a>
-        </nav>
-      </div>
-
-      <hr>
-
-      <!-- Admin form for adding new projects -->
-      <div class="admin-form">
-        <h2>添加新项目</h2>
-        <form onsubmit="handlePostSubmit(event)">
-          <div class="form-group">
-            <label for="title">项目名称</label>
-            <input type="text" id="title" name="title" required>
+      <header class="life-top-nav">
+        <a href="index.html" class="life-brand">
+          <span class="life-brand-dot"></span>
+          <span>Yaya's Life 🐣</span>
+        </a>
+        <div class="life-nav-actions">
+          <div class="mode-switcher">
+            <a href="../index.html" class="mode-pill">🎓 Academic</a>
+            <span class="mode-pill active">🐣 Life</span>
           </div>
-
-          <div class="form-group">
-            <label for="url">项目链接</label>
-            <input type="text" id="url" name="url" placeholder="https://">
-          </div>
-
-          <div class="form-group">
-            <label for="date">日期 (YYYY-MM-DD)</label>
-            <input type="date" id="date" name="date" required>
-          </div>
-
-          <div class="form-group">
-            <label for="excerpt">项目描述</label>
-            <textarea id="excerpt" name="excerpt" rows="5" required></textarea>
-          </div>
-
-          <div class="form-group">
-            <label for="tech">技术栈</label>
-            <input type="text" id="tech" name="tech" placeholder="e.g., React, Python, Flask">
-          </div>
-
-          <input type="hidden" name="category" value="projects">
-
-          <div class="form-actions">
-            <button type="submit" class="btn btn-primary">保存</button>
-            <button type="reset" class="btn btn-secondary">清空</button>
-          </div>
-        </form>
-      </div>
-
-      <div id="blog-content">
-        <h2>个人项目</h2>
-
-        <div class="post-list">
-          <!-- Example project -->
-          <div class="post-item">
-            <p class="post-date">2026.01</p>
-            <div class="post-content">
-              <h3><a href="#">Personal Blog System</a></h3>
-              <p class="post-excerpt">A minimal personal blog with hidden admin forms and localStorage integration. Built with vanilla JavaScript and clean design.</p>
-              <p class="tech-stack"><i>Tech: HTML, CSS, JavaScript, localStorage</i></p>
-            </div>
-          </div>
-
-          <!-- Add more projects here -->
+          <button class="theme-toggle" onclick="toggleTheme()" aria-label="Toggle color theme">
+            <span id="theme-icon">🌙</span>
+          </button>
         </div>
-      </div>
+      </header>
 
-      <div id="footer">
-        <hr>
-        <p>© 2026</p>
+      <nav class="life-subnav">
+        <a href="index.html">✨ 总览</a>
+        <a href="sports.html">🏃‍♀️ 运动</a>
+        <a href="exploring.html">🧭 在探索</a>
+        <a href="articles.html">✍️ 文章</a>
+        <a href="life.html">🌿 日常</a>
+        <a href="reading.html">📚 读书</a>
+        <a href="media.html">🎬 影视</a>
+        <a href="links.html">🔗 链接</a>
+        <a href="projects.html" class="active">🛠️ 项目</a>
+      </nav>
+
+      <section class="life-hero-card">
+        <div class="life-badge">🛠️ Side Quests &amp; Toys</div>
+        <h1 class="life-hero-title">个人小项目</h1>
+        <p class="life-hero-desc">
+          科研之外顺手折腾的小工具、玩具项目和实验性想法。
+        </p>
+      </section>
+
+      <section class="bento-grid" aria-label="Featured Side Projects">
+        <a href="https://github.com/yayajjiang/PaperTrace" target="_blank" rel="noopener" class="bento-card tilt-enabled">
+          <div class="bento-top">
+            <span class="bento-icon">🔬</span>
+            <span class="stage-pill stage-building">Open Source</span>
+          </div>
+          <h3>PaperTrace &amp; Claude Code Skills</h3>
+          <p>双语交互式论文精读平台 + 5 个模块化科研 Agent Skills，让每天追论文和写实验都更丝滑。</p>
+          <span class="bento-arrow">前往 GitHub →</span>
+        </a>
+
+        <a href="index.html" class="bento-card tilt-enabled">
+          <div class="bento-top">
+            <span class="bento-icon">🐣</span>
+            <span class="stage-pill stage-active">Live</span>
+          </div>
+          <h3>Yaya's Life Space</h3>
+          <p>双模式个人网站（Academic ↔ Life）+ Warm Aurora 毛玻璃风 + 零维护静态 Markdown / JSON + Git。</p>
+          <span class="bento-arrow">浏览总览 →</span>
+        </a>
+      </section>
+
+      <div class="section-head">
+        <h2>更多记录</h2>
+        <span>编辑 me/data/posts.json 更新</span>
       </div>
+      <div class="post-list"></div>
+
+      <footer id="footer">
+        <span>© 2026 Yaya's Life Space · 🛠️</span>
+        <a href="index.html">← 返回 Life 总览</a>
+      </footer>
     </div>
 
-    <!-- Supabase SDK -->
-    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-
-    <!-- Blog scripts -->
-    <script src="config.js"></script>
-    <script src="supabase-client.js"></script>
     <script src="data-layer.js"></script>
+    <script src="life-ui.js"></script>
     <script src="blog.js"></script>
   </body>
 </html>

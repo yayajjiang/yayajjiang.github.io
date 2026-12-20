@@ -41,23 +41,31 @@
   </head>
 
   <body id="body" class="aurora-home">
-    <!-- Ambient Aurora Background & Interactive Spotlight -->
+    <!-- Scroll Progress Aurora Bar -->
+    <div id="scroll-progress" class="scroll-progress" aria-hidden="true"></div>
+
+    <!-- Ambient Aurora Background, Grid & Interactive Neural Canvas -->
     <div class="aurora-bg" aria-hidden="true">
       <div class="aurora-orb orb-1"></div>
       <div class="aurora-orb orb-2"></div>
       <div class="aurora-orb orb-3"></div>
     </div>
     <div class="aurora-grid-overlay" aria-hidden="true"></div>
+    <canvas id="neural-canvas" aria-hidden="true"></canvas>
 
     <div id="main">
       <!-- Floating Glass Navigation -->
       <header class="top-nav">
-        <a href="#" class="nav-brand" onclick="selectFilter('.highlight'); return false;">
+        <a href="#" class="nav-brand" onclick="selectFilter('.highlight', true); return false;">
           <span class="brand-dot"></span>
           <span>Yaya Jiang</span>
         </a>
         <div class="nav-actions">
-          <a href="me/" class="about-me-pill duck-cursor">🐣 About Me 🐣</a>
+          <div class="mode-switcher" role="navigation" aria-label="Site Mode">
+            <span class="mode-pill active">🎓 Academic</span>
+            <a href="me/" class="mode-pill duck-cursor" title="Switch to Yaya's Life Version">🐣 Life</a>
+          </div>
+          <button class="cmd-trigger" onclick="openCmdPalette()" aria-label="Open quick jump command palette" title="Quick Jump (⌘K / Ctrl+K)">⌘K</button>
           <button id="theme-toggle" class="theme-toggle" onclick="toggleTheme()" aria-label="Toggle color theme" title="Switch Dark / Light Mode">
             <span id="theme-icon">🌙</span>
           </button>
@@ -77,6 +85,12 @@
             <span class="hero-subname">
               (Jinya Jiang)<sup id="fnref1"><a href="#fn1" class="footnote-ref" title="江金雅 · Jee-ahng Jin Yah">1</a></sup>
             </span>
+          </div>
+
+          <div class="typewriter-line" aria-live="polite">
+            <span class="typewriter-prefix">&gt;_</span>
+            <span id="typewriter-text">Building AI Agents &amp; Modular Skills</span>
+            <span class="typewriter-caret" aria-hidden="true"></span>
           </div>
 
           <p class="hero-lead">
@@ -176,8 +190,8 @@
         <div id="filters" class="button-group" role="tablist" aria-label="Content Sections">
           <button class="button is-checked" data-filter=".highlight">🔥 News</button>
           <button class="button" data-filter=".publication">💡 Pubs <span class="tab-count">6</span></button>
-          <button class="button" data-filter=".projects">🚀 Open Source <span class="tab-count">5</span></button>
-          <button class="button" data-filter=".intern">👩‍💻 Interns</button>
+          <button class="button" data-filter=".projects">🚀 Open Source <span class="tab-count">6</span></button>
+          <button class="button" data-filter=".intern">👩‍💻 Experience</button>
           <button class="button" data-filter=".edu">🎓 Edu</button>
           <button class="button" data-filter=".service">📚 Service</button>
           <button class="button" data-filter=".cv">📃 CV</button>
@@ -457,7 +471,7 @@
             <div class="pub-body">
               <div class="pub-badges">
                 <span class="venue-badge venue-emnlp">EMNLP 2024</span>
-                <span class="highlight-metric">🏷️ Open-World Weak Supervision</span>
+                <span class="highlight-metric">🏷️ +40% Label Space Coverage</span>
               </div>
               <h3 class="pub-title">
                 <a href="https://aclanthology.org/2024.emnlp-main.841/" target="_blank" rel="noopener">Open-world Multi-label Text Classification with Extremely Weak Supervision</a>
@@ -466,7 +480,7 @@
                 Xintong Li, <span class="author-me">Jinya Jiang</span>, Ria Dharmani, Jayanth Srinivasa, Gaowen Liu, Jingbo Shang
               </p>
               <p class="pub-summary">
-                Discovers emerging long-tail label spaces directly from raw unlabeled corpora via LLM keyphrase clustering and zero-shot entailment refinement without human-curated taxonomies.
+                Pioneered <strong>X-MLClass</strong>, discovering emerging long-tail label spaces directly from raw unlabeled corpora via LLM keyphrase clustering and zero-shot entailment refinement—expanding label space coverage by <strong>40%</strong> over traditional methods.
               </p>
               <div class="pub-actions">
                 <a class="action-chip" href="https://aclanthology.org/2024.emnlp-main.841/" target="_blank" rel="noopener">📄 Paper</a>
@@ -644,18 +658,41 @@
             <div class="pub-body">
               <div class="pub-badges">
                 <span class="venue-badge venue-sigcse">📄 Applied ML System</span>
-                <span class="highlight-metric">Machine Learning · Python (Flask)</span>
+                <span class="highlight-metric">BERT · RoBERTa · LayoutLM · Flask</span>
               </div>
               <h3 class="pub-title">
                 <a href="https://ersp.ucsd.edu/" target="_blank" rel="noopener">Efficient Document Processing · ERSP, UC San Diego</a>
               </h3>
-              <div class="meta-subtitle" style="margin-bottom: 0.1rem;">Undergraduate ML Researcher · Sep. 2022 – Jun. 2023</div>
+              <div class="meta-subtitle" style="margin-bottom: 0.1rem;">Undergraduate ML Researcher &amp; Web Dev · Sep. 2022 – Sep. 2023</div>
               <p class="pub-summary">
-                Built automated ML document verification workflows for the International Students &amp; Programs Office (ISPO) to accelerate student document review.
+                Fine-tuned <strong>BERT, RoBERTa, and LayoutLM</strong> QA models and deployed a Flask application for UCSD's International Students &amp; Programs Office (ISPO) to highlight critical fields in offer letters, plus contributed to the layout-preserving PDF annotation platform <strong>DOCMASTER</strong>.
               </p>
               <div class="pub-actions">
                 <a class="action-chip" href="https://drive.google.com/file/d/1eHBalP8zwOkklIgFU8JS1zAzAvL0DcaB/view?usp=sharing" target="_blank" rel="noopener">🖼️ Poster</a>
+                <a class="action-chip" href="https://aclanthology.org/2024.naacl-demo.13/" target="_blank" rel="noopener">📄 Related: DOCMASTER (NAACL '24)</a>
               </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Project 6: Kaggle Top-3 -->
+        <div class="list-item projects" data-category="projects">
+          <div class="glass-card pub-card">
+            <a href="images/kaggle_top3.svg" target="_blank" rel="noopener" class="pub-thumb">
+              <img src="images/kaggle_top3.svg" alt="Taxi Ride Duration Prediction · Kaggle Top-3" />
+            </a>
+            <div class="pub-body">
+              <div class="pub-badges">
+                <span class="venue-badge venue-neurips">🏆 Top-3 Kaggle Finish</span>
+                <span class="highlight-metric">MLP · 6,240 XGBoost Ensemble</span>
+              </div>
+              <h3 class="pub-title">
+                <a href="images/kaggle_top3.svg" target="_blank" rel="noopener">Taxi Ride Duration Prediction · Deep Learning &amp; Ensemble</a>
+              </h3>
+              <div class="meta-subtitle" style="margin-bottom: 0.1rem;">Deep Learning Developer · UC San Diego · Mar. 2023 – Jun. 2023</div>
+              <p class="pub-summary">
+                Engineered Haversine distance and cyclic time features, combined an <strong>embedding-layer MLP</strong> with Random Forest and an ensemble of <strong>6,240 hyperparameter-tuned XGBoost regressors</strong>, and introduced validation-based voting to handle extreme trips—achieving a <strong>Top-3 finish</strong>.
+              </p>
             </div>
           </div>
         </div>
@@ -672,7 +709,7 @@
             </a>
             <div class="card-info">
               <h3><a href="https://www.amazon.com/" target="_blank" rel="noopener">Amazon</a></h3>
-              <div class="meta-subtitle">Jr. Applied Scientist Intern · Jun. 2025 – Jun. 2026</div>
+              <div class="meta-subtitle">Jr. Applied Scientist Intern · San Diego, CA · Jun. 2025 – Jun. 2026</div>
               <p class="card-desc">Applied machine learning, LLM agent workflows, and large-scale modeling &amp; experimentation.</p>
             </div>
           </div>
@@ -685,8 +722,8 @@
             </a>
             <div class="card-info">
               <h3><a href="https://www.meituan.com/en-US/about-us" target="_blank" rel="noopener">Meituan</a></h3>
-              <div class="meta-subtitle">Software Engineer Intern · Jun. 2024 – Sep. 2024</div>
-              <p class="card-desc">Backend &amp; platform engineering for high-throughput production services.</p>
+              <div class="meta-subtitle">Software Engineer Intern · Beijing · Jun. 2024 – Sep. 2024</div>
+              <p class="card-desc">Shipped a real-time React/Redux update platform (<strong>+300% productivity</strong>, <strong>−80% data update time</strong>), engineered accessible dynamic font scaling across core user journeys, and built Appium automated test suites for price-label validation.</p>
             </div>
           </div>
         </div>
@@ -713,6 +750,12 @@
         </div>
 
         <!-- ==================== TEACHING & SERVICE ==================== -->
+        <div class="list-item service section-heading-item" data-category="service">
+          <div class="service-impact-pill">
+            ✨ 200+ Lab &amp; Office Hours · 400+ Student Issues Resolved · Python / Java / C
+          </div>
+        </div>
+
         <div class="list-item service section-heading-item" data-category="service">
           <h2>👩‍🏫 Teaching Assistant</h2>
         </div>
@@ -784,6 +827,22 @@
 
         <div class="list-item misc" data-category="misc">
           <div class="glass-card" style="flex-direction: column; width: 100%;">
+            <div class="life-portal-card">
+              <div class="life-portal-header">
+                <div>
+                  <h3 style="font-size: 1.2rem; font-weight: 800; margin-bottom: 0.2rem;">🐣 Explore My Life Version</h3>
+                  <p class="card-desc" style="font-size: 0.9rem;">Beyond research &amp; papers — sports logs, what I'm actively learning, personal essays, books, and daily snapshots.</p>
+                </div>
+                <a class="action-chip" href="me/" style="background: linear-gradient(135deg, #f97316, #ec4899); color: #fff !important; border-color: transparent;">Enter Life Space →</a>
+              </div>
+              <div class="life-portal-chips">
+                <a class="life-portal-chip duck-cursor" href="me/sports.html">🏃‍♀️ Sports</a>
+                <a class="life-portal-chip duck-cursor" href="me/exploring.html">🧭 Exploring &amp; Learning</a>
+                <a class="life-portal-chip duck-cursor" href="me/articles.html">✍️ Personal Blog</a>
+                <a class="life-portal-chip duck-cursor" href="me/reading.html">📚 Reading</a>
+                <a class="life-portal-chip duck-cursor" href="me/life.html">🌿 Daily Life</a>
+              </div>
+            </div>
             <div>
               <h3 style="font-size: 1.18rem; font-weight: 700; margin-bottom: 0.45rem;">🏓 Life &amp; Hobbies</h3>
               <p class="card-desc">
@@ -869,12 +928,33 @@
       </div>
     </div>
 
+    <!-- Command Palette (⌘K / Ctrl+K) -->
+    <div id="cmd-backdrop" class="cmd-backdrop" onclick="closeCmdPalette()" role="dialog" aria-modal="true" aria-label="Quick Jump Command Palette">
+      <div class="cmd-modal" onclick="event.stopPropagation()">
+        <div class="cmd-header">
+          <span style="font-size: 1rem;">⌘</span>
+          <input id="cmd-input" class="cmd-input" type="text" placeholder="Jump to section, paper, project, or switch to Life Mode..." autocomplete="off" />
+          <span class="cmd-kbd">ESC</span>
+        </div>
+        <div id="cmd-list" class="cmd-list"></div>
+      </div>
+    </div>
+
     <script>
       // Interactive mouse aurora spotlight
       document.addEventListener('mousemove', function(e) {
         document.documentElement.style.setProperty('--mouse-x', e.clientX + 'px');
         document.documentElement.style.setProperty('--mouse-y', e.clientY + 'px');
       });
+
+      // Fixed scroll progress bar
+      window.addEventListener('scroll', function() {
+        var bar = document.getElementById('scroll-progress');
+        if (!bar) return;
+        var docH = document.documentElement.scrollHeight - window.innerHeight;
+        var pct = docH > 0 ? Math.min(100, Math.max(0, (window.scrollY / docH) * 100)) : 0;
+        bar.style.width = pct + '%';
+      }, { passive: true });
 
       // Theme initialization & toggle
       function syncThemeIcon() {
@@ -897,6 +977,169 @@
         syncThemeIcon();
       }
 
+      // Cycling role typewriter in Hero
+      (function initTypewriter() {
+        var el = document.getElementById('typewriter-text');
+        if (!el) return;
+        if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+          return;
+        }
+        var phrases = [
+          'Building AI Agents & Modular Skills',
+          'Multi-Agent LLM Serving & Systems',
+          'Efficient Diffusion LLM Inference (NeurIPS \'26)',
+          'Open-Source Agent Benchmarks (SkillsBench · SciTra)'
+        ];
+        var pIdx = 0;
+        var cIdx = phrases[0].length;
+        var deleting = true;
+
+        function tick() {
+          var current = phrases[pIdx];
+          if (deleting) {
+            cIdx--;
+            el.textContent = current.slice(0, cIdx);
+            if (cIdx <= 0) {
+              deleting = false;
+              pIdx = (pIdx + 1) % phrases.length;
+              setTimeout(tick, 320);
+              return;
+            }
+            setTimeout(tick, 24);
+          } else {
+            cIdx++;
+            el.textContent = current.slice(0, cIdx);
+            if (cIdx >= current.length) {
+              deleting = true;
+              setTimeout(tick, 2000);
+              return;
+            }
+            setTimeout(tick, 44);
+          }
+        }
+        setTimeout(tick, 1800);
+      })();
+
+      // Interactive neural/agent-graph constellation canvas
+      (function initNeuralCanvas() {
+        var canvas = document.getElementById('neural-canvas');
+        if (!canvas || !canvas.getContext) return;
+        if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+          return;
+        }
+        var ctx = canvas.getContext('2d');
+        var width = 0, height = 0;
+        var mouse = { x: -9999, y: -9999 };
+        var nodes = [];
+
+        function resize() {
+          width = canvas.width = window.innerWidth;
+          height = canvas.height = window.innerHeight;
+          var count = width < 768 ? 22 : 44;
+          nodes = [];
+          for (var i = 0; i < count; i++) {
+            nodes.push({
+              x: Math.random() * width,
+              y: Math.random() * height,
+              vx: (Math.random() - 0.5) * 0.42,
+              vy: (Math.random() - 0.5) * 0.42,
+              r: 1.4 + Math.random() * 1.8
+            });
+          }
+        }
+
+        window.addEventListener('resize', resize, { passive: true });
+        window.addEventListener('mousemove', function(e) {
+          mouse.x = e.clientX;
+          mouse.y = e.clientY;
+        }, { passive: true });
+        window.addEventListener('mouseout', function() {
+          mouse.x = -9999;
+          mouse.y = -9999;
+        });
+
+        resize();
+
+        function draw() {
+          ctx.clearRect(0, 0, width, height);
+          var isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+          var nodeColor = isDark ? 'rgba(129, 140, 248, 0.72)' : 'rgba(79, 70, 229, 0.45)';
+          var lineRGB = isDark ? '56, 189, 248' : '99, 102, 241';
+
+          for (var i = 0; i < nodes.length; i++) {
+            var a = nodes[i];
+            a.x += a.vx;
+            a.y += a.vy;
+            if (a.x < 0 || a.x > width) a.vx *= -1;
+            if (a.y < 0 || a.y > height) a.vy *= -1;
+
+            // Gentle attraction toward pointer
+            var mdx = mouse.x - a.x;
+            var mdy = mouse.y - a.y;
+            var mdist = Math.hypot(mdx, mdy);
+            if (mdist < 140 && mdist > 0.1) {
+              a.x += (mdx / mdist) * 0.35;
+              a.y += (mdy / mdist) * 0.35;
+              ctx.beginPath();
+              ctx.strokeStyle = 'rgba(' + lineRGB + ', ' + (0.28 * (1 - mdist / 140)).toFixed(3) + ')';
+              ctx.lineWidth = 1;
+              ctx.moveTo(a.x, a.y);
+              ctx.lineTo(mouse.x, mouse.y);
+              ctx.stroke();
+            }
+
+            ctx.beginPath();
+            ctx.fillStyle = nodeColor;
+            ctx.arc(a.x, a.y, a.r, 0, Math.PI * 2);
+            ctx.fill();
+
+            for (var j = i + 1; j < nodes.length; j++) {
+              var b = nodes[j];
+              var dist = Math.hypot(a.x - b.x, a.y - b.y);
+              if (dist < 135) {
+                ctx.beginPath();
+                ctx.strokeStyle = 'rgba(' + lineRGB + ', ' + (0.16 * (1 - dist / 135)).toFixed(3) + ')';
+                ctx.lineWidth = 0.85;
+                ctx.moveTo(a.x, a.y);
+                ctx.lineTo(b.x, b.y);
+                ctx.stroke();
+              }
+            }
+          }
+          requestAnimationFrame(draw);
+        }
+        draw();
+      })();
+
+      // Subtle 3D tilt + holographic specular sheen on desktop fine pointers
+      (function initCardTilt() {
+        var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        var fine = window.matchMedia && window.matchMedia('(pointer: fine)').matches;
+        if (!fine) return;
+
+        function bindCard(card) {
+          card.addEventListener('mousemove', function(e) {
+            var rect = card.getBoundingClientRect();
+            var x = e.clientX - rect.left;
+            var y = e.clientY - rect.top;
+            card.style.setProperty('--mx', x + 'px');
+            card.style.setProperty('--my', y + 'px');
+            if (!reduced && card.classList.contains('glass-card') && !card.classList.contains('cv-frame-card')) {
+              var rx = ((y / rect.height) - 0.5) * -4.2;
+              var ry = ((x / rect.width) - 0.5) * 4.2;
+              card.classList.add('is-tilting');
+              card.style.transform = 'perspective(900px) rotateX(' + rx.toFixed(2) + 'deg) rotateY(' + ry.toFixed(2) + 'deg) translateY(-3px)';
+            }
+          });
+          card.addEventListener('mouseleave', function() {
+            card.classList.remove('is-tilting');
+            card.style.transform = '';
+          });
+        }
+
+        document.querySelectorAll('.glass-card, #intro').forEach(bindCard);
+      })();
+
       var hashToFilter = {
         '#news': '.highlight',
         '#pubs': '.publication',
@@ -904,6 +1147,7 @@
         '#opensource': '.projects',
         '#projects': '.projects',
         '#interns': '.intern',
+        '#experience': '.intern',
         '#edu': '.edu',
         '#service': '.service',
         '#cv': '.cv',
@@ -916,7 +1160,7 @@
         '.highlight': '#news',
         '.publication': '#pubs',
         '.projects': '#opensource',
-        '.intern': '#interns',
+        '.intern': '#experience',
         '.edu': '#edu',
         '.service': '#service',
         '.cv': '#cv',
@@ -993,8 +1237,123 @@
         document.getElementById('lightbox').classList.remove('open');
       }
 
+      // Command Palette (⌘K / Ctrl+K)
+      var cmdItems = [
+        { group: 'Navigate', icon: '🐣', title: 'Switch to Life Version (Sports · Exploring · Blog)', meta: '/me/', action: function() { window.location.href = 'me/'; } },
+        { group: 'Navigate', icon: '🔥', title: 'Latest News', meta: '#news', action: function() { selectFilter('.highlight', true); } },
+        { group: 'Navigate', icon: '💡', title: 'Publications (6)', meta: '#pubs', action: function() { selectFilter('.publication', true); } },
+        { group: 'Navigate', icon: '🚀', title: 'Open Source & Projects (6)', meta: '#opensource', action: function() { selectFilter('.projects', true); } },
+        { group: 'Navigate', icon: '👩‍💻', title: 'Industry Experience (Amazon · Meituan)', meta: '#experience', action: function() { selectFilter('.intern', true); } },
+        { group: 'Navigate', icon: '🎓', title: 'Education', meta: '#edu', action: function() { selectFilter('.edu', true); } },
+        { group: 'Navigate', icon: '📚', title: 'Teaching & Service', meta: '#service', action: function() { selectFilter('.service', true); } },
+        { group: 'Navigate', icon: '📃', title: 'Curriculum Vitae (PDF)', meta: '#cv', action: function() { selectFilter('.cv', true); } },
+        { group: 'Navigate', icon: '🧩', title: 'Misc & Coffee Chat', meta: '#misc', action: function() { selectFilter('.misc', true); } },
+        { group: 'Navigate', icon: '✨', title: 'Show All Sections', meta: '#all', action: function() { selectFilter('*', true); } },
+        { group: 'Papers', icon: '🖧', title: 'Multi-Agent LLM Serving Is a Full-Stack Problem', meta: 'arXiv 2026', action: function() { selectFilter('.publication', true); window.open('https://arxiv.org/search/?query=Multi-Agent+LLM+Serving+Is+a+Full-Stack+Problem&searchtype=title', '_blank'); } },
+        { group: 'Papers', icon: '🎓', title: 'Better Plans, Better Outcomes (CompassX)', meta: 'SIGCSE TS 2027', action: function() { window.open('https://arxiv.org/abs/2611.05143', '_blank'); } },
+        { group: 'Papers', icon: '⚡', title: 'SimSD: Speculative Decoding in Diffusion LLMs', meta: 'NeurIPS 2026', action: function() { window.open('https://arxiv.org/abs/2606.02544', '_blank'); } },
+        { group: 'Papers', icon: '🤖', title: 'Towards Agentic Intelligence for Materials Science', meta: 'arXiv 2026', action: function() { window.open('https://arxiv.org/abs/2602.00169', '_blank'); } },
+        { group: 'Papers', icon: '🏷️', title: 'X-MLClass: Open-world Multi-label Text Classification', meta: 'EMNLP 2024', action: function() { window.open('https://aclanthology.org/2024.emnlp-main.841/', '_blank'); } },
+        { group: 'Papers', icon: '📘', title: 'Understanding California\'s CS Transfer Pathways', meta: 'SIGCSE 2024', action: function() { window.open('https://dl.acm.org/doi/10.1145/3626252.3630956', '_blank'); } },
+        { group: 'Open Source', icon: '🌟', title: 'SkillsBench: Agent Skills Benchmark', meta: 'GitHub', action: function() { window.open('https://github.com/benchflow-ai/skillsbench', '_blank'); } },
+        { group: 'Open Source', icon: '🔬', title: 'PaperTrace & Claude Code Agent Skills', meta: 'GitHub', action: function() { window.open('https://github.com/yayajjiang/PaperTrace', '_blank'); } },
+        { group: 'Open Source', icon: '🧭', title: 'SciTra: Cost-Aware Science Trajectory', meta: 'scitra.org', action: function() { window.open('https://scitra.org', '_blank'); } },
+        { group: 'Actions', icon: '🌗', title: 'Toggle Dark / Light Theme', meta: 'Theme', action: function() { toggleTheme(); } },
+        { group: 'Actions', icon: '📧', title: 'Copy Email (yayajinyajiang@gmail.com)', meta: 'Copy', action: function() { if (navigator.clipboard) navigator.clipboard.writeText('yayajinyajiang@gmail.com'); } }
+      ];
+      var cmdActiveIdx = 0;
+      var cmdFiltered = cmdItems.slice();
+
+      function renderCmdList() {
+        var list = document.getElementById('cmd-list');
+        if (!list) return;
+        if (cmdFiltered.length === 0) {
+          list.innerHTML = '<div class="cmd-empty">No matching commands found.</div>';
+          return;
+        }
+        var lastGroup = '';
+        var html = '';
+        cmdFiltered.forEach(function(item, idx) {
+          if (item.group !== lastGroup) {
+            lastGroup = item.group;
+            html += '<div class="cmd-group-label">' + item.group + '</div>';
+          }
+          html += '<button class="cmd-item' + (idx === cmdActiveIdx ? ' selected' : '') + '" data-cmd-idx="' + idx + '">'
+            + '<span class="cmd-item-left"><span>' + item.icon + '</span><span class="cmd-item-title">' + item.title + '</span></span>'
+            + '<span class="cmd-item-meta">' + item.meta + '</span>'
+            + '</button>';
+        });
+        list.innerHTML = html;
+        var sel = list.querySelector('.cmd-item.selected');
+        if (sel && sel.scrollIntoView) sel.scrollIntoView({ block: 'nearest' });
+      }
+
+      function openCmdPalette() {
+        var bd = document.getElementById('cmd-backdrop');
+        var input = document.getElementById('cmd-input');
+        if (!bd || !input) return;
+        bd.classList.add('open');
+        input.value = '';
+        cmdFiltered = cmdItems.slice();
+        cmdActiveIdx = 0;
+        renderCmdList();
+        setTimeout(function() { input.focus(); }, 20);
+      }
+
+      function closeCmdPalette() {
+        var bd = document.getElementById('cmd-backdrop');
+        if (bd) bd.classList.remove('open');
+      }
+
+      document.getElementById('cmd-input').addEventListener('input', function(e) {
+        var q = e.target.value.trim().toLowerCase();
+        cmdFiltered = cmdItems.filter(function(item) {
+          return !q || (item.title + ' ' + item.meta + ' ' + item.group).toLowerCase().indexOf(q) !== -1;
+        });
+        cmdActiveIdx = 0;
+        renderCmdList();
+      });
+
+      document.getElementById('cmd-list').addEventListener('click', function(e) {
+        var btn = e.target.closest('.cmd-item');
+        if (!btn) return;
+        var idx = parseInt(btn.getAttribute('data-cmd-idx'), 10);
+        if (cmdFiltered[idx]) {
+          closeCmdPalette();
+          cmdFiltered[idx].action();
+        }
+      });
+
       document.addEventListener('keydown', function(e) {
-        if (e.key === 'Escape') closeLightbox();
+        var bd = document.getElementById('cmd-backdrop');
+        var isCmdOpen = bd && bd.classList.contains('open');
+        if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+          e.preventDefault();
+          if (isCmdOpen) closeCmdPalette();
+          else openCmdPalette();
+          return;
+        }
+        if (e.key === 'Escape') {
+          closeLightbox();
+          closeCmdPalette();
+          return;
+        }
+        if (isCmdOpen) {
+          if (e.key === 'ArrowDown') {
+            e.preventDefault();
+            cmdActiveIdx = (cmdActiveIdx + 1) % Math.max(1, cmdFiltered.length);
+            renderCmdList();
+          } else if (e.key === 'ArrowUp') {
+            e.preventDefault();
+            cmdActiveIdx = (cmdActiveIdx - 1 + Math.max(1, cmdFiltered.length)) % Math.max(1, cmdFiltered.length);
+            renderCmdList();
+          } else if (e.key === 'Enter' && cmdFiltered[cmdActiveIdx]) {
+            e.preventDefault();
+            var act = cmdFiltered[cmdActiveIdx].action;
+            closeCmdPalette();
+            act();
+          }
+        }
       });
 
       // Bio & Contact expandable drawers

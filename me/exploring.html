@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>在探索 &amp; 在学习 · Yaya's Life 🐣</title>
+    <link rel="icon" href="../favicon.ico" />
+
+    <script>
+      (function() {
+        var t = localStorage.getItem('yaya-theme');
+        if (t === 'dark' || (!t && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+          document.documentElement.setAttribute('data-theme', 'dark');
+        }
+      })();
+    </script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Noto+Sans+SC:wght@400;500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+    <link rel="stylesheet" href="../style.css" />
+    <link rel="stylesheet" href="blog-style.css" />
+  </head>
+
+  <body id="body" class="life-home" data-category="exploring">
+    <div id="scroll-progress" class="life-scroll-progress" aria-hidden="true"></div>
+    <div class="life-aurora-bg" aria-hidden="true">
+      <div class="life-orb orb-a"></div>
+      <div class="life-orb orb-b"></div>
+      <div class="life-orb orb-c"></div>
+    </div>
+    <div class="life-grid-overlay" aria-hidden="true"></div>
+
+    <div id="main">
+      <header class="life-top-nav">
+        <a href="index.html" class="life-brand">
+          <span class="life-brand-dot"></span>
+          <span>Yaya's Life 🐣</span>
+        </a>
+        <div class="life-nav-actions">
+          <div class="mode-switcher">
+            <a href="../index.html" class="mode-pill">🎓 Academic</a>
+            <span class="mode-pill active">🐣 Life</span>
+          </div>
+          <button class="theme-toggle" onclick="toggleTheme()" aria-label="Toggle color theme">
+            <span id="theme-icon">🌙</span>
+          </button>
+        </div>
+      </header>
+
+      <nav class="life-subnav">
+        <a href="index.html">✨ 总览</a>
+        <a href="sports.html">🏃‍♀️ 运动</a>
+        <a href="exploring.html" class="active">🧭 在探索</a>
+        <a href="articles.html">✍️ 文章</a>
+        <a href="life.html">🌿 日常</a>
+        <a href="reading.html">📚 读书</a>
+        <a href="media.html">🎬 影视</a>
+        <a href="links.html">🔗 链接</a>
+        <a href="projects.html">🛠️ 项目</a>
+      </nav>
+
+      <section class="life-hero-card">
+        <div class="life-badge">🧭 Now · Curiosity Radar</div>
+        <h1 class="life-hero-title">最近在探索 &amp; 在学习</h1>
+        <p class="life-hero-desc">
+          保持好奇心是最棒的超能力。这里记录我当下正在系统学习、动手折腾、或者悄悄放进“以后想试试”清单里的主题。
+        </p>
+      </section>
+
+      <!-- Interactive Status Filter Chips -->
+      <div class="life-filter-bar" role="tablist" aria-label="按阶段筛选">
+        <button class="life-filter-btn active" data-life-filter="all">✨ 全部</button>
+        <button class="life-filter-btn" data-life-filter="learning">🔥 在学</button>
+        <button class="life-filter-btn" data-life-filter="building">🧪 在折腾</button>
+        <button class="life-filter-btn" data-life-filter="curious">🌱 好奇清单</button>
+      </div>
+
+      <!-- Curated Learning & Exploration Bento -->
+      <section class="bento-grid" aria-label="探索与学习主题">
+        <div class="bento-card tilt-enabled bento-filter-item" data-tags="building">
+          <div class="bento-top">
+            <span class="bento-icon">🤖</span>
+            <span class="stage-pill stage-building">🧪 在折腾</span>
+          </div>
+          <h3>Agent Skills &amp; 自动化科研工作流</h3>
+          <p>把日常读论文、写代码、信息筛选拆解成可复用的模块化 Skill，让 AI Agent 真正变成靠谱的个人研究搭档。</p>
+          <div class="progress-track"><div class="progress-fill" style="width: 82%;"></div></div>
+          <div class="bento-mini-links">
+            <span class="mood-chip">Claude Code</span>
+            <span class="mood-chip">PaperTrace</span>
+            <span class="mood-chip">Evals</span>
+          </div>
+        </div>
+
+        <div class="bento-card tilt-enabled bento-filter-item" data-tags="learning">
+          <div class="bento-top">
+            <span class="bento-icon">🎨</span>
+            <span class="stage-pill stage-active">🔥 在学</span>
+          </div>
+          <h3>Generative UI &amp; 互动视觉设计</h3>
+          <p>研究如何把抽象的算法原理做成一眼看懂的交互式网页与微动效，让技术内容既严谨又好看好玩。</p>
+          <div class="progress-track"><div class="progress-fill" style="width: 68%;"></div></div>
+          <div class="bento-mini-links">
+            <span class="mood-chip">Canvas</span>
+            <span class="mood-chip">SVG</span>
+            <span class="mood-chip">Glassmorphism</span>
+          </div>
+        </div>
+
+        <div class="bento-card tilt-enabled bento-filter-item" data-tags="learning">
+          <div class="bento-top">
+            <span class="bento-icon">📷</span>
+            <span class="stage-pill stage-active">🔥 在学</span>
+          </div>
+          <h3>摄影构图与光影叙事</h3>
+          <p>练习用手机和相机捕捉日常里的黄金时刻、海岸线与旅行瞬间，试着做更克制耐看的调色。</p>
+          <div class="progress-track"><div class="progress-fill" style="width: 55%;"></div></div>
+          <div class="bento-mini-links">
+            <span class="mood-chip">构图</span>
+            <span class="mood-chip">街拍</span>
+            <span class="mood-chip">自然光</span>
+          </div>
+        </div>
+
+        <div class="bento-card tilt-enabled bento-filter-item" data-tags="building">
+          <div class="bento-top">
+            <span class="bento-icon">🎾</span>
+            <span class="stage-pill stage-building">🧪 在折腾</span>
+          </div>
+          <h3>球拍技术细节 &amp; 体能系统</h3>
+          <p>拆解网球正手发力链和羽毛球步法，把“科学训练 + 复盘”的思路也用到自己喜欢的运动里。</p>
+          <div class="progress-track"><div class="progress-fill" style="width: 62%;"></div></div>
+          <div class="bento-mini-links">
+            <span class="mood-chip">动作复盘</span>
+            <span class="mood-chip">步法节奏</span>
+          </div>
+        </div>
+
+        <div class="bento-card tilt-enabled bento-filter-item" data-tags="curious">
+          <div class="bento-top">
+            <span class="bento-icon">📚</span>
+            <span class="stage-pill stage-curious">🌱 好奇清单</span>
+          </div>
+          <h3>认知科学、学习科学与写作表达</h3>
+          <p>从做教育研究延伸出来的好奇心：人到底是怎么学会复杂东西的？如何写出真正清晰有力的文章？</p>
+          <div class="progress-track"><div class="progress-fill" style="width: 40%;"></div></div>
+          <div class="bento-mini-links">
+            <span class="mood-chip">元认知</span>
+            <span class="mood-chip">长文写作</span>
+          </div>
+        </div>
+
+        <div class="bento-card tilt-enabled bento-filter-item" data-tags="curious">
+          <div class="bento-top">
+            <span class="bento-icon">🗺️</span>
+            <span class="stage-pill stage-curious">🌱 好奇清单</span>
+          </div>
+          <h3>更多旅行目的地 &amp; 城市观察</h3>
+          <p>喜欢去没去过的地方看建筑、博物馆、咖啡馆和当地人的生活节奏，顺手整理属于自己的城市小指南。</p>
+          <div class="progress-track"><div class="progress-fill" style="width: 35%;"></div></div>
+          <div class="bento-mini-links">
+            <span class="mood-chip">City Walk</span>
+            <span class="mood-chip">旅行笔记</span>
+          </div>
+        </div>
+      </section>
+
+      <div class="section-head">
+        <h2>探索笔记 &amp; 学习记录</h2>
+        <span>编辑 me/data/posts.json 或 me/posts/*.md 更新</span>
+      </div>
+      <div class="post-list"></div>
+
+      <footer id="footer">
+        <span>© 2026 Yaya's Life Space · 🧭</span>
+        <a href="index.html">← 返回 Life 总览</a>
+      </footer>
+    </div>
+
+    <script src="data-layer.js"></script>
+    <script src="life-ui.js"></script>
+    <script src="blog.js"></script>
+  </body>
+</html>

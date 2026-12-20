@@ -1,219 +1,186 @@
-<!DOCTYPE HTML>
-<html>
+<!DOCTYPE html>
+<html lang="zh-CN">
   <head>
-    <title>文章详情 - 我的个人空间</title>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=1000">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>文章详情 · Yaya's Life 🐣</title>
+    <link rel="icon" href="../favicon.ico" />
 
-    <link rel="stylesheet" href="../style.css">
-    <link rel="stylesheet" href="blog-style.css">
+    <script>
+      (function() {
+        var t = localStorage.getItem('yaya-theme');
+        if (t === 'dark' || (!t && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+          document.documentElement.setAttribute('data-theme', 'dark');
+        }
+      })();
+    </script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Noto+Sans+SC:wght@400;500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+    <link rel="stylesheet" href="../style.css" />
+    <link rel="stylesheet" href="blog-style.css" />
   </head>
 
-  <body id="body">
+  <body id="body" class="life-home">
+    <div id="scroll-progress" class="life-scroll-progress" aria-hidden="true"></div>
+    <div class="life-aurora-bg" aria-hidden="true">
+      <div class="life-orb orb-a"></div>
+      <div class="life-orb orb-b"></div>
+      <div class="life-orb orb-c"></div>
+    </div>
+    <div class="life-grid-overlay" aria-hidden="true"></div>
+
     <div id="main">
-      <div id="blog-header">
-        <h1><a href="index.html">我的个人空间</a></h1>
-        <nav id="blog-nav">
-          <a href="articles.html" class="nav-link active">文章</a>
-          <a href="links.html" class="nav-link">链接</a>
-          <a href="reading.html" class="nav-link">读书</a>
-          <a href="media.html" class="nav-link">影视</a>
-          <a href="life.html" class="nav-link">日常</a>
-          <a href="projects.html" class="nav-link">个人项目</a>
-          <a href="../index.html" class="nav-link">主页</a>
-        </nav>
-      </div>
-
-      <hr>
-
-      <div id="blog-content">
-        <div class="article-header">
-          <h2 class="article-title" id="article-title">文章标题</h2>
-          <div class="article-meta">
-            <span id="article-date">2026.01.10</span>
+      <header class="life-top-nav">
+        <a href="index.html" class="life-brand">
+          <span class="life-brand-dot"></span>
+          <span>Yaya's Life 🐣</span>
+        </a>
+        <div class="life-nav-actions">
+          <div class="mode-switcher">
+            <a href="../index.html" class="mode-pill">🎓 Academic</a>
+            <span class="mode-pill active">🐣 Life</span>
           </div>
+          <button class="theme-toggle" onclick="toggleTheme()" aria-label="Toggle color theme">
+            <span id="theme-icon">🌙</span>
+          </button>
+        </div>
+      </header>
+
+      <nav class="life-subnav">
+        <a href="index.html">✨ 总览</a>
+        <a href="sports.html">🏃‍♀️ 运动</a>
+        <a href="exploring.html">🧭 在探索</a>
+        <a href="articles.html" class="active">✍️ 文章</a>
+        <a href="life.html">🌿 日常</a>
+        <a href="reading.html">📚 读书</a>
+        <a href="media.html">🎬 影视</a>
+        <a href="links.html">🔗 链接</a>
+        <a href="projects.html">🛠️ 项目</a>
+      </nav>
+
+      <article class="article-detail-card">
+        <div class="article-header">
+          <h1 class="article-title" id="article-title">加载中...</h1>
+          <div class="article-meta" id="article-meta">
+            <span id="article-date"></span>
+            <span id="article-readtime"></span>
+          </div>
+          <div class="post-tags" id="article-tags"></div>
         </div>
 
-        <div class="article-body" id="article-content">
-          <!-- Article content will be loaded here -->
-        </div>
+        <div class="article-body" id="article-content"></div>
 
-        <!-- Like and Comment Section -->
+        <!-- Local Heart Like + Optional Giscus Comments (GitHub Discussions) -->
         <div class="post-interaction">
           <div class="like-section">
             <button class="like-button" id="like-btn" onclick="handleLike()">
               <span id="like-icon">♡</span>
-              <span id="like-count">0</span> 赞
+              <span id="like-label">喜欢这篇</span>
             </button>
           </div>
 
-          <div class="comment-section">
-            <h3>评论 (<span id="comment-count">0</span>)</h3>
-
-            <div class="comment-form">
-              <h4>发表评论</h4>
-              <form id="comment-form" onsubmit="handleCommentSubmit(event)">
-                <input
-                  type="text"
-                  name="displayName"
-                  placeholder="昵称 *"
-                  required
-                >
-                <input
-                  type="text"
-                  name="contact"
-                  placeholder="联系方式 (可选，如邮箱或微信)"
-                >
-                <textarea
-                  name="content"
-                  rows="4"
-                  placeholder="写下你的评论..."
-                  required
-                ></textarea>
-                <button type="submit" class="btn btn-primary">提交评论</button>
-              </form>
-            </div>
-
-            <div class="comment-list" id="comment-list">
-              <!-- Comments will be loaded here -->
-            </div>
+          <div class="giscus-box" id="giscus-container">
+            <h3>💬 评论区</h3>
+            <p class="giscus-hint">
+              当前为纯静态零数据库模式。想开启免费评论，只需在 GitHub 仓库打开 Discussions，并在 <code>me/article-detail.html</code> 填入 <code>GISCUS_CONFIG</code> 的 <code>repoId</code> 与 <code>categoryId</code>（前往 <a href="https://giscus.app/zh-CN" target="_blank" rel="noopener">giscus.app</a> 获取）。
+            </p>
           </div>
         </div>
-      </div>
+      </article>
 
-      <div id="footer">
-        <hr>
-        <p>© 2026</p>
-      </div>
+      <footer id="footer">
+        <span>© 2026 Yaya's Life Space · 🐣</span>
+        <a href="articles.html">← 返回文章列表</a>
+      </footer>
     </div>
 
-    <!-- Supabase SDK -->
-    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-
-    <!-- Blog scripts -->
-    <script src="config.js"></script>
-    <script src="supabase-client.js"></script>
     <script src="data-layer.js"></script>
+    <script src="life-ui.js"></script>
     <script src="blog.js"></script>
     <script>
-      // Get article ID from URL parameter
+      // Optional zero-database comments via Giscus (GitHub Discussions)
+      // Visit https://giscus.app/zh-CN to get your repoId and categoryId.
+      const GISCUS_CONFIG = {
+        repo: 'yayajjiang/yayajjiang.github.io',
+        repoId: '',
+        category: 'Announcements',
+        categoryId: ''
+      };
+
       const urlParams = new URLSearchParams(window.location.search);
       const articleId = urlParams.get('id');
 
-      if (!articleId) {
-        document.getElementById('article-content').innerHTML = '<p>文章未找到</p>';
-      } else {
-        loadArticle(articleId);
-        loadLikesAndComments(articleId);
-      }
+      document.addEventListener('DOMContentLoaded', async function() {
+        if (!articleId) {
+          document.getElementById('article-title').textContent = '文章未找到';
+          document.getElementById('article-content').innerHTML = '<p>请从文章列表重新进入。</p>';
+          return;
+        }
+        await loadArticleDetail(articleId);
+        syncLikeButton(articleId);
+        mountGiscusIfConfigured();
+      });
 
-      async function loadArticle(id) {
-        // Load article using DataLayer
+      async function loadArticleDetail(id) {
         const article = await DataLayer.getPost(id);
-
         if (article) {
+          document.title = article.title + " · Yaya's Life 🐣";
           document.getElementById('article-title').textContent = article.title;
           document.getElementById('article-date').textContent = formatDate(article.date);
-          document.getElementById('article-content').innerHTML = parseMarkdown(article.content || article.excerpt);
+          const rawBody = article.content || article.excerpt || '';
+          document.getElementById('article-readtime').textContent = ' · ' + estimateReadTime(rawBody);
+          if (Array.isArray(article.tags) && article.tags.length > 0) {
+            document.getElementById('article-tags').innerHTML = article.tags
+              .map(function(t) { return '<span class="post-tag">#' + escapeHtml(t) + '</span>'; })
+              .join('');
+          }
+          document.getElementById('article-content').innerHTML = parseMarkdown(rawBody);
         } else {
-          document.getElementById('article-content').innerHTML = '<p>文章未找到</p>';
+          document.getElementById('article-title').textContent = '文章未找到';
+          document.getElementById('article-content').innerHTML = '<p>这篇文章可能已被移动或重命名。</p>';
         }
       }
 
-      async function loadLikesAndComments(postId) {
-        // Load likes using DataLayer
-        const { count, liked } = await DataLayer.getLikes(postId);
-        document.getElementById('like-count').textContent = count;
+      function syncLikeButton(postId) {
+        const likeData = DataLayer.getLikes(postId);
         const likeBtn = document.getElementById('like-btn');
-        if (liked) {
-          likeBtn.classList.add('liked');
-          document.getElementById('like-icon').textContent = '♥';
-        }
-
-        // Load comments using DataLayer
-        const comments = await DataLayer.getComments(postId);
-        document.getElementById('comment-count').textContent = comments.length;
-
-        const commentList = document.getElementById('comment-list');
-        if (comments.length === 0) {
-          commentList.innerHTML = '<p style="color: #a0a8b0;">暂无评论，快来抢沙发吧！</p>';
-        } else {
-          commentList.innerHTML = comments.map(comment => `
-            <div class="comment-item">
-              <div class="comment-header">
-                <div>
-                  <span class="comment-author">${escapeHtml(comment.display_name)}</span>
-                  ${comment.contact ? `<span class="comment-contact">${escapeHtml(comment.contact)}</span>` : ''}
-                </div>
-                <span class="comment-time">${formatCommentTime(comment.timestamp)}</span>
-              </div>
-              <div class="comment-content">${escapeHtml(comment.content)}</div>
-            </div>
-          `).join('');
-        }
+        likeBtn.classList.toggle('liked', Boolean(likeData.liked));
+        document.getElementById('like-icon').textContent = likeData.liked ? '♥' : '♡';
+        document.getElementById('like-label').textContent = likeData.liked ? '已收藏喜欢' : '喜欢这篇';
       }
 
-      async function handleLike() {
-        const result = await DataLayer.toggleLike(articleId);
-        document.getElementById('like-count').textContent = result.likes;
-        const likeBtn = document.getElementById('like-btn');
-        if (result.liked) {
-          likeBtn.classList.add('liked');
-          document.getElementById('like-icon').textContent = '♥';
-        } else {
-          likeBtn.classList.remove('liked');
-          document.getElementById('like-icon').textContent = '♡';
-        }
+      function handleLike() {
+        if (!articleId) return;
+        DataLayer.toggleLike(articleId);
+        syncLikeButton(articleId);
       }
 
-      async function handleCommentSubmit(event) {
-        event.preventDefault();
-        const formData = new FormData(event.target);
-
-        const commentData = {
-          displayName: formData.get('displayName'),
-          contact: formData.get('contact'),
-          content: formData.get('content')
-        };
-
-        await DataLayer.addComment(articleId, commentData);
-        event.target.reset();
-        await loadLikesAndComments(articleId);
-
-        alert('评论提交成功！');
-      }
-
-      function formatCommentTime(timestamp) {
-        const date = new Date(timestamp);
-        const now = new Date();
-        const diff = now - date;
-
-        // Less than 1 hour
-        if (diff < 3600000) {
-          const minutes = Math.floor(diff / 60000);
-          return minutes < 1 ? '刚刚' : `${minutes}分钟前`;
-        }
-
-        // Less than 1 day
-        if (diff < 86400000) {
-          const hours = Math.floor(diff / 3600000);
-          return `${hours}小时前`;
-        }
-
-        // Less than 7 days
-        if (diff < 604800000) {
-          const days = Math.floor(diff / 86400000);
-          return `${days}天前`;
-        }
-
-        // Format as date
-        return formatDate(date.toISOString().split('T')[0]);
-      }
-
-      function escapeHtml(text) {
-        const div = document.createElement('div');
-        div.textContent = text;
-        return div.innerHTML;
+      function mountGiscusIfConfigured() {
+        if (!GISCUS_CONFIG.repoId || !GISCUS_CONFIG.categoryId) return;
+        const container = document.getElementById('giscus-container');
+        if (!container) return;
+        container.innerHTML = '';
+        const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+        const script = document.createElement('script');
+        script.src = 'https://giscus.app/client.js';
+        script.async = true;
+        script.crossOrigin = 'anonymous';
+        script.setAttribute('data-repo', GISCUS_CONFIG.repo);
+        script.setAttribute('data-repo-id', GISCUS_CONFIG.repoId);
+        script.setAttribute('data-category', GISCUS_CONFIG.category);
+        script.setAttribute('data-category-id', GISCUS_CONFIG.categoryId);
+        script.setAttribute('data-mapping', 'specific');
+        script.setAttribute('data-term', articleId);
+        script.setAttribute('data-strict', '0');
+        script.setAttribute('data-reactions-enabled', '1');
+        script.setAttribute('data-emit-metadata', '0');
+        script.setAttribute('data-input-position', 'bottom');
+        script.setAttribute('data-theme', isDark ? 'dark_dimmed' : 'light');
+        script.setAttribute('data-lang', 'zh-CN');
+        container.appendChild(script);
       }
     </script>
   </body>

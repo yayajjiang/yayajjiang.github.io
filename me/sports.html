@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>运动 · Yaya's Life 🐣</title>
+    <link rel="icon" href="../favicon.ico" />
+
+    <script>
+      (function() {
+        var t = localStorage.getItem('yaya-theme');
+        if (t === 'dark' || (!t && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+          document.documentElement.setAttribute('data-theme', 'dark');
+        }
+      })();
+    </script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Noto+Sans+SC:wght@400;500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+    <link rel="stylesheet" href="../style.css" />
+    <link rel="stylesheet" href="blog-style.css" />
+  </head>
+
+  <body id="body" class="life-home" data-category="sports">
+    <div id="scroll-progress" class="life-scroll-progress" aria-hidden="true"></div>
+    <div class="life-aurora-bg" aria-hidden="true">
+      <div class="life-orb orb-a"></div>
+      <div class="life-orb orb-b"></div>
+      <div class="life-orb orb-c"></div>
+    </div>
+    <div class="life-grid-overlay" aria-hidden="true"></div>
+
+    <div id="main">
+      <header class="life-top-nav">
+        <a href="index.html" class="life-brand">
+          <span class="life-brand-dot"></span>
+          <span>Yaya's Life 🐣</span>
+        </a>
+        <div class="life-nav-actions">
+          <div class="mode-switcher">
+            <a href="../index.html" class="mode-pill">🎓 Academic</a>
+            <span class="mode-pill active">🐣 Life</span>
+          </div>
+          <button class="theme-toggle" onclick="toggleTheme()" aria-label="Toggle color theme">
+            <span id="theme-icon">🌙</span>
+          </button>
+        </div>
+      </header>
+
+      <nav class="life-subnav">
+        <a href="index.html">✨ 总览</a>
+        <a href="sports.html" class="active">🏃‍♀️ 运动</a>
+        <a href="exploring.html">🧭 在探索</a>
+        <a href="articles.html">✍️ 文章</a>
+        <a href="life.html">🌿 日常</a>
+        <a href="reading.html">📚 读书</a>
+        <a href="media.html">🎬 影视</a>
+        <a href="links.html">🔗 链接</a>
+        <a href="projects.html">🛠️ 项目</a>
+      </nav>
+
+      <section class="life-hero-card">
+        <div class="life-badge">🏃‍♀️ Sports &amp; Movement</div>
+        <h1 class="life-hero-title">运动让思路更清晰</h1>
+        <p class="life-hero-desc">
+          球拍类运动是我的快乐源泉。每次高强度对拉、滑冰或进山徒步，都是一次彻底的精神重启。
+        </p>
+      </section>
+
+      <!-- Interactive Sport Filter Chips -->
+      <div class="life-filter-bar" role="tablist" aria-label="筛选运动">
+        <button class="life-filter-btn active" data-life-filter="all">✨ 全部</button>
+        <button class="life-filter-btn" data-life-filter="table-tennis">🏓 乒乓球</button>
+        <button class="life-filter-btn" data-life-filter="badminton">🏸 羽毛球</button>
+        <button class="life-filter-btn" data-life-filter="tennis">🎾 网球</button>
+        <button class="life-filter-btn" data-life-filter="skating">⛸️ 滑冰</button>
+        <button class="life-filter-btn" data-life-filter="hiking">🥾 徒步</button>
+      </div>
+
+      <!-- Curated Sports Bento Showcase -->
+      <section class="bento-grid cols-3" aria-label="常玩的运动">
+        <div class="bento-card tilt-enabled bento-filter-item" data-tags="table-tennis">
+          <div class="bento-top">
+            <span class="bento-icon">🏓</span>
+            <span class="stage-pill stage-sport">主力运动</span>
+          </div>
+          <h3>乒乓球 · Table Tennis</h3>
+          <p>速度与旋转的极致博弈。享受近台快攻和拉弧圈的节奏感，打完一局解压满分。</p>
+          <div class="bento-mini-links">
+            <span class="mood-chip">快攻</span>
+            <span class="mood-chip">旋转</span>
+            <span class="mood-chip">约球随时喊我</span>
+          </div>
+        </div>
+
+        <div class="bento-card tilt-enabled bento-filter-item" data-tags="badminton">
+          <div class="bento-top">
+            <span class="bento-icon">🏸</span>
+            <span class="stage-pill stage-sport">高频打卡</span>
+          </div>
+          <h3>羽毛球 · Badminton</h3>
+          <p>最适合朋友局的双打运动！跑位、网前挑球和杀球的配合让人超级上头。</p>
+          <div class="bento-mini-links">
+            <span class="mood-chip">双打</span>
+            <span class="mood-chip">高远球</span>
+            <span class="mood-chip">有氧暴汗</span>
+          </div>
+        </div>
+
+        <div class="bento-card tilt-enabled bento-filter-item" data-tags="tennis">
+          <div class="bento-top">
+            <span class="bento-icon">🎾</span>
+            <span class="stage-pill stage-active">进阶中</span>
+          </div>
+          <h3>网球 · Tennis</h3>
+          <p>阳光下挥拍的快乐！正在打磨正手稳定性和发球节奏，享受南加州的好天气。</p>
+          <div class="bento-mini-links">
+            <span class="mood-chip">阳光球场</span>
+            <span class="mood-chip">正手打磨</span>
+          </div>
+        </div>
+
+        <div class="bento-card tilt-enabled bento-filter-item" data-tags="skating">
+          <div class="bento-top">
+            <span class="bento-icon">⛸️</span>
+            <span class="stage-pill stage-curious">自由感</span>
+          </div>
+          <h3>滑冰 · Skating</h3>
+          <p>在冰面上滑行就像短暂摆脱重力。喜欢一点点解锁转弯、倒滑和平衡控制。</p>
+          <div class="bento-mini-links">
+            <span class="mood-chip">平衡感</span>
+            <span class="mood-chip">冰场</span>
+          </div>
+        </div>
+
+        <div class="bento-card tilt-enabled bento-filter-item" data-tags="hiking">
+          <div class="bento-top">
+            <span class="bento-icon">🥾</span>
+            <span class="stage-pill stage-building">户外探索</span>
+          </div>
+          <h3>徒步 · Hiking</h3>
+          <p>用脚步丈量海岸线和山脊，沿途顺便拍下光影和风景。自然是最好的灵感来源。</p>
+          <div class="bento-mini-links">
+            <span class="mood-chip">海岸线</span>
+            <span class="mood-chip">日落摄影</span>
+          </div>
+        </div>
+      </section>
+
+      <div class="section-head">
+        <h2>运动打卡 &amp; 动态</h2>
+        <span>编辑 me/data/posts.json 更新</span>
+      </div>
+      <div class="post-list"></div>
+
+      <footer id="footer">
+        <span>© 2026 Yaya's Life Space · 🏃‍♀️</span>
+        <a href="index.html">← 返回 Life 总览</a>
+      </footer>
+    </div>
+
+    <script src="data-layer.js"></script>
+    <script src="life-ui.js"></script>
+    <script src="blog.js"></script>
+  </body>
+</html>

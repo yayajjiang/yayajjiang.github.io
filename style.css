@@ -274,13 +274,43 @@ body.aurora-home a:hover {
 .aurora-grid-overlay {
   position: fixed;
   inset: 0;
-  z-index: -1;
+  z-index: -2;
   pointer-events: none;
   background-image:
     radial-gradient(650px circle at var(--mouse-x, 50%) var(--mouse-y, 20%), var(--spotlight-color), transparent 60%),
     linear-gradient(to right, rgba(148, 163, 184, 0.06) 1px, transparent 1px),
     linear-gradient(to bottom, rgba(148, 163, 184, 0.06) 1px, transparent 1px);
   background-size: 100% 100%, 44px 44px, 44px 44px;
+}
+
+/* Fixed scroll progress aurora bar */
+.scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 3px;
+  width: 0%;
+  z-index: 120;
+  background: var(--accent-gradient);
+  box-shadow: 0 0 12px rgba(99, 102, 241, 0.55);
+  pointer-events: none;
+  transition: width 0.08s linear;
+}
+
+/* Interactive neural/agent constellation canvas */
+#neural-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+  pointer-events: none;
+  opacity: 0.55;
+  transition: opacity 0.4s ease;
+}
+
+[data-theme="dark"] #neural-canvas {
+  opacity: 0.72;
 }
 
 @keyframes floatOrb {
@@ -339,7 +369,97 @@ body.aurora-home #main {
 .nav-actions {
   display: flex;
   align-items: center;
-  gap: 0.65rem;
+  gap: 0.55rem;
+}
+
+/* Academic <-> Life segmented mode switcher */
+.mode-switcher {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.18rem;
+  padding: 0.22rem;
+  border-radius: 999px;
+  background: var(--pill-bg);
+  border: 1px solid var(--pill-border);
+}
+
+.mode-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.32rem;
+  padding: 0.3rem 0.78rem;
+  border-radius: 999px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--text-secondary) !important;
+  text-decoration: none !important;
+  transition: all 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+  white-space: nowrap;
+}
+
+.mode-pill:hover {
+  color: var(--text-primary) !important;
+}
+
+.mode-pill.active {
+  background: var(--accent-gradient);
+  color: #ffffff !important;
+  box-shadow: 0 4px 14px -3px rgba(79, 70, 229, 0.45);
+}
+
+.cmd-trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.28rem;
+  height: 36px;
+  padding: 0 0.7rem;
+  border-radius: 999px;
+  border: 1px solid var(--pill-border);
+  background: var(--pill-bg);
+  color: var(--text-secondary);
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 0.76rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.22s ease;
+}
+
+.cmd-trigger:hover {
+  border-color: var(--accent-primary);
+  color: var(--accent-primary);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(99, 102, 241, 0.18);
+}
+
+/* Typewriter line */
+.typewriter-line {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: var(--accent-primary);
+  min-height: 1.5rem;
+  margin-bottom: 0.75rem;
+}
+
+.typewriter-prefix {
+  color: var(--text-muted);
+}
+
+.typewriter-caret {
+  display: inline-block;
+  width: 2px;
+  height: 1.05em;
+  background: var(--accent-secondary);
+  border-radius: 1px;
+  animation: blinkCaret 0.9s steps(2, start) infinite;
+}
+
+@keyframes blinkCaret {
+  0%, 49% { opacity: 1; }
+  50%, 100% { opacity: 0; }
 }
 
 .about-me-pill {
@@ -773,15 +893,44 @@ body.aurora-home .list-item.is-hidden {
   -webkit-backdrop-filter: blur(16px) saturate(150%);
   border: 1px solid var(--glass-border);
   box-shadow: var(--glass-shadow);
-  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+  position: relative;
+  overflow: hidden;
+  transform-style: preserve-3d;
+  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1),
               box-shadow 0.28s cubic-bezier(0.22, 1, 0.36, 1),
               border-color 0.28s ease;
+}
+
+.glass-card::after,
+body.aurora-home #intro::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(360px circle at var(--mx, 50%) var(--my, 50%), rgba(99, 102, 241, 0.14), transparent 65%);
+  transition: opacity 0.28s ease;
+}
+
+[data-theme="dark"] .glass-card::after,
+[data-theme="dark"] body.aurora-home #intro::after {
+  background: radial-gradient(380px circle at var(--mx, 50%) var(--my, 50%), rgba(56, 189, 248, 0.18), rgba(192, 132, 252, 0.08) 38%, transparent 68%);
+}
+
+.glass-card:hover::after,
+body.aurora-home #intro:hover::after {
+  opacity: 1;
 }
 
 .glass-card:hover {
   transform: translateY(-3px);
   box-shadow: var(--glass-shadow-hover);
   border-color: var(--glass-stroke);
+}
+
+.glass-card.is-tilting {
+  transition: box-shadow 0.22s ease, border-color 0.22s ease;
 }
 
 /* ==========================================================================
@@ -1363,10 +1512,244 @@ body.aurora-home #footer {
 }
 
 /* ==========================================================================
+   Command Palette Modal (⌘K / Ctrl+K)
+   ========================================================================== */
+
+.cmd-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 250;
+  background: rgba(7, 11, 20, 0.62);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  display: none;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 11vh 1rem 2rem;
+}
+
+.cmd-backdrop.open {
+  display: flex;
+  animation: fadeInLightbox 0.16s ease;
+}
+
+.cmd-modal {
+  width: 100%;
+  max-width: 580px;
+  border-radius: 20px;
+  background: var(--glass-bg-strong);
+  backdrop-filter: blur(24px) saturate(170%);
+  -webkit-backdrop-filter: blur(24px) saturate(170%);
+  border: 1px solid var(--glass-border);
+  box-shadow: 0 28px 70px -18px rgba(0, 0, 0, 0.55);
+  overflow: hidden;
+}
+
+.cmd-header {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.9rem 1.15rem;
+  border-bottom: 1px solid var(--pill-border);
+}
+
+.cmd-input {
+  flex: 1;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: var(--text-primary);
+  font-family: inherit;
+  font-size: 0.96rem;
+  font-weight: 500;
+}
+
+.cmd-input::placeholder {
+  color: var(--text-muted);
+}
+
+.cmd-kbd {
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 0.7rem;
+  padding: 0.16rem 0.45rem;
+  border-radius: 6px;
+  background: var(--pill-bg);
+  border: 1px solid var(--pill-border);
+  color: var(--text-muted);
+}
+
+.cmd-list {
+  max-height: 360px;
+  overflow-y: auto;
+  padding: 0.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.cmd-group-label {
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-muted);
+  padding: 0.5rem 0.75rem 0.2rem;
+}
+
+.cmd-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  width: 100%;
+  padding: 0.62rem 0.8rem;
+  border-radius: 12px;
+  border: none;
+  background: transparent;
+  color: var(--text-primary);
+  font-family: inherit;
+  font-size: 0.88rem;
+  font-weight: 500;
+  text-align: left;
+  cursor: pointer;
+  transition: background 0.14s ease, color 0.14s ease;
+}
+
+.cmd-item-left {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-width: 0;
+}
+
+.cmd-item-title {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.cmd-item-meta {
+  font-size: 0.74rem;
+  color: var(--text-muted);
+  flex-shrink: 0;
+}
+
+.cmd-item:hover,
+.cmd-item.selected {
+  background: var(--accent-gradient);
+  color: #ffffff;
+}
+
+.cmd-item:hover .cmd-item-meta,
+.cmd-item.selected .cmd-item-meta {
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.cmd-empty {
+  text-align: center;
+  padding: 1.6rem 1rem;
+  color: var(--text-muted);
+  font-size: 0.88rem;
+}
+
+/* ==========================================================================
+   Life Portal Banner (inside Misc section)
+   ========================================================================== */
+
+.life-portal-card {
+  width: 100%;
+  padding: 1.4rem 1.55rem;
+  border-radius: 20px;
+  background: linear-gradient(135deg, rgba(251, 146, 60, 0.14) 0%, rgba(244, 114, 182, 0.14) 48%, rgba(129, 140, 248, 0.14) 100%);
+  border: 1px solid rgba(244, 114, 182, 0.34);
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.life-portal-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 18px 36px -14px rgba(244, 114, 182, 0.32);
+}
+
+.life-portal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.life-portal-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.life-portal-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.36rem 0.82rem;
+  border-radius: 999px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  background: var(--glass-bg-strong);
+  border: 1px solid rgba(244, 114, 182, 0.28);
+  color: var(--text-primary) !important;
+  transition: all 0.2s ease;
+}
+
+.life-portal-chip:hover {
+  transform: translateY(-1px);
+  background: linear-gradient(135deg, #f97316, #ec4899);
+  border-color: transparent;
+  color: #ffffff !important;
+}
+
+/* Service impact highlight bar */
+.service-impact-pill {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.52rem 1rem;
+  border-radius: 14px;
+  background: var(--badge-neurips-bg);
+  color: var(--badge-neurips-text);
+  font-size: 0.84rem;
+  font-weight: 700;
+  border: 1px solid var(--glass-stroke);
+}
+
+/* Reduced Motion Respect */
+@media (prefers-reduced-motion: reduce) {
+  .aurora-orb,
+  .typewriter-caret,
+  .status-pulse {
+    animation: none !important;
+  }
+  .glass-card,
+  body.aurora-home .list-item {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+
+/* ==========================================================================
    Responsive Design (Tablet & Mobile)
    ========================================================================== */
 
 @media (max-width: 820px) {
+  .cmd-trigger {
+    padding: 0 0.52rem;
+  }
+
+  .mode-pill {
+    padding: 0.28rem 0.6rem;
+    font-size: 0.78rem;
+  }
   body.aurora-home #intro {
     grid-template-columns: 1fr;
     padding: 1.65rem 1.4rem;

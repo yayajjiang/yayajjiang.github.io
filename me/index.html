@@ -1,61 +1,165 @@
-<!DOCTYPE HTML>
-<html>
+<!DOCTYPE html>
+<html lang="zh-CN">
   <head>
-    <title>Yaya's Blog</title>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=1000">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Yaya's Life 🐣 · 运动 · 探索 · 博客</title>
+    <link rel="icon" href="../favicon.ico" />
 
-    <link rel="stylesheet" href="../style.css">
-    <link rel="stylesheet" href="blog-style.css">
+    <script>
+      (function() {
+        var t = localStorage.getItem('yaya-theme');
+        if (t === 'dark' || (!t && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+          document.documentElement.setAttribute('data-theme', 'dark');
+        }
+      })();
+    </script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Noto+Sans+SC:wght@400;500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+    <link rel="stylesheet" href="../style.css" />
+    <link rel="stylesheet" href="blog-style.css" />
   </head>
 
-  <body id="body">
+  <body id="body" class="life-home" data-category="all">
+    <div id="scroll-progress" class="life-scroll-progress" aria-hidden="true"></div>
+    <div class="life-aurora-bg" aria-hidden="true">
+      <div class="life-orb orb-a"></div>
+      <div class="life-orb orb-b"></div>
+      <div class="life-orb orb-c"></div>
+    </div>
+    <div class="life-grid-overlay" aria-hidden="true"></div>
+
     <div id="main">
-      <div id="blog-header">
-        <h1><a href="index.html">我的个人空间</a></h1>
-        <nav id="blog-nav">
-          <a href="articles.html" class="nav-link">文章</a>
-          <a href="links.html" class="nav-link">链接</a>
-          <a href="reading.html" class="nav-link">读书</a>
-          <a href="media.html" class="nav-link">影视</a>
-          <a href="life.html" class="nav-link">日常</a>
-          <a href="projects.html" class="nav-link">个人项目</a>
-          <a href="../index.html" class="nav-link">主页</a>
-        </nav>
-      </div>
-
-      <hr>
-
-      <div id="blog-content">
-        <h2>最近更新</h2>
-
-        <div class="post-list">
-          <!-- Posts will be displayed here -->
-          <div class="post-item">
-            <p class="post-date">2026.01</p>
-            <div class="post-content">
-              <h3><a href="/me/articles/welcome">Welcome to my blog</a></h3>
-              <p class="post-excerpt">This is my personal blog where I share my thoughts and experiences...</p>
-            </div>
+      <!-- Floating Glass Header with Academic <-> Life Mode Switcher -->
+      <header class="life-top-nav">
+        <a href="index.html" class="life-brand">
+          <span class="life-brand-dot"></span>
+          <span>Yaya's Life 🐣</span>
+        </a>
+        <div class="life-nav-actions">
+          <div class="mode-switcher" role="navigation" aria-label="Site Mode">
+            <a href="../index.html" class="mode-pill" title="Back to Academic Homepage">🎓 Academic</a>
+            <span class="mode-pill active">🐣 Life</span>
           </div>
-
-          <!-- Add more posts here -->
+          <button class="theme-toggle" onclick="toggleTheme()" aria-label="Toggle color theme" title="Switch Dark / Light Mode">
+            <span id="theme-icon">🌙</span>
+          </button>
         </div>
-      </div>
+      </header>
 
-      <div id="footer">
-        <hr>
-        <p>© 2026</p>
+      <!-- Life Sub-Navigation -->
+      <nav class="life-subnav" aria-label="Life Sections">
+        <a href="index.html" class="active">✨ 总览</a>
+        <a href="sports.html">🏃‍♀️ 运动</a>
+        <a href="exploring.html">🧭 在探索</a>
+        <a href="articles.html">✍️ 文章</a>
+        <a href="life.html">🌿 日常</a>
+        <a href="reading.html">📚 读书</a>
+        <a href="media.html">🎬 影视</a>
+        <a href="links.html">🔗 链接</a>
+        <a href="projects.html">🛠️ 项目</a>
+      </nav>
+
+      <!-- Life Hero Bento Card -->
+      <section class="life-hero-card">
+        <div class="life-badge">✨ Life Version · 学术之外的另一面</div>
+        <h1 class="life-hero-title">欢迎来到 Yaya 的生活空间 🐣</h1>
+        <p class="life-hero-desc">
+          脱离论文和代码的这一侧：这里记录我打过的球和爬过的山、正在学习折腾的新技能与好奇心清单、个人随笔与博客、还有喜欢的书、电影和有趣的小项目。
+        </p>
+        <div class="mood-chips">
+          <span class="mood-chip">🏓 球拍重度爱好者</span>
+          <span class="mood-chip">🧭 持续探索中</span>
+          <span class="mood-chip">📷 拍照 &amp; 旅行</span>
+          <span class="mood-chip">✍️ 写作思考</span>
+          <span class="mood-chip">☕ San Diego ↔ 世界</span>
+        </div>
+      </section>
+
+      <!-- 2x2 Life Bento Hub -->
+      <section class="bento-grid" aria-label="Life Dimensions">
+        <a href="sports.html" class="bento-card tilt-enabled">
+          <div class="bento-top">
+            <span class="bento-icon">🏃‍♀️</span>
+            <span class="stage-pill stage-sport">Active · 5 项运动</span>
+          </div>
+          <h3>运动日志 · Sports</h3>
+          <p>乒乓球、羽毛球、网球、滑冰、徒步——球场是大脑最好的重置按钮，记录每次酣畅淋漓和动作复盘。</p>
+          <div class="bento-mini-links">
+            <span class="mood-chip">🏓 乒乓球</span>
+            <span class="mood-chip">🏸 羽毛球</span>
+            <span class="mood-chip">🎾 网球</span>
+            <span class="mood-chip">⛸️ 滑冰</span>
+            <span class="mood-chip">🥾 徒步</span>
+          </div>
+          <span class="bento-arrow">进入运动板块 →</span>
+        </a>
+
+        <a href="exploring.html" class="bento-card tilt-enabled">
+          <div class="bento-top">
+            <span class="bento-icon">🧭</span>
+            <span class="stage-pill stage-building">Now · Curiosity Radar</span>
+          </div>
+          <h3>在探索 &amp; 在学习 · Exploring</h3>
+          <p>正在系统学习和折腾的新方向：AI Agent Skills 工作流、Creative Web &amp; Generative UI、摄影叙事与球技进阶。</p>
+          <div class="bento-mini-links">
+            <span class="mood-chip">🔥 在学</span>
+            <span class="mood-chip">🧪 在折腾</span>
+            <span class="mood-chip">🌱 好奇清单</span>
+          </div>
+          <span class="bento-arrow">查看探索雷达 →</span>
+        </a>
+
+        <a href="articles.html" class="bento-card tilt-enabled">
+          <div class="bento-top">
+            <span class="bento-icon">✍️</span>
+            <span class="stage-pill stage-active">Blog &amp; Essays</span>
+          </div>
+          <h3>个人文章 &amp; Blog</h3>
+          <p>关于 AI Agent、工程实践、读研与成长反思的长文与笔记。纯静态 Markdown + Git，清爽秒开。</p>
+          <div class="bento-mini-links">
+            <span class="mood-chip">技术笔记</span>
+            <span class="mood-chip">个人随笔</span>
+            <span class="mood-chip">成长复盘</span>
+          </div>
+          <span class="bento-arrow">阅读全部文章 →</span>
+        </a>
+
+        <div class="bento-card">
+          <div class="bento-top">
+            <span class="bento-icon">🌿</span>
+            <span class="stage-pill stage-curious">Curated Life</span>
+          </div>
+          <h3>生活拼图 · More Corners</h3>
+          <p>碎片日常、读书摘抄、影视打分、收藏的好链接，以及一些顺手做出来的小玩意。</p>
+          <div class="bento-mini-links">
+            <a href="life.html" class="bento-chip-link">🌿 日常</a>
+            <a href="reading.html" class="bento-chip-link">📚 读书</a>
+            <a href="media.html" class="bento-chip-link">🎬 影视</a>
+            <a href="links.html" class="bento-chip-link">🔗 链接</a>
+            <a href="projects.html" class="bento-chip-link">🛠️ 个人项目</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- Recent Dynamic Feed (from me/data/posts.json) -->
+      <div class="section-head">
+        <h2>最近更新</h2>
+        <span>源自 me/data/posts.json · 零数据库</span>
       </div>
+      <div class="post-list"></div>
+
+      <footer id="footer">
+        <span>© 2026 Yaya's Life Space · 🐣</span>
+        <a href="../index.html">返回学术主页 🎓</a>
+      </footer>
     </div>
 
-    <!-- Supabase SDK -->
-    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-
-    <!-- Blog scripts -->
-    <script src="config.js"></script>
-    <script src="supabase-client.js"></script>
     <script src="data-layer.js"></script>
+    <script src="life-ui.js"></script>
     <script src="blog.js"></script>
   </body>
 </html>
