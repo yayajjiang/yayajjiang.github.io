@@ -49,7 +49,8 @@
         <div class="life-nav-actions">
           <div class="mode-switcher">
             <a href="../index.html" class="mode-pill" data-i18n="nav.academic">🎓 学术主页</a>
-            <span class="mode-pill active" data-i18n="nav.life">🐣 生活空间</span>
+            <a href="index.html" class="mode-pill active" data-i18n="nav.life">🐣 生活空间</a>
+            <a href="daily.html" class="mode-pill" data-i18n="nav.daily">✦ 每日思考</a>
           </div>
           <button id="lang-toggle" class="lang-toggle" onclick="SiteI18n.toggleLang()" aria-label="Switch language">EN</button>
           <button class="theme-toggle" onclick="toggleTheme()" aria-label="Toggle color theme">
@@ -378,8 +379,12 @@
             const domLabel = SiteI18n.pick(article, 'domain', lang);
             const conceptLabel = SiteI18n.pick(article, 'concept', lang);
             if (conceptLabel) {
-              const cCls = article.category === 'classics' ? 'cls-concept-pill' : 'aes-concept-pill';
-              const cIcon = article.category === 'classics' ? '📜 ' : '✦ ';
+              const cCls = article.category === 'classics'
+                ? 'cls-concept-pill'
+                : (article.category === 'meaning' ? 'mng-concept-pill' : 'aes-concept-pill');
+              const cIcon = article.category === 'classics'
+                ? '📜 '
+                : (article.category === 'meaning' ? '🕊️ ' : '✦ ');
               html += '<span class="' + cCls + '">' + cIcon + escapeHtml(conceptLabel) + '</span>';
             }
             if (domLabel) html += '<span class="editorial-domain-pill">' + escapeHtml(domLabel) + '</span>';
@@ -394,7 +399,9 @@
               ? 'zpd.html'
               : (article.category === 'aesthetics'
                   ? 'aesthetics.html'
-                  : (article.category === 'classics' ? 'classics.html' : 'articles.html'));
+                  : (article.category === 'classics'
+                      ? 'classics.html'
+                      : (article.category === 'meaning' ? 'daily.html' : 'articles.html')));
             subnavLinks.forEach(function(link) {
               link.classList.toggle('active', link.getAttribute('href') === targetHref);
             });
@@ -411,7 +418,9 @@
               bridgeEl.style.display = '';
               const label = article.category === 'classics'
                 ? (isEn ? '🏮 Modern Resonance · Takeaway: ' : '🏮 古今对照 · 今日思辨：')
-                : (isEn ? '✦ Applied Eye · Practice: ' : '审美迁移 · 今日练习：');
+                : (article.category === 'meaning'
+                    ? (isEn ? '🕊️ Human Question · Reflection: ' : '🕊️ 人的价值 · 今日追问：')
+                    : (isEn ? '✦ Applied Eye · Practice: ' : '审美迁移 · 今日练习：'));
               bridgeEl.innerHTML = '<strong>' + label + '</strong>' + escapeHtml(practiceText);
             } else {
               bridgeEl.style.display = 'none';

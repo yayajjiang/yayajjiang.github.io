@@ -7,7 +7,9 @@
       // Shared Top Nav
       'nav.academic': '🎓 Academic',
       'nav.life': '🐣 Life',
+      'nav.daily': '✦ Daily',
       'nav.lifeBrand': "Yaya's Life",
+      'nav.dailyBrand': "Yaya's Daily Space",
 
       // Academic Homepage (index.html)
       'home.title': 'Yaya (Jinya Jiang) - AI Agents & Machine Learning',
@@ -59,6 +61,7 @@
       'home.writing.openZpd': '🧠 ZPD Frontier',
       'home.writing.openAesthetics': '✦ Daily Aesthetics',
       'home.writing.openClassics': '🏮 Chinese Classics',
+      'home.writing.openDaily': '✦ Daily Hub',
       'home.sec.exp': '👩‍💻 Industry Experience',
       'home.sec.edu': '🎓 Education',
       'home.sec.cv': '📃 Curriculum Vitae',
@@ -113,6 +116,7 @@
       'life.nav.zpd': '🧠 ZPD Daily',
       'life.nav.aesthetics': '✦ Aesthetics',
       'life.nav.classics': '🏮 Classics',
+      'life.nav.meaning': '🕊️ Human Value',
       'life.nav.prompts': '💡 Prompts',
       'life.nav.gallery': '📷 Gallery',
       'life.nav.guestbook': '💌 Guestbook',
@@ -227,6 +231,7 @@
       'life.art.fZpd': '🧠 ZPD Deep Dives',
       'life.art.fAesthetics': '✦ Daily Aesthetics',
       'life.art.fClassics': '🏮 Chinese Classics',
+      'life.art.fMeaning': '🕊️ AI & Human Value',
       'life.art.fExp': '🧭 Exploring Notes',
       'life.art.searchPlaceholder': 'Search essays by title, topic, or #tag...',
       'life.art.featuredLabel': 'FEATURED ESSAY // FRONT PAGE',
@@ -266,6 +271,15 @@
       'life.classics.heroDesc': 'Across five enduring threads—I Ching hexagrams, Confucian & Taoist classics, Guanzi & Salt-Iron statecraft debates, interpersonal wisdom & conduct, and 24 solar terms & traditional Chinese colors: authentic primary texts paired with modern resonance.',
       'life.classics.listTitle': 'All Classics & Heritage Essays',
       'life.classics.listSub': 'Curated daily at 06:15 · Powered by me/data/posts.json',
+
+      'life.dailyHub.title': 'Daily Thinking · Yaya 🐣',
+      'life.dailyHub.badge': '✦ Daily Space · The Third Space Beyond Work & Life',
+      'life.dailyHub.heroTitle': 'Daily Updates · Cognition, Aesthetics, Classics & Human Value',
+      'life.dailyHub.motto': 'In an era of <em>accelerating algorithms</em>, fifteen quiet minutes each morning for thinking, beauty, conduct, and meaning.',
+      'life.dailyHub.heroDesc': 'All automated daily columns unified in one serene editorial hub: ZPD Cognitive Frontier, Daily Aesthetics, Chinese Classics & Interpersonal Craft, and Human Meaning & Value in the Age of AI.',
+      'life.dailyHub.searchPlaceholder': 'Search concepts, classics, philosophers, or #tags...',
+      'life.dailyHub.listTitle': 'All Daily Updates',
+      'life.dailyHub.openPrompts': '💡 Prompt Lab (05:15) →',
 
       'life.prompts.title': "Useful Prompts · Yaya's Life 🐣",
       'life.prompts.badge': '✨ Prompt Lab · Useful & Fun',
@@ -352,7 +366,9 @@
       // Shared Top Nav
       'nav.academic': '🎓 学术主页',
       'nav.life': '🐣 生活空间',
+      'nav.daily': '✦ 每日思考',
       'nav.lifeBrand': 'Yaya 的生活空间',
+      'nav.dailyBrand': 'Yaya 的每日思考',
 
       // Academic Homepage (index.html)
       'home.title': 'Yaya (江金雅) - AI Agents 与机器学习',
@@ -404,6 +420,7 @@
       'home.writing.openZpd': '🧠 认知边界专栏',
       'home.writing.openAesthetics': '✦ 每日美学专栏',
       'home.writing.openClassics': '🏮 东方文脉专栏',
+      'home.writing.openDaily': '✦ 每日思考合集',
       'home.sec.exp': '👩‍💻 工业界经历',
       'home.sec.edu': '🎓 教育背景',
       'home.sec.cv': '📃 个人简历',
@@ -458,6 +475,7 @@
       'life.nav.zpd': '🧠 认知边界',
       'life.nav.aesthetics': '✦ 每日美学',
       'life.nav.classics': '🏮 东方文脉',
+      'life.nav.meaning': '🕊️ 人与价值',
       'life.nav.prompts': '💡 Prompt库',
       'life.nav.gallery': '📷 影集',
       'life.nav.guestbook': '💌 留言墙',
@@ -572,6 +590,7 @@
       'life.art.fZpd': '🧠 认知边界 ZPD',
       'life.art.fAesthetics': '✦ 每日美学',
       'life.art.fClassics': '🏮 东方文脉',
+      'life.art.fMeaning': '🕊️ AI 与人的价值',
       'life.art.fExp': '🧭 探索笔记',
       'life.art.searchPlaceholder': '搜索文章标题、主题或 #标签...',
       'life.art.featuredLabel': 'FEATURED ESSAY // 头版精选',
@@ -611,6 +630,15 @@
       'life.classics.heroDesc': '围绕「易经八卦」「论语与先秦诸子」「管子·盐铁论经世史论」「为人处事心法」「二十四节气与传统中国色」五大脉络：逐字精读一段真实原典，还原历史语境与思想交锋，并连接现代认知、处世分寸、审美与生活实践。',
       'life.classics.listTitle': '全部国学与文脉篇目',
       'life.classics.listSub': '每日 06:15 自动精读 · 源自 me/data/posts.json',
+
+      'life.dailyHub.title': '每日思考 · Daily · Yaya 🐣',
+      'life.dailyHub.badge': '✦ Daily Space · Work & Life 之外的第三空间',
+      'life.dailyHub.heroTitle': '每日更新 · 认知、美学、文脉与人的价值',
+      'life.dailyHub.motto': '在 <em>效率与算法加速</em> 的时代，每天留出十五分钟，练习思考、审美、处世与追问意义。',
+      'life.dailyHub.heroDesc': '把每天清晨自动更新的四大长期专栏汇集在一处：跨学科认知边界（ZPD）、每日美学胶囊、东方文脉与为人处事，以及面向 AI 时代的「人生意义与人的价值」探讨。你可以按时间线通读，也可以随时切换分块精读。',
+      'life.dailyHub.searchPlaceholder': '搜索概念、关键词、经典原典或 #标签...',
+      'life.dailyHub.listTitle': '全部每日更新',
+      'life.dailyHub.openPrompts': '💡 Prompt 百宝箱 (05:15) →',
 
       'life.prompts.title': "好用 Prompt 专题 · Yaya's Life 🐣",
       'life.prompts.badge': '✨ Prompt Lab · 有趣又好用',

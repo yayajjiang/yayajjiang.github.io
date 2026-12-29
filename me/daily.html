@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>每日思考 · Daily · Yaya 🐣</title>
+    <link rel="icon" type="image/svg+xml" href="../images/yaya-duck-logo.svg" />
+    <link rel="alternate icon" href="../favicon.ico" />
+    <link rel="apple-touch-icon" href="../images/yaya-duck-192.png" />
+
+    <script>
+      (function() {
+        var t = localStorage.getItem('yaya-theme');
+        if (t === 'dark' || (!t && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+          document.documentElement.setAttribute('data-theme', 'dark');
+        }
+      })();
+    </script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+    <link rel="stylesheet" href="../style.css" />
+    <link rel="stylesheet" href="blog-style.css" />
+  </head>
+
+  <body id="body" class="life-home daily-hub-page" data-i18n-title="life.dailyHub.title">
+    <div id="scroll-progress" class="life-scroll-progress" aria-hidden="true"></div>
+    <div class="life-aurora-bg" aria-hidden="true">
+      <div class="life-orb orb-a"></div>
+      <div class="life-orb orb-b"></div>
+      <div class="life-orb orb-c"></div>
+    </div>
+    <div class="life-grid-overlay" aria-hidden="true"></div>
+    <div class="film-grain-overlay" aria-hidden="true"></div>
+
+    <div id="main">
+      <!-- Top-Level 3-Way Mode Switcher: Work (Academic) / Life / Daily -->
+      <header class="life-top-nav">
+        <a href="daily.html" class="life-brand">
+          <img src="../images/yaya-duck-logo.svg" class="brand-duck-logo" alt="Yaya Duck Logo" />
+          <span data-i18n="nav.dailyBrand">Yaya 的每日思考</span>
+        </a>
+        <div class="life-nav-actions">
+          <div class="mode-switcher" role="navigation" aria-label="Site Mode">
+            <a href="../index.html" class="mode-pill" data-i18n="nav.academic">🎓 学术主页</a>
+            <a href="index.html" class="mode-pill" data-i18n="nav.life">🐣 生活空间</a>
+            <span class="mode-pill active" data-i18n="nav.daily">✦ 每日思考</span>
+          </div>
+          <button id="lang-toggle" class="lang-toggle" onclick="SiteI18n.toggleLang()" aria-label="Switch language">EN</button>
+          <button class="theme-toggle" onclick="toggleTheme()" aria-label="Toggle color theme">
+            <span id="theme-icon">🌙</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Editorial Masthead -->
+      <section class="life-hero-card daily-hub-masthead">
+        <div class="editorial-masthead-top">
+          <div class="life-badge daily-hub-badge" data-i18n="life.dailyHub.badge">✦ Daily Space · Work &amp; Life 之外的第三空间</div>
+          <span class="editorial-issue-stamp">05:00 – 06:30 CST // DAILY CADENCE</span>
+        </div>
+        <h1 class="life-hero-title editorial-serif-display" data-i18n="life.dailyHub.heroTitle">每日更新 · 认知、美学、文脉与人的价值</h1>
+        <p class="art-motto" data-i18n-html="life.dailyHub.motto">
+          在 <em>效率与算法加速</em> 的时代，每天留出十五分钟，练习思考、审美、处世与追问意义。
+        </p>
+        <p class="life-hero-desc" data-i18n="life.dailyHub.heroDesc">
+          把每天清晨自动更新的四大长期专栏汇集在一处：跨学科认知边界（ZPD）、每日美学胶囊、东方文脉与为人处事，以及面向 AI 时代的「人生意义与人的价值」探讨。你可以按时间线通读，也可以随时切换分块精读。
+        </p>
+
+        <div id="daily-hub-stats" class="zpd-stats-strip" aria-label="Daily Hub Stats"></div>
+      </section>
+
+      <!-- Today's Morning Briefing Strip (Latest from each block) -->
+      <section id="daily-briefing-strip" class="daily-briefing-grid" aria-label="Latest by Track"></section>
+
+      <!-- Primary Block Switcher + Search -->
+      <section class="daily-controls-card" aria-label="Filter Daily Blocks">
+        <div id="daily-block-tabs" class="daily-block-tabs" role="tablist"></div>
+        <div class="daily-secondary-row">
+          <div id="daily-sub-filters" class="daily-sub-filters"></div>
+          <div class="daily-search-wrap">
+            <span class="editorial-search-icon" aria-hidden="true">⌕</span>
+            <input id="daily-search-input" type="search" data-i18n-placeholder="life.dailyHub.searchPlaceholder" placeholder="搜索概念、关键词、经典原典或 #标签..." autocomplete="off" />
+          </div>
+        </div>
+      </section>
+
+      <!-- Unified Feed List -->
+      <div class="section-head">
+        <h2 id="daily-feed-heading" data-i18n="life.dailyHub.listTitle">全部每日更新</h2>
+        <div class="daily-head-links">
+          <a href="prompts.html" class="bento-chip-link" data-i18n="life.dailyHub.openPrompts">💡 Prompt 百宝箱 (05:15) →</a>
+        </div>
+      </div>
+      <div id="daily-post-list" class="post-list"></div>
+
+      <footer id="footer">
+        <span>© 2026 Yaya's Daily Space · ✦</span>
+        <div style="display:flex;gap:1rem;flex-wrap:wrap;">
+          <a href="../index.html" data-i18n="life.backAcademic">返回学术主页 🎓</a>
+          <a href="index.html" data-i18n="life.backOverview">← 返回 Life 总览</a>
+        </div>
+      </footer>
+    </div>
+
+    <script src="../i18n.js"></script>
+    <script src="data-layer.js"></script>
+    <script src="life-ui.js"></script>
+    <script src="blog.js"></script>
+    <script>
+      (function initDailyHub() {
+        var DAILY_CATEGORIES = ['meaning', 'aesthetics', 'classics', 'zpd'];
+        var allDailyPosts = [];
+        var activeBlock = 'all';
+        var activeSub = 'all';
+        var searchQuery = '';
+
+        var BLOCKS = [
+          { key: 'all', icon: '✦', zh: '全部每日', en: 'All Daily', time: '05:00–06:30', page: 'daily.html' },
+          { key: 'meaning', icon: '🕊️', zh: 'AI 与人的价值', en: 'Human Value & AI', time: '06:30', page: 'daily.html#meaning' },
+          { key: 'aesthetics', icon: '◈', zh: '每日美学', en: 'Daily Aesthetics', time: '06:00', page: 'aesthetics.html' },
+          { key: 'classics', icon: '🏮', zh: '东方文脉与处世', en: 'Classics & Conduct', time: '06:15', page: 'classics.html' },
+          { key: 'zpd', icon: '🧠', zh: '认知边界 ZPD', en: 'ZPD Frontier', time: '05:00', page: 'zpd.html' }
+        ];
+
+        var SUB_MAP = {
+          meaning: [
+            { key: 'existential', zh: '存在与意义', en: 'Existence & Meaning' },
+            { key: 'agency', zh: '人的主体性与创造', en: 'Agency & Creation' },
+            { key: 'connection', zh: '爱、关系与共情', en: 'Love & Connection' },
+            { key: 'embodiment', zh: '具身体验与慢生活', en: 'Embodiment & Presence' }
+          ],
+          aesthetics: [
+            { key: 'ui-typography', zh: '界面与排印', en: 'UI & Typography' },
+            { key: 'philosophy', zh: '东西方审美哲学', en: 'Aesthetic Philosophy' },
+            { key: 'architecture-art', zh: '建筑与艺术史', en: 'Architecture & Art' },
+            { key: 'cinema-light', zh: '电影与光影', en: 'Cinema & Light' }
+          ],
+          classics: [
+            { key: 'interpersonal', zh: '为人处事心法', en: 'Interpersonal Craft' },
+            { key: 'yijing', zh: '易经八卦', en: 'I Ching & Bagua' },
+            { key: 'lunyu-zi', zh: '论语与诸子', en: 'Analects & Philosophers' },
+            { key: 'statecraft', zh: '管子·盐铁论经世', en: 'Guanzi & Salt-Iron' },
+            { key: 'solar-colors', zh: '节气与传统中国色', en: 'Solar Terms & Colors' }
+          ]
+        };
+
+        function getLang() {
+          return window.SiteI18n ? SiteI18n.getLang('zh') : 'zh';
+        }
+
+        function readHashBlock() {
+          var h = (window.location.hash || '').replace(/^#/, '').toLowerCase();
+          if (DAILY_CATEGORIES.indexOf(h) !== -1) {
+            activeBlock = h;
+          }
+        }
+
+        function renderStats() {
+          var el = document.getElementById('daily-hub-stats');
+          if (!el) return;
+          var isEn = getLang() === 'en';
+          var latestDate = allDailyPosts.length ? (allDailyPosts[0].date || '—') : '—';
+          var todayCount = allDailyPosts.filter(function(p) { return p.date === latestDate; }).length;
+          el.innerHTML =
+            '<span class="globe-stat-pill">✦ ' + allDailyPosts.length + ' ' + (isEn ? 'Total Daily Issues' : '篇每日沉淀') + '</span>' +
+            '<span class="globe-stat-pill">◈ 4 ' + (isEn ? 'Curated Pillars' : '大每日分块') + '</span>' +
+            '<span class="globe-stat-pill">☀️ ' + (isEn ? 'Latest ' : '最新 ') + escapeHtml(latestDate) + ' (' + todayCount + (isEn ? ' posts' : ' 篇') + ')</span>';
+        }
+
+        function renderBriefingStrip() {
+          var host = document.getElementById('daily-briefing-strip');
+          if (!host) return;
+          var isEn = getLang() === 'en';
+          var cards = BLOCKS.slice(1).map(function(b) {
+            var posts = allDailyPosts.filter(function(p) { return p.category === b.key; });
+            var latest = posts[0];
+            var isSelected = activeBlock === b.key;
+            var latestTitle = latest ? escapeHtml(pickField(latest, 'title')) : (isEn ? 'Coming at ' + b.time : b.time + ' 即将更新');
+            var latestConcept = latest ? escapeHtml(pickField(latest, 'concept') || latest.domain || '') : '';
+            return (
+              '<button type="button" class="daily-brief-card brief-' + b.key + (isSelected ? ' is-active' : '') + '" data-brief-block="' + b.key + '">' +
+                '<div class="daily-brief-top">' +
+                  '<span class="daily-brief-name">' + b.icon + ' ' + (isEn ? b.en : b.zh) + '</span>' +
+                  '<span class="daily-brief-meta">' + b.time + ' · ' + posts.length + (isEn ? '' : ' 篇') + '</span>' +
+                '</div>' +
+                '<div class="daily-brief-title">' + latestTitle + '</div>' +
+                (latestConcept ? '<div class="daily-brief-sub">' + latestConcept + '</div>' : '') +
+              '</button>'
+            );
+          }).join('');
+          host.innerHTML = cards;
+          host.querySelectorAll('[data-brief-block]').forEach(function(btn) {
+            btn.addEventListener('click', function() {
+              var k = btn.getAttribute('data-brief-block');
+              activeBlock = (activeBlock === k) ? 'all' : k;
+              activeSub = 'all';
+              if (history.replaceState) {
+                history.replaceState(null, '', activeBlock === 'all' ? 'daily.html' : ('#' + activeBlock));
+              }
+              renderAll();
+            });
+          });
+        }
+
+        function renderTabs() {
+          var tabsEl = document.getElementById('daily-block-tabs');
+          if (!tabsEl) return;
+          var isEn = getLang() === 'en';
+          tabsEl.innerHTML = BLOCKS.map(function(b) {
+            var count = b.key === 'all'
+              ? allDailyPosts.length
+              : allDailyPosts.filter(function(p) { return p.category === b.key; }).length;
+            return (
+              '<button type="button" class="daily-block-tab' + (activeBlock === b.key ? ' active' : '') + '" data-block="' + b.key + '">' +
+                '<span>' + b.icon + ' ' + (isEn ? b.en : b.zh) + '</span>' +
+                '<span class="daily-tab-count">' + count + '</span>' +
+              '</button>'
+            );
+          }).join('');
+
+          tabsEl.querySelectorAll('[data-block]').forEach(function(btn) {
+            btn.addEventListener('click', function() {
+              activeBlock = btn.getAttribute('data-block') || 'all';
+              activeSub = 'all';
+              if (history.replaceState) {
+                history.replaceState(null, '', activeBlock === 'all' ? 'daily.html' : ('#' + activeBlock));
+              }
+              renderAll();
+            });
+          });
+        }
+
+        function renderSubFilters() {
+          var subEl = document.getElementById('daily-sub-filters');
+          if (!subEl) return;
+          var isEn = getLang() === 'en';
+          var list = SUB_MAP[activeBlock];
+          if (!list || !list.length) {
+            subEl.innerHTML = '';
+            return;
+          }
+          var blockPosts = allDailyPosts.filter(function(p) { return p.category === activeBlock; });
+          var html = [
+            '<button type="button" class="daily-sub-chip' + (activeSub === 'all' ? ' active' : '') + '" data-sub="all">' +
+              (isEn ? 'All' : '全部细分') +
+            '</button>'
+          ];
+          list.forEach(function(item) {
+            var cnt = blockPosts.filter(function(p) { return p.pillar === item.key; }).length;
+            html.push(
+              '<button type="button" class="daily-sub-chip' + (activeSub === item.key ? ' active' : '') + '" data-sub="' + item.key + '">' +
+                (isEn ? item.en : item.zh) + (cnt ? ' (' + cnt + ')' : '') +
+              '</button>'
+            );
+          });
+          subEl.innerHTML = html.join('');
+          subEl.querySelectorAll('[data-sub]').forEach(function(btn) {
+            btn.addEventListener('click', function() {
+              activeSub = btn.getAttribute('data-sub') || 'all';
+              renderSubFilters();
+              renderFeed();
+            });
+          });
+        }
+
+        function renderFeed() {
+          var listEl = document.getElementById('daily-post-list');
+          var headEl = document.getElementById('daily-feed-heading');
+          if (!listEl) return;
+          var isEn = getLang() === 'en';
+
+          var activeMeta = BLOCKS.find(function(b) { return b.key === activeBlock; }) || BLOCKS[0];
+          if (headEl) {
+            headEl.textContent = activeBlock === 'all'
+              ? (isEn ? 'All Daily Updates' : '全部每日更新')
+              : (activeMeta.icon + ' ' + (isEn ? activeMeta.en : activeMeta.zh));
+          }
+
+          var q = searchQuery.trim().toLowerCase();
+          var filtered = allDailyPosts.filter(function(p) {
+            if (activeBlock !== 'all' && p.category !== activeBlock) return false;
+            if (activeSub !== 'all' && p.pillar !== activeSub) return false;
+            if (!q) return true;
+            var blob = [
+              p.title, p.title_en, p.excerpt, p.excerpt_en,
+              p.concept, p.concept_en, p.domain, p.domain_en,
+              (p.tags || []).join(' '), (p.tags_en || []).join(' ')
+            ].join(' ').toLowerCase();
+            return blob.indexOf(q) !== -1;
+          });
+
+          listEl.innerHTML = '';
+          if (!filtered.length) {
+            listEl.innerHTML =
+              '<div class="life-empty-state">' +
+                '<span class="empty-emoji">✦</span>' +
+                '<div><strong>' + (isEn ? 'No matching daily entries yet' : '这个分块下暂时还没有匹配篇目') + '</strong>' +
+                '<p>' + (isEn ? 'Try another filter or wait for tomorrow\'s 05:00–06:30 curation.' : '可以切换其他分块，或等待明早 05:00–06:30 的自动更新 ✨') + '</p></div>' +
+              '</div>';
+            return;
+          }
+
+          filtered.forEach(function(post) {
+            listEl.appendChild(createPostElement(post));
+          });
+        }
+
+        function renderAll() {
+          renderStats();
+          renderBriefingStrip();
+          renderTabs();
+          renderSubFilters();
+          renderFeed();
+        }
+
+        document.addEventListener('DOMContentLoaded', async function() {
+          readHashBlock();
+          var all = await DataLayer.loadAll();
+          allDailyPosts = (all || []).filter(function(p) {
+            return DAILY_CATEGORIES.indexOf(p.category) !== -1;
+          });
+          renderAll();
+
+          var searchEl = document.getElementById('daily-search-input');
+          if (searchEl) {
+            searchEl.addEventListener('input', function(e) {
+              searchQuery = e.target.value || '';
+              renderFeed();
+            });
+          }
+        });
+
+        window.addEventListener('hashchange', function() {
+          readHashBlock();
+          activeSub = 'all';
+          renderAll();
+        });
+
+        window.addEventListener('yaya-lang-change', renderAll);
+      })();
+    </script>
+  </body>
+</html>

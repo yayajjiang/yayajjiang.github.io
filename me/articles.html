@@ -45,6 +45,7 @@
           <div class="mode-switcher">
             <a href="../index.html" class="mode-pill" data-i18n="nav.academic">🎓 学术主页</a>
             <span class="mode-pill active" data-i18n="nav.life">🐣 生活空间</span>
+            <a href="daily.html" class="mode-pill" data-i18n="nav.daily">✦ 每日思考</a>
           </div>
           <button id="lang-toggle" class="lang-toggle" onclick="SiteI18n.toggleLang()" aria-label="Switch language">EN</button>
           <button class="theme-toggle" onclick="toggleTheme()" aria-label="Toggle color theme">
@@ -98,6 +99,7 @@
           <button type="button" class="filter-chip" data-essay-filter="zpd" data-i18n="life.art.fZpd">🧠 认知边界 ZPD</button>
           <button type="button" class="filter-chip" data-essay-filter="aesthetics" data-i18n="life.art.fAesthetics">✦ 每日美学</button>
           <button type="button" class="filter-chip" data-essay-filter="classics" data-i18n="life.art.fClassics">🏮 东方文脉</button>
+          <button type="button" class="filter-chip" data-essay-filter="meaning" data-i18n="life.art.fMeaning">🕊️ AI 与人的价值</button>
           <button type="button" class="filter-chip" data-essay-filter="exploring" data-i18n="life.art.fExp">🧭 探索笔记</button>
         </div>
         <div class="editorial-search-wrap">
@@ -129,7 +131,7 @@
         var searchQuery = '';
 
         function isEssay(p) {
-          return Boolean(p && (p.markdown || p.category === 'articles' || p.category === 'zpd' || p.category === 'aesthetics' || p.category === 'classics' || p.category === 'exploring'));
+          return Boolean(p && (p.markdown || p.category === 'articles' || p.category === 'zpd' || p.category === 'aesthetics' || p.category === 'classics' || p.category === 'meaning' || p.category === 'exploring'));
         }
 
         function renderStats() {

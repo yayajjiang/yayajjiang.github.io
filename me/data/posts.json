@@ -1,5 +1,42 @@
 [
   {
+    "id": "meaning-2026-12-29-human-value-in-the-age-of-ai",
+    "category": "meaning",
+    "pillar": "existential",
+    "concept": "人的境况 · Vita Activa",
+    "concept_en": "The Human Condition · Vita Activa",
+    "domain": "AI 时代哲学 × 存在主义 × 人的价值",
+    "domain_en": "AI-Era Philosophy × Existentialism × Human Value",
+    "palette": [
+      "#FAF8F4",
+      "#2B2630",
+      "#7A5486",
+      "#C48A69",
+      "#5C6B57"
+    ],
+    "design_practice": "如果明天所有“效率比拼”都交给 AI，还有哪件事，你仅仅因为「做它本身让你觉得活着真好」而愿意继续做？",
+    "design_practice_en": "If AI handled every efficiency race tomorrow, what would you still choose to do simply because doing it makes you feel genuinely alive?",
+    "stage": "seedling",
+    "title": "AI 与人的价值 #01｜当机器能写出更好的论文与代码：从阿伦特《人的境况》看人类不可替代的三种存在",
+    "date": "2026-12-29",
+    "excerpt": "当认知效率不再稀缺，人究竟为什么珍贵？借汉娜·阿伦特「劳动/工作/行动」与弗兰克尔的意义三源头，拆解 AI 拿不走的在场体验、发心创造与承担选择的勇气。",
+    "markdown": "posts/meaning-2026-12-29-human-value-in-the-age-of-ai.md",
+    "tags": [
+      "AI与人的价值",
+      "人生意义",
+      "汉娜阿伦特",
+      "存在哲学"
+    ],
+    "title_en": "Human Value & AI #01 | When Machines Outwrite Us: Hannah Arendt & Irreplaceable Human Existence",
+    "excerpt_en": "When cognitive efficiency is no longer scarce, what makes us irreplaceable? Reading Hannah Arendt's Vita Activa and Viktor Frankl on presence, agency, love, and responsibility in the AI era.",
+    "tags_en": [
+      "Human Value",
+      "AI Era",
+      "Hannah Arendt",
+      "Meaning of Life"
+    ]
+  },
+  {
     "id": "classics-2026-12-29-eastern-wisdom-of-interpersonal-craft",
     "category": "classics",
     "pillar": "interpersonal",

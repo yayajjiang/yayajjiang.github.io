@@ -67,6 +67,7 @@
           <div class="mode-switcher" role="navigation" aria-label="Site Mode">
             <span class="mode-pill active" data-i18n="nav.academic">🎓 Academic</span>
             <a href="me/" class="mode-pill duck-cursor" data-i18n="nav.life" title="Switch to Yaya's Life Version">🐣 Life</a>
+            <a href="me/daily.html" class="mode-pill" data-i18n="nav.daily" title="Daily Thinking · Cognition, Aesthetics, Classics & Human Value">✦ Daily</a>
           </div>
           <button class="cmd-trigger" onclick="openCmdPalette()" aria-label="Open quick jump command palette" title="Quick Jump (⌘K / Ctrl+K)">⌘K</button>
           <button id="lang-toggle" class="lang-toggle" onclick="SiteI18n.toggleLang()" aria-label="Switch language" title="切换为中文">中</button>
@@ -747,6 +748,7 @@
               </div>
               <div class="home-writing-actions">
                 <a class="action-chip" href="me/articles.html" data-i18n="home.writing.openAll" style="background: var(--accent-gradient); color: #fff !important; border-color: transparent;">Open Editorial Magazine →</a>
+                <a class="action-chip" href="me/daily.html" data-i18n="home.writing.openDaily">✦ Daily Hub</a>
                 <a class="action-chip" href="me/zpd.html" data-i18n="home.writing.openZpd">🧠 ZPD Frontier</a>
                 <a class="action-chip" href="me/aesthetics.html" data-i18n="home.writing.openAesthetics">✦ Daily Aesthetics</a>
                 <a class="action-chip" href="me/classics.html" data-i18n="home.writing.openClassics">🏮 Chinese Classics</a>
@@ -1243,6 +1245,7 @@
       // Command Palette (⌘K / Ctrl+K)
       var cmdItems = [
         { group: 'Navigate', icon: '🐣', title: 'Switch to Life Version (Sports · Exploring · Blog)', meta: '/me/', action: function() { window.location.href = 'me/'; } },
+        { group: 'Navigate', icon: '✦', title: 'Switch to Daily Space (ZPD · Aesthetics · Classics · AI & Human Value)', meta: '/me/daily.html', action: function() { window.location.href = 'me/daily.html'; } },
         { group: 'Navigate', icon: '🔥', title: 'Latest News', meta: '#news', action: function() { selectFilter('.highlight', true); } },
         { group: 'Navigate', icon: '💡', title: 'Publications (6)', meta: '#pubs', action: function() { selectFilter('.publication', true); } },
         { group: 'Navigate', icon: '🚀', title: 'Open Source & Projects (6)', meta: '#opensource', action: function() { selectFilter('.projects', true); } },
@@ -1409,7 +1412,7 @@
           var lang = window.SiteI18n ? SiteI18n.getLang('en') : 'en';
           var isEn = lang === 'en';
           var essays = cachedPosts.filter(function(p) {
-            return Boolean(p && (p.markdown || p.category === 'articles' || p.category === 'zpd' || p.category === 'aesthetics' || p.category === 'classics'));
+            return Boolean(p && (p.markdown || p.category === 'articles' || p.category === 'zpd' || p.category === 'aesthetics' || p.category === 'classics' || p.category === 'meaning'));
           });
           if (!essays.length) {
             host.innerHTML = '<p class="card-desc">' + (isEn ? 'New essays coming soon.' : '新文章正在路上。') + '</p>';
@@ -1426,12 +1429,16 @@
                   ? (isEn ? '✦ Daily Aesthetics' : '✦ 每日美学')
                   : (p.category === 'classics'
                       ? (isEn ? '🏮 Chinese Classics' : '🏮 东方文脉')
-                      : (isEn ? '✍️ Essay' : '✍️ 随笔')));
+                      : (p.category === 'meaning'
+                          ? (isEn ? '🕊️ AI & Human Value' : '🕊️ AI 与人的价值')
+                          : (isEn ? '✍️ Essay' : '✍️ 随笔'))));
             var badgeCls = p.category === 'zpd'
               ? 'venue-arxiv'
               : (p.category === 'aesthetics'
                   ? 'venue-emnlp'
-                  : (p.category === 'classics' ? 'venue-neurips' : 'venue-sigcse'));
+                  : (p.category === 'classics'
+                      ? 'venue-neurips'
+                      : (p.category === 'meaning' ? 'venue-arxiv' : 'venue-sigcse')));
             var href = 'me/article-detail.html?id=' + encodeURIComponent(p.id);
             return (
               '<a class="home-essay-row" href="' + href + '">' +
