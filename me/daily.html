@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>每日思考 · Daily · Yaya 🐣</title>
     <link rel="icon" type="image/svg+xml" href="../images/yaya-duck-logo.svg" />
+    <link rel="alternate" type="application/rss+xml" title="Yaya's Daily Space RSS" href="../rss.xml" />
     <link rel="alternate icon" href="../favicon.ico" />
     <link rel="apple-touch-icon" href="../images/yaya-duck-192.png" />
 
@@ -70,6 +71,11 @@
         </p>
 
         <div id="daily-hub-stats" class="zpd-stats-strip" aria-label="Daily Hub Stats"></div>
+        <div class="daily-utility-bar">
+          <button type="button" id="btn-serendipity" class="daily-util-btn">🎲 随缘重读一篇</button>
+          <button type="button" id="btn-export-journal" class="daily-util-btn">📒 导出我的感悟 (.md)</button>
+          <a href="../rss.xml" target="_blank" rel="noopener" class="daily-util-btn">📡 RSS 订阅</a>
+        </div>
       </section>
 
       <!-- Today's Morning Briefing Strip (Latest from each block) -->
@@ -96,6 +102,23 @@
       </div>
       <div id="daily-post-list" class="post-list"></div>
 
+      <!-- Co-Creation Reflection Wall: Human Answers in the Age of AI -->
+      <section class="human-answers-section" aria-label="Human Answers in the Age of AI">
+        <div class="human-answers-head">
+          <span class="life-badge daily-hub-badge" id="ha-eyebrow">🕊️ OPEN QUESTION · AI 时代的人类回答</span>
+          <h2 class="human-answers-prompt" id="ha-question">在 AI 时代，什么瞬间让你觉得身为人类很珍贵？</h2>
+          <p class="human-answers-sub" id="ha-sub">写下你的一个瞬间或一句回答——不需要标准答案，也不需要登录。</p>
+        </div>
+        <form id="human-answers-form" class="human-answers-form">
+          <textarea id="ha-text" class="gb-textarea" rows="2" maxlength="260" placeholder="比如：打完一场大汗淋漓的球、冬日傍晚的一束光、或者某个被人真正听见的瞬间..."></textarea>
+          <div class="human-answers-row">
+            <input id="ha-author" class="gb-input" type="text" maxlength="32" placeholder="你的署名（可选，默认：一位路过的人类）" />
+            <button type="submit" class="gb-submit-btn" id="ha-submit">留下一份人类回答 🕊️</button>
+          </div>
+        </form>
+        <div id="human-answers-grid" class="human-answers-grid"></div>
+      </section>
+
       <footer id="footer">
         <span>© 2026 Yaya's Daily Space · ✦</span>
         <div style="display:flex;gap:1rem;flex-wrap:wrap;">
@@ -111,7 +134,7 @@
     <script src="blog.js"></script>
     <script>
       (function initDailyHub() {
-        var DAILY_CATEGORIES = ['meaning', 'aesthetics', 'classics', 'zpd'];
+        var DAILY_CATEGORIES = ['meaning', 'aesthetics', 'classics', 'zpd', 'weekly'];
         var allDailyPosts = [];
         var activeBlock = 'all';
         var activeSub = 'all';
@@ -122,7 +145,8 @@
           { key: 'meaning', icon: '🕊️', zh: 'AI 与人的价值', en: 'Human Value & AI', time: '06:30', page: 'daily.html#meaning' },
           { key: 'aesthetics', icon: '◈', zh: '每日美学', en: 'Daily Aesthetics', time: '06:00', page: 'aesthetics.html' },
           { key: 'classics', icon: '🏮', zh: '东方文脉与处世', en: 'Classics & Conduct', time: '06:15', page: 'classics.html' },
-          { key: 'zpd', icon: '🧠', zh: '认知边界 ZPD', en: 'ZPD Frontier', time: '05:00', page: 'zpd.html' }
+          { key: 'zpd', icon: '🧠', zh: '认知边界 ZPD', en: 'ZPD Frontier', time: '05:00', page: 'zpd.html' },
+          { key: 'weekly', icon: '🧭', zh: '每周思维合辑', en: 'Weekly Synthesis', time: 'Sun 07:00', page: 'daily.html#weekly' }
         ];
 
         var SUB_MAP = {
@@ -174,7 +198,7 @@
           var host = document.getElementById('daily-briefing-strip');
           if (!host) return;
           var isEn = getLang() === 'en';
-          var cards = BLOCKS.slice(1).map(function(b) {
+          var cards = BLOCKS.slice(1, 5).map(function(b) {
             var posts = allDailyPosts.filter(function(p) { return p.category === b.key; });
             var latest = posts[0];
             var isSelected = activeBlock === b.key;
@@ -331,6 +355,93 @@
               renderFeed();
             });
           }
+
+          // Random Serendipity button
+          var serBtn = document.getElementById('btn-serendipity');
+          if (serBtn) {
+            serBtn.addEventListener('click', function() {
+              if (!allDailyPosts.length) return;
+              var pick = allDailyPosts[Math.floor(Math.random() * allDailyPosts.length)];
+              window.location.href = 'article-detail.html?id=' + encodeURIComponent(pick.id);
+            });
+          }
+
+          // Export all local reading reflections as Obsidian Markdown
+          var expBtn = document.getElementById('btn-export-journal');
+          if (expBtn) {
+            expBtn.addEventListener('click', function() {
+              var store = {};
+              try { store = JSON.parse(localStorage.getItem('yaya-daily-journal') || '{}'); } catch (_) {}
+              var keys = Object.keys(store);
+              var isEn = getLang() === 'en';
+              if (!keys.length) {
+                alert(isEn ? 'No reading reflections saved yet — open any article and jot a thought first!' : '还没有保存过阅读感悟哦，点开任意一篇文章写下一句话后再导出吧 ✨');
+                return;
+              }
+              var lines = ['# Yaya Daily Reading Journal (Obsidian Export)', ''];
+              keys.forEach(function(k) {
+                var item = store[k];
+                lines.push('## ' + (item.title || k));
+                if (item.date) lines.push('- 日期：' + item.date);
+                lines.push('- 状态：' + (item.read ? '✅ 已读' : '📖 阅读中'));
+                if (item.note && item.note.trim()) {
+                  lines.push('');
+                  lines.push('> ' + item.note.trim().replace(/\n/g, '\n> '));
+                }
+                lines.push('');
+              });
+              var blob = new Blob([lines.join('\n')], { type: 'text/markdown;charset=utf-8' });
+              var a = document.createElement('a');
+              a.href = URL.createObjectURL(blob);
+              a.download = 'yaya-reading-journal-' + new Date().toISOString().slice(0, 10) + '.md';
+              a.click();
+              setTimeout(function() { URL.revokeObjectURL(a.href); }, 1000);
+            });
+          }
+
+          // Human Answers Co-Creation Wall (localStorage + curated seeds)
+          var HA_KEY = 'yaya-human-answers-v1';
+          var HA_SEEDS = [
+            { author: 'Yaya', date: '2026-12-29', text: '写完代码走出门，在冬日傍晚抬头看见天边从黛蓝褪成暖橘，或者球场上打出一个没算过角度却刚好落在线上的好球。' },
+            { author: 'Hannah Arendt · 摘录', date: '1958', text: '人之所以为人，在于能在人群之中以言辞与行动开启一件前所未有的事，并愿意为这份选择承担后果。' },
+            { author: '一位路过的朋友', date: '2026-12-29', text: '明明知道 AI 可以给完美答案，还是愿意笨拙地听朋友讲完一小时的烦恼，然后一起去吃一碗热面。' }
+          ];
+          function loadAnswers() {
+            try { return JSON.parse(localStorage.getItem(HA_KEY) || '[]'); } catch (_) { return []; }
+          }
+          function renderAnswers() {
+            var grid = document.getElementById('human-answers-grid');
+            if (!grid) return;
+            var allAns = loadAnswers().concat(HA_SEEDS);
+            grid.innerHTML = allAns.map(function(item) {
+              return (
+                '<div class="human-answer-card">' +
+                  '<p class="human-answer-text">' + escapeHtml(item.text) + '</p>' +
+                  '<div class="human-answer-meta"><span>— ' + escapeHtml(item.author || '一位人类') + '</span><span>' + escapeHtml(item.date || '') + '</span></div>' +
+                '</div>'
+              );
+            }).join('');
+          }
+          var haForm = document.getElementById('human-answers-form');
+          if (haForm) {
+            haForm.addEventListener('submit', function(e) {
+              e.preventDefault();
+              var textEl = document.getElementById('ha-text');
+              var authEl = document.getElementById('ha-author');
+              var txt = (textEl && textEl.value || '').trim();
+              if (!txt) return;
+              var list = loadAnswers();
+              list.unshift({
+                author: (authEl && authEl.value || '').trim() || (getLang() === 'en' ? 'A passing human' : '一位路过的人类'),
+                date: new Date().toISOString().slice(0, 10),
+                text: txt
+              });
+              try { localStorage.setItem(HA_KEY, JSON.stringify(list.slice(0, 40))); } catch (_) {}
+              if (textEl) textEl.value = '';
+              renderAnswers();
+            });
+          }
+          renderAnswers();
         });
 
         window.addEventListener('hashchange', function() {

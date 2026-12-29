@@ -681,6 +681,7 @@ body.life-home #main {
 .cat-aesthetics { background: rgba(184, 93, 59, 0.14); color: #9a3e20; }
 .cat-classics { background: rgba(47, 92, 86, 0.14); color: #224d47; }
 .cat-meaning { background: rgba(122, 84, 134, 0.14); color: #643973; }
+.cat-weekly { background: rgba(45, 75, 142, 0.14); color: #253f7a; }
 [data-theme="dark"] .cat-sports { color: #f9a8d4; }
 [data-theme="dark"] .cat-exploring { color: #c4b5fd; }
 [data-theme="dark"] .cat-articles { color: #fdba74; }
@@ -690,6 +691,7 @@ body.life-home #main {
 [data-theme="dark"] .cat-aesthetics { color: #f0b096; background: rgba(184, 93, 59, 0.22); }
 [data-theme="dark"] .cat-classics { color: #95d0c7; background: rgba(47, 92, 86, 0.24); }
 [data-theme="dark"] .cat-meaning { color: #d9b5e6; background: rgba(122, 84, 134, 0.24); }
+[data-theme="dark"] .cat-weekly { color: #b4c7f2; background: rgba(45, 75, 142, 0.24); }
 
 .post-content {
   flex: 1;
@@ -4330,4 +4332,231 @@ body.daily-hub-page[data-theme="dark"] {
     max-width: 100%;
     margin-left: 0;
   }
+}
+
+.wk-concept-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.28rem;
+  font-family: 'Newsreader', 'Noto Serif SC', Georgia, serif;
+  font-size: 0.8rem;
+  font-weight: 600;
+  padding: 0.18rem 0.66rem;
+  border-radius: 999px;
+  background: rgba(45, 75, 142, 0.11);
+  color: #253f7a;
+  border: 1px solid rgba(45, 75, 142, 0.24);
+}
+
+[data-theme="dark"] .wk-concept-pill {
+  background: rgba(142, 168, 229, 0.16);
+  color: #b4c7f2;
+  border-color: rgba(142, 168, 229, 0.28);
+}
+
+.read-done-pill {
+  display: inline-flex;
+  align-items: center;
+  font-family: 'JetBrains Mono', 'Noto Sans SC', monospace;
+  font-size: 0.68rem;
+  font-weight: 700;
+  padding: 0.12rem 0.48rem;
+  border-radius: 999px;
+  background: rgba(47, 92, 86, 0.13);
+  color: #224d47;
+  border: 1px solid rgba(47, 92, 86, 0.24);
+}
+
+[data-theme="dark"] .read-done-pill {
+  background: rgba(132, 190, 181, 0.16);
+  color: #a6d7cf;
+}
+
+.daily-utility-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 0.95rem;
+}
+
+.daily-util-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.34rem;
+  padding: 0.34rem 0.78rem;
+  border-radius: 999px;
+  border: 1px solid var(--life-pill-border);
+  background: var(--life-glass-strong);
+  color: var(--life-text) !important;
+  font-family: inherit;
+  font-size: 0.78rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.daily-util-btn:hover {
+  border-color: var(--life-accent-1);
+  color: var(--life-accent-1) !important;
+  transform: translateY(-1px);
+}
+
+/* Reading Check-in & One-Line Reflection Card (article-detail.html) */
+.reading-journal-card {
+  margin: 1.6rem 0 1.4rem;
+  padding: 1.15rem 1.3rem;
+  border-radius: 18px;
+  background: var(--life-glass-strong);
+  border: 1px solid var(--life-pill-border);
+  display: flex;
+  flex-direction: column;
+  gap: 0.72rem;
+}
+
+.journal-top-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.journal-title {
+  font-family: 'Newsreader', 'Noto Serif SC', Georgia, serif;
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--life-text);
+}
+
+.journal-actions-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.journal-btn {
+  padding: 0.32rem 0.76rem;
+  border-radius: 999px;
+  border: 1px solid var(--life-pill-border);
+  background: var(--life-pill-bg);
+  color: var(--life-text);
+  font-family: inherit;
+  font-size: 0.78rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.18s ease;
+}
+
+.journal-btn:hover {
+  border-color: var(--life-accent-1);
+}
+
+.journal-btn.is-read {
+  background: rgba(47, 92, 86, 0.15);
+  border-color: rgba(47, 92, 86, 0.42);
+  color: #224d47;
+}
+
+[data-theme="dark"] .journal-btn.is-read {
+  background: rgba(132, 190, 181, 0.2);
+  color: #a6d7cf;
+}
+
+.journal-textarea {
+  width: 100%;
+  min-height: 74px;
+  padding: 0.65rem 0.85rem;
+  border-radius: 12px;
+  border: 1px solid var(--life-pill-border);
+  background: var(--life-glass);
+  color: var(--life-text);
+  font-family: inherit;
+  font-size: 0.9rem;
+  line-height: 1.6;
+  resize: vertical;
+  outline: none;
+}
+
+.journal-textarea:focus {
+  border-color: var(--life-accent-1);
+}
+
+.journal-status {
+  font-size: 0.76rem;
+  color: var(--life-text-muted);
+}
+
+/* AI-Era Human Answers Co-Creation Wall (daily.html) */
+.human-answers-section {
+  margin-top: 2.2rem;
+  padding: 1.4rem 1.5rem;
+  border-radius: 22px;
+  background: var(--life-glass);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid var(--life-glass-border);
+  box-shadow: var(--life-shadow);
+}
+
+.human-answers-head {
+  margin-bottom: 1rem;
+}
+
+.human-answers-prompt {
+  font-family: 'Newsreader', 'Noto Serif SC', Georgia, serif;
+  font-size: 1.24rem;
+  font-weight: 700;
+  color: var(--life-text);
+  margin: 0.3rem 0 0.35rem;
+}
+
+.human-answers-sub {
+  font-size: 0.86rem;
+  color: var(--life-text-secondary);
+}
+
+.human-answers-form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  margin-bottom: 1.1rem;
+}
+
+.human-answers-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+  align-items: center;
+}
+
+.human-answers-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 0.85rem;
+}
+
+.human-answer-card {
+  padding: 0.95rem 1.05rem;
+  border-radius: 16px;
+  background: var(--life-glass-strong);
+  border: 1px solid var(--life-pill-border);
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.human-answer-text {
+  font-size: 0.9rem;
+  line-height: 1.65;
+  color: var(--life-text);
+  margin: 0;
+}
+
+.human-answer-meta {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.74rem;
+  color: var(--life-text-muted);
+  margin-top: auto;
 }

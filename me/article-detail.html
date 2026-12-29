@@ -64,10 +64,6 @@
         <a href="sports.html" data-i18n="life.nav.sports">🏃‍♀️ 运动</a>
         <a href="exploring.html" data-i18n="life.nav.exploring">🧭 在探索</a>
         <a href="articles.html" class="active" data-i18n="life.nav.articles">✍️ 文章</a>
-        <a href="zpd.html" data-i18n="life.nav.zpd">🧠 认知边界</a>
-        <a href="aesthetics.html" data-i18n="life.nav.aesthetics">✦ 每日美学</a>
-        <a href="classics.html" data-i18n="life.nav.classics">🏮 东方文脉</a>
-        <a href="prompts.html" data-i18n="life.nav.prompts">💡 Prompt库</a>
         <a href="gallery.html" data-i18n="life.nav.gallery">📷 影集</a>
         <a href="guestbook.html" data-i18n="life.nav.guestbook">💌 留言墙</a>
         <a href="life.html" data-i18n="life.nav.daily">🌿 日常</a>
@@ -126,6 +122,19 @@
 
           <div class="article-body editorial-prose" id="article-content"></div>
 
+          <!-- Personal Reading Check-in & One-Line Reflection (Local + Obsidian Export) -->
+          <section id="reading-journal-card" class="reading-journal-card" aria-label="Reading Check-in and Reflection">
+            <div class="journal-top-row">
+              <span class="journal-title" id="journal-heading">✦ 阅读打卡与一句话感悟</span>
+              <div class="journal-actions-row">
+                <button type="button" id="btn-mark-read" class="journal-btn" onclick="toggleReadStatus()">○ 标记已读</button>
+                <button type="button" id="btn-copy-obsidian" class="journal-btn" onclick="copyObsidianSnippet()">📋 复制到 Obsidian</button>
+              </div>
+            </div>
+            <textarea id="journal-note-input" class="journal-textarea" placeholder="读完这篇，留下一句自己的思考、反问或行动灵感（自动保存在本机浏览器，可一键复制到 Obsidian）..."></textarea>
+            <div id="journal-status" class="journal-status"></div>
+          </section>
+
           <!-- Prev / Next Essay Navigation -->
           <nav id="article-prev-next" class="editorial-prev-next" aria-label="Adjacent Essays"></nav>
 
@@ -169,6 +178,81 @@
       const articleId = urlParams.get('id');
       const READER_SIZES = ['sm', 'md', 'lg'];
       let tocObserver = null;
+      let currentArticleObj = null;
+
+      function loadJournalStore() {
+        try { return JSON.parse(localStorage.getItem('yaya-daily-journal') || '{}'); } catch (_) { return {}; }
+      }
+      function saveJournalStore(store) {
+        try { localStorage.setItem('yaya-daily-journal', JSON.stringify(store)); } catch (_) {}
+      }
+      function syncJournalUI() {
+        if (!articleId) return;
+        const isEn = SiteI18n.getLang('zh') === 'en';
+        const store = loadJournalStore();
+        const entry = store[articleId] || { read: false, note: '', updatedAt: '' };
+        const btn = document.getElementById('btn-mark-read');
+        const inp = document.getElementById('journal-note-input');
+        const head = document.getElementById('journal-heading');
+        const copyBtn = document.getElementById('btn-copy-obsidian');
+        const statusEl = document.getElementById('journal-status');
+        if (head) head.textContent = isEn ? '✦ Reading Check-in & Reflection' : '✦ 阅读打卡与一句话感悟';
+        if (copyBtn) copyBtn.textContent = isEn ? '📋 Copy for Obsidian' : '📋 复制到 Obsidian';
+        if (inp) {
+          inp.placeholder = isEn
+            ? 'Jot down one honest takeaway or question (auto-saved locally; one-click copy for Obsidian)...'
+            : '读完这篇，留下一句自己的思考、反问或行动灵感（自动保存在本机浏览器，可一键复制到 Obsidian）...';
+          if (document.activeElement !== inp) inp.value = entry.note || '';
+        }
+        if (btn) {
+          btn.classList.toggle('is-read', Boolean(entry.read));
+          btn.textContent = entry.read
+            ? (isEn ? '✓ Marked Read' : '✓ 已读打卡')
+            : (isEn ? '○ Mark as Read' : '○ 标记已读');
+        }
+        if (statusEl) {
+          statusEl.textContent = entry.updatedAt
+            ? ((isEn ? 'Saved locally · ' : '已保存至本机 · ') + entry.updatedAt)
+            : '';
+        }
+      }
+      function toggleReadStatus() {
+        if (!articleId) return;
+        const store = loadJournalStore();
+        const cur = store[articleId] || { read: false, note: '' };
+        cur.read = !cur.read;
+        cur.title = currentArticleObj ? currentArticleObj.title : articleId;
+        cur.date = currentArticleObj ? currentArticleObj.date : '';
+        cur.updatedAt = new Date().toLocaleString();
+        store[articleId] = cur;
+        saveJournalStore(store);
+        syncJournalUI();
+      }
+      function copyObsidianSnippet() {
+        if (!articleId || !navigator.clipboard) return;
+        const isEn = SiteI18n.getLang('zh') === 'en';
+        const store = loadJournalStore();
+        const entry = store[articleId] || {};
+        const title = currentArticleObj ? currentArticleObj.title : articleId;
+        const date = currentArticleObj ? (currentArticleObj.date || '') : '';
+        const note = (document.getElementById('journal-note-input') || {}).value || entry.note || '';
+        const snippet = [
+          '## 个人感悟 · ' + title,
+          '- 日期：' + date,
+          '- 链接：' + window.location.href,
+          '- 状态：' + (entry.read ? '✅ 已读' : '📖 阅读中'),
+          '',
+          '> [!NOTE] 一句话感悟',
+          '> ' + (note.trim() || '（待补充）')
+        ].join('\n');
+        navigator.clipboard.writeText(snippet).then(function() {
+          const btn = document.getElementById('btn-copy-obsidian');
+          if (!btn) return;
+          const prev = btn.textContent;
+          btn.textContent = isEn ? '✓ Copied Markdown' : '✓ 已复制 Obsidian 片段';
+          setTimeout(function() { btn.textContent = prev; }, 1800);
+        });
+      }
 
       function applyReaderPrefs() {
         const font = localStorage.getItem('yaya-reader-font') || 'serif';
@@ -342,6 +426,22 @@
         }
         await loadArticleDetail(articleId);
         syncLikeButton(articleId);
+        syncJournalUI();
+        const jInput = document.getElementById('journal-note-input');
+        if (jInput) {
+          jInput.addEventListener('input', function() {
+            const store = loadJournalStore();
+            const cur = store[articleId] || { read: true, note: '' };
+            cur.note = jInput.value;
+            if (jInput.value.trim()) cur.read = true;
+            cur.title = currentArticleObj ? currentArticleObj.title : articleId;
+            cur.date = currentArticleObj ? currentArticleObj.date : '';
+            cur.updatedAt = new Date().toLocaleString();
+            store[articleId] = cur;
+            saveJournalStore(store);
+            syncJournalUI();
+          });
+        }
         mountGiscusIfConfigured();
         updateReadingProgress();
       });
@@ -359,6 +459,7 @@
         const lang = SiteI18n.getLang('zh');
         const isEn = lang === 'en';
         const article = await DataLayer.getPost(id, lang);
+        currentArticleObj = article;
         if (article) {
           const title = SiteI18n.pick(article, 'title', lang);
           const excerpt = SiteI18n.pick(article, 'excerpt', lang);

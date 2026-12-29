@@ -1,0 +1,107 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Yaya's Daily Space · 认知、美学、东方文脉与人的价值</title>
+    <link>https://yayajjiang.github.io/me/daily.html</link>
+    <description>Yaya Jiang's daily curated essays on interdisciplinary ZPD, aesthetics, Chinese classics &amp; conduct, and human meaning in the age of AI.</description>
+    <language>zh-CN</language>
+    <lastBuildDate>Tue, 29 Dec 2026 12:34:31 +0800</lastBuildDate>
+    <atom:link href="https://yayajjiang.github.io/rss.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>AI 与人的价值 #01｜当机器能写出更好的论文与代码：从阿伦特《人的境况》看人类不可替代的三种存在</title>
+      <link>https://yayajjiang.github.io/me/article-detail.html?id=meaning-2026-12-29-human-value-in-the-age-of-ai</link>
+      <guid isPermaLink="true">https://yayajjiang.github.io/me/article-detail.html?id=meaning-2026-12-29-human-value-in-the-age-of-ai</guid>
+      <pubDate>Tue, 29 Dec 2026 06:30:00 +0800</pubDate>
+      <category>meaning</category>
+      <description>当认知效率不再稀缺，人究竟为什么珍贵？借汉娜·阿伦特「劳动/工作/行动」与弗兰克尔的意义三源头，拆解 AI 拿不走的在场体验、发心创造与承担选择的勇气。</description>
+    </item>
+    <item>
+      <title>东方文脉 #02｜中国传统文化的「为人处事」总览：从《论语》《管子》到《周易》的十则处世心法</title>
+      <link>https://yayajjiang.github.io/me/article-detail.html?id=classics-2026-12-29-eastern-wisdom-of-interpersonal-craft</link>
+      <guid isPermaLink="true">https://yayajjiang.github.io/me/article-detail.html?id=classics-2026-12-29-eastern-wisdom-of-interpersonal-craft</guid>
+      <pubDate>Tue, 29 Dec 2026 06:30:00 +0800</pubDate>
+      <category>classics</category>
+      <description>拒绝油腻世故：从「和而不同」「知予之为取」「谦卦六爻皆吉」到「以直报怨」，系统梳理待人分寸、合作共赢、沟通冲突、识人边界与修己定力五大维度的经典智慧。</description>
+    </item>
+    <item>
+      <title>东方文脉 #01｜《易经·复卦（䷗）》与冬至节气色：为什么古人在最黑的冬天，看见「一阳来复」？</title>
+      <link>https://yayajjiang.github.io/me/article-detail.html?id=classics-2026-12-29-yijing-fu-hexagram-and-winter-solstice-colors</link>
+      <guid isPermaLink="true">https://yayajjiang.github.io/me/article-detail.html?id=classics-2026-12-29-yijing-fu-hexagram-and-winter-solstice-colors</guid>
+      <pubDate>Tue, 29 Dec 2026 06:30:00 +0800</pubDate>
+      <category>classics</category>
+      <description>上坤下震、五阴压一阳：拆解冬至对应的「地雷复卦」为何讲究“至日闭关、静养微阳”，并从玄青、黛绿、梅染与素缣四色中读懂中国传统冬色的克制生机。</description>
+    </item>
+    <item>
+      <title>每日美学 #01｜「間（Ma）」：为什么高级的美学从来不是填满，而是留白与停顿的张力？</title>
+      <link>https://yayajjiang.github.io/me/article-detail.html?id=aesthetics-2026-12-29-ma-negative-space-and-rhythm</link>
+      <guid isPermaLink="true">https://yayajjiang.github.io/me/article-detail.html?id=aesthetics-2026-12-29-ma-negative-space-and-rhythm</guid>
+      <pubDate>Tue, 29 Dec 2026 06:30:00 +0800</pubDate>
+      <category>aesthetics</category>
+      <description>从安藤忠雄《光之教堂》的一道十字缝隙、小津安二郎的静物枕镜头，到瑞士网格的排印呼吸感——拆解东方美学概念「間」如何让网页、照片与空间瞬间拥有画廊般的从容。</description>
+    </item>
+    <item>
+      <title>为什么钢琴上永远调不出“绝对和谐”的纯律？——毕达哥拉斯音差与十二平均律的数学妥协</title>
+      <link>https://yayajjiang.github.io/me/article-detail.html?id=zpd-2026-12-29-pythagorean-comma-equal-temperament</link>
+      <guid isPermaLink="true">https://yayajjiang.github.io/me/article-detail.html?id=zpd-2026-12-29-pythagorean-comma-equal-temperament</guid>
+      <pubDate>Tue, 29 Dec 2026 06:30:00 +0800</pubDate>
+      <category>zpd</category>
+      <description>连续走 12 次纯五度永远不等于 7 个八度，因为 3¹² 是奇数而 2¹⁹ 是偶数。看朱载堉与十二平均律如何像模型量化一样，把“狼音”误差优雅地摊薄到人耳阈值之下。</description>
+    </item>
+    <item>
+      <title>为什么民航是人类最安全的复杂系统？——“瑞士奶酪模型”、无责复盘文化与纵深防御</title>
+      <link>https://yayajjiang.github.io/me/article-detail.html?id=zpd-2026-12-28-swiss-cheese-model-aviation-safety</link>
+      <guid isPermaLink="true">https://yayajjiang.github.io/me/article-detail.html?id=zpd-2026-12-28-swiss-cheese-model-aviation-safety</guid>
+      <pubDate>Mon, 28 Dec 2026 06:30:00 +0800</pubDate>
+      <category>zpd</category>
+      <description>民航安全的质变不靠“开除犯错的人”，而是承认人必犯错，用多层纵深防御错开显性失误与潜伏漏洞——这也正是构建 AI Agent 沙盒与护栏的核心哲学。</description>
+    </item>
+    <item>
+      <title>羽毛球杀球只需 0.15 秒，大脑视觉延迟却要 0.2 秒：人类是怎么接住球的？——小脑前向模型与预测编码</title>
+      <link>https://yayajjiang.github.io/me/article-detail.html?id=zpd-2026-12-27-cerebellum-forward-model-motor-learning</link>
+      <guid isPermaLink="true">https://yayajjiang.github.io/me/article-detail.html?id=zpd-2026-12-27-cerebellum-forward-model-motor-learning</guid>
+      <pubDate>Sun, 27 Dec 2026 06:30:00 +0800</pubDate>
+      <category>zpd</category>
+      <description>等眼睛看清球再挥拍早就来不及了。大脑内置了生物版“投机解码”：小脑靠运动指令副本提前预测未来状态，再用迟到的感官预测误差在线校准。</description>
+    </item>
+    <item>
+      <title>算力翻了亿万倍，为什么人类依然无法精准预报两周后的北京天气？——洛伦兹吸引子与可预报性视界</title>
+      <link>https://yayajjiang.github.io/me/article-detail.html?id=zpd-2026-12-26-lorenz-chaos-predictability-horizon</link>
+      <guid isPermaLink="true">https://yayajjiang.github.io/me/article-detail.html?id=zpd-2026-12-26-lorenz-chaos-predictability-horizon</guid>
+      <pubDate>Sat, 26 Dec 2026 06:30:00 +0800</pubDate>
+      <category>zpd</category>
+      <description>初值差万分之一就走向平行世界：最大李雅普诺夫指数与多尺度误差逆向级联把逐日预报锁在 ~14 天视界内，也启发了长程 Agent 评测为何必须看分布而非单条轨迹。</description>
+    </item>
+    <item>
+      <title>不靠价格竞拍，医学院匹配和择校系统如何做到“没有人想私下违约”？——盖尔-沙普利稳定匹配与机制设计</title>
+      <link>https://yayajjiang.github.io/me/article-detail.html?id=zpd-2026-12-25-gale-shapley-matching-markets</link>
+      <guid isPermaLink="true">https://yayajjiang.github.io/me/article-detail.html?id=zpd-2026-12-25-gale-shapley-matching-markets</guid>
+      <pubDate>Fri, 25 Dec 2026 06:30:00 +0800</pubDate>
+      <category>zpd</category>
+      <description>没有价格竞拍也能消灭私下毁约的“阻塞对”：7 页论文奠定的延迟接受算法，不仅拯救了美国住院医师市场，也揭示了提议方最优与激励相容的深层博弈。</description>
+    </item>
+    <item>
+      <title>为什么网球和乒乓球拉出强烈上旋后，会在空中“违背直觉”地突然下坠？——马格努斯效应与边界层分离</title>
+      <link>https://yayajjiang.github.io/me/article-detail.html?id=zpd-2026-12-24-magnus-effect-racket-spin</link>
+      <guid isPermaLink="true">https://yayajjiang.github.io/me/article-detail.html?id=zpd-2026-12-24-magnus-effect-racket-spin</guid>
+      <pubDate>Thu, 24 Dec 2026 06:30:00 +0800</pubDate>
+      <category>zpd</category>
+      <description>让上旋球急坠的并不只是简化版伯努利口诀，而是旋转导致的上下边界层分离点不对称与尾流偏转；网球表面的绒毛更是抑制“逆马格努斯反拐”的精妙工程设计。</description>
+    </item>
+    <item>
+      <title>为什么世界上的语言听起来语速差那么多，每秒传递的信息量却都收敛在 ~39 bits/s？</title>
+      <link>https://yayajjiang.github.io/me/article-detail.html?id=zpd-2026-12-23-speech-information-rate-39-bits</link>
+      <guid isPermaLink="true">https://yayajjiang.github.io/me/article-detail.html?id=zpd-2026-12-23-speech-information-rate-39-bits</guid>
+      <pubDate>Wed, 23 Dec 2026 06:30:00 +0800</pubDate>
+      <category>zpd</category>
+      <description>日语和西班牙语听起来像机关枪，汉语和英语听起来节奏慢半拍。但 17 种语言的跨语系实测揭示了一个惊人的带宽收敛现象：决定上限的不是嘴巴，而是大脑听觉皮层的解码时钟。</description>
+    </item>
+    <item>
+      <title>你好，欢迎来到我的生活空间 🐣</title>
+      <link>https://yayajjiang.github.io/me/article-detail.html?id=welcome-to-life-space</link>
+      <guid isPermaLink="true">https://yayajjiang.github.io/me/article-detail.html?id=welcome-to-life-space</guid>
+      <pubDate>Mon, 21 Dec 2026 06:30:00 +0800</pubDate>
+      <category>articles</category>
+      <description>学术之外的另一侧：记录打过的球、正在探索学习的新方向、个人随笔与生活碎片，以及为什么我选择了零维护的静态 Markdown + Git。</description>
+    </item>
+  </channel>
+</rss>

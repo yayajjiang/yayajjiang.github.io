@@ -55,6 +55,7 @@ const CATEGORY_META = {
   aesthetics: { label: '每日美学', label_en: 'Aesthetics', icon: '✦', cls: 'cat-aesthetics' },
   classics: { label: '东方文脉', label_en: 'Classics', icon: '🏮', cls: 'cat-classics' },
   meaning: { label: 'AI与人的价值', label_en: 'Human Value', icon: '🕊️', cls: 'cat-meaning' },
+  weekly: { label: '每周合辑', label_en: 'Weekly', icon: '🧭', cls: 'cat-weekly' },
   sports: { label: '运动', label_en: 'Sports', icon: '🏃‍♀️', cls: 'cat-sports' },
   exploring: { label: '探索', label_en: 'Exploring', icon: '🧭', cls: 'cat-exploring' },
   life: { label: '日常', label_en: 'Daily', icon: '🌿', cls: 'cat-life' },
@@ -350,16 +351,18 @@ function createPostElement(post) {
     if (hasDetail) {
       titleHTML = `<a href="article-detail.html?id=${encodeURIComponent(post.id)}">${title}</a>`;
     }
-  } else if (post.category === 'aesthetics' || post.category === 'classics' || post.category === 'meaning') {
-    postItem.dataset.pillar = post.pillar || (post.category === 'classics' ? 'yijing' : (post.category === 'meaning' ? 'existential' : 'philosophy'));
+  } else if (post.category === 'aesthetics' || post.category === 'classics' || post.category === 'meaning' || post.category === 'weekly') {
+    postItem.dataset.pillar = post.pillar || (post.category === 'classics' ? 'yijing' : (post.category === 'meaning' ? 'existential' : (post.category === 'weekly' ? 'synthesis' : 'philosophy')));
     postItem.dataset.domain = pickField(post, 'domain') || '';
     const concept = pickField(post, 'concept');
     const dom = pickField(post, 'domain');
     const metaParts = [];
     const pillCls = post.category === 'classics'
       ? 'cls-concept-pill'
-      : (post.category === 'meaning' ? 'mng-concept-pill' : 'aes-concept-pill');
-    const pillIcon = post.category === 'classics' ? '📜' : (post.category === 'meaning' ? '🕊️' : '✦');
+      : (post.category === 'meaning'
+          ? 'mng-concept-pill'
+          : (post.category === 'weekly' ? 'wk-concept-pill' : 'aes-concept-pill'));
+    const pillIcon = post.category === 'classics' ? '📜' : (post.category === 'meaning' ? '🕊️' : (post.category === 'weekly' ? '🧭' : '✦'));
     if (concept) metaParts.push(`<span class="${pillCls}">${pillIcon} ${escapeHtml(concept)}</span>`);
     if (dom) metaParts.push(`<span class="aes-domain-pill">${escapeHtml(dom)}</span>`);
     if (Array.isArray(post.palette) && post.palette.length > 0) {
@@ -395,11 +398,20 @@ function createPostElement(post) {
     if (sm) stageHTML = `<span class="garden-badge ${sm.cls}">${sm.icon} ${sm.label}</span>`;
   }
 
+  let readBadgeHTML = '';
+  try {
+    const j = JSON.parse(localStorage.getItem('yaya-daily-journal') || '{}');
+    if (j && j[post.id] && j[post.id].read) {
+      readBadgeHTML = `<span class="read-done-pill">${currentLang() === 'en' ? '✓ Read' : '✓ 已读'}</span>`;
+    }
+  } catch (_) {}
+
   postItem.innerHTML = `
     <div class="post-meta-col">
       <span class="post-date-pill">${dateText}</span>
       ${badgeHTML}
       ${stageHTML}
+      ${readBadgeHTML}
     </div>
     <div class="post-content">
       <h3>${titleHTML}</h3>
