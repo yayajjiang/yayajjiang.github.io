@@ -69,6 +69,13 @@ CATEGORY_VAULT_MAP = {
         "desc": "每天 06:50（北京时间）围绕空间收纳动线、拍照与穿搭色彩、效率工具与低成本幸福感自动沉淀，并同步发布至 `/me/daily.html#lifehacks`。",
         "web_path": "/me/daily.html#lifehacks",
     },
+    "picks": {
+        "dir": "每日艺文馆",
+        "moc": "00-MOC-每日艺文馆总览.md",
+        "title": "每日艺文馆 · 一影一书一乐一画一物 · Daily Picks MOC",
+        "desc": "每天 07:00（北京时间）参考 Google Arts & Culture、世界影史、经典书单与音乐馆藏，每日精选推荐一部电影、一本书、一首音乐、一幅画与一件惊喜彩蛋，并同步发布至 `/me/daily.html#picks`。",
+        "web_path": "/me/daily.html#picks",
+    },
     "weekly": {
         "dir": "每周思维合辑",
         "moc": "00-MOC-每周思维合辑总览.md",
@@ -216,6 +223,7 @@ def sync_obsidian(posts: list[dict]) -> dict[str, int]:
         f"| `06:30` | 🌿 身心与食养 | [[身心与食养/00-MOC-身心与食养总览\\|身心与食养总览]] | {counts.get('wellness', 0)} 篇 |",
         f"| `06:40` | 🪙 金融与自我管理 | [[金融与自我管理/00-MOC-金融与自我管理总览\\|金融与自我管理总览]] | {counts.get('wealth', 0)} 篇 |",
         f"| `06:50` | ✨ 生活小巧思 | [[生活小巧思/00-MOC-生活小巧思总览\\|生活小巧思总览]] | {counts.get('lifehacks', 0)} 篇 |",
+        f"| `07:00` | 🎨 每日艺文馆 | [[每日艺文馆/00-MOC-每日艺文馆总览\\|每日艺文馆总览]] | {counts.get('picks', 0)} 篇 |",
         f"| `周日 07:05` | 🧭 每周思维合辑 | [[每周思维合辑/00-MOC-每周思维合辑总览\\|每周思维合辑总览]] | {counts.get('weekly', 0)} 篇 |",
         "",
         "## 使用方式",
@@ -244,7 +252,7 @@ def generate_rss(posts: list[dict]) -> int:
         p
         for p in posts
         if p.get("markdown")
-        or p.get("category") in {"daily", "meaning", "aesthetics", "classics", "wellness", "wealth", "lifehacks", "zpd", "weekly", "articles"}
+        or p.get("category") in {"daily", "meaning", "aesthetics", "classics", "wellness", "wealth", "lifehacks", "picks", "zpd", "weekly", "articles"}
     ]
     feed_posts.sort(key=lambda p: str(p.get("date", "")), reverse=True)
     now_rfc = email.utils.format_datetime(

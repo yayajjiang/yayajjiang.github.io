@@ -685,6 +685,7 @@ body.life-home #main {
 .cat-wellness { background: rgba(63, 122, 82, 0.14); color: #265938; }
 .cat-wealth { background: rgba(168, 124, 46, 0.15); color: #7c5817; }
 .cat-lifehacks { background: rgba(196, 108, 72, 0.14); color: #964523; }
+.cat-picks { background: rgba(158, 71, 102, 0.14); color: #822b4b; }
 [data-theme="dark"] .cat-sports { color: #f9a8d4; }
 [data-theme="dark"] .cat-exploring { color: #c4b5fd; }
 [data-theme="dark"] .cat-articles { color: #fdba74; }
@@ -698,6 +699,7 @@ body.life-home #main {
 [data-theme="dark"] .cat-wellness { color: #9dd4ad; background: rgba(63, 122, 82, 0.24); }
 [data-theme="dark"] .cat-wealth { color: #e5c683; background: rgba(168, 124, 46, 0.24); }
 [data-theme="dark"] .cat-lifehacks { color: #f2b499; background: rgba(196, 108, 72, 0.24); }
+[data-theme="dark"] .cat-picks { color: #eba8c0; background: rgba(158, 71, 102, 0.24); }
 
 .post-content {
   flex: 1;
@@ -4574,9 +4576,11 @@ body.daily-hub-page[data-theme="dark"] {
 .wl-concept-pill { background: rgba(63, 122, 82, 0.12); color: #265938; border: 1px solid rgba(63, 122, 82, 0.24); }
 .wf-concept-pill { background: rgba(168, 124, 46, 0.12); color: #7c5817; border: 1px solid rgba(168, 124, 46, 0.24); }
 .lh-concept-pill { background: rgba(196, 108, 72, 0.12); color: #964523; border: 1px solid rgba(196, 108, 72, 0.24); }
+.pk-concept-pill { display: inline-flex; align-items: center; gap: 0.28rem; font-family: 'Newsreader', 'Noto Serif SC', Georgia, serif; font-size: 0.8rem; font-weight: 600; padding: 0.18rem 0.66rem; border-radius: 999px; background: rgba(158, 71, 102, 0.12); color: #822b4b; border: 1px solid rgba(158, 71, 102, 0.24); }
 [data-theme="dark"] .wl-concept-pill { background: rgba(157, 212, 173, 0.15); color: #b5e0c2; border-color: rgba(157, 212, 173, 0.26); }
 [data-theme="dark"] .wf-concept-pill { background: rgba(229, 198, 131, 0.15); color: #edd49b; border-color: rgba(229, 198, 131, 0.26); }
 [data-theme="dark"] .lh-concept-pill { background: rgba(242, 180, 153, 0.15); color: #f6c7b2; border-color: rgba(242, 180, 153, 0.26); }
+[data-theme="dark"] .pk-concept-pill { background: rgba(235, 168, 192, 0.15); color: #f2bdd0; border-color: rgba(235, 168, 192, 0.26); }
 
 .human-answer-meta {
   display: flex;

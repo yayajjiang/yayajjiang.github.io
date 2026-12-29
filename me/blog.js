@@ -58,6 +58,7 @@ const CATEGORY_META = {
   wellness: { label: '身心与食养', label_en: 'Body & Mind', icon: '🌿', cls: 'cat-wellness' },
   wealth: { label: '金融与自管', label_en: 'Finance & Self', icon: '🪙', cls: 'cat-wealth' },
   lifehacks: { label: '生活小巧思', label_en: 'Life Craft', icon: '✨', cls: 'cat-lifehacks' },
+  picks: { label: '每日艺文馆', label_en: 'Daily Picks', icon: '🎨', cls: 'cat-picks' },
   weekly: { label: '每周合辑', label_en: 'Weekly', icon: '🧭', cls: 'cat-weekly' },
   sports: { label: '运动', label_en: 'Sports', icon: '🏃‍♀️', cls: 'cat-sports' },
   exploring: { label: '探索', label_en: 'Exploring', icon: '🧭', cls: 'cat-exploring' },
@@ -354,13 +355,14 @@ function createPostElement(post) {
     if (hasDetail) {
       titleHTML = `<a href="article-detail.html?id=${encodeURIComponent(post.id)}">${title}</a>`;
     }
-  } else if (['aesthetics', 'classics', 'meaning', 'wellness', 'wealth', 'lifehacks', 'weekly'].includes(post.category)) {
+  } else if (['aesthetics', 'classics', 'meaning', 'wellness', 'wealth', 'lifehacks', 'picks', 'weekly'].includes(post.category)) {
     const defaultPillar = {
       classics: 'yijing',
       meaning: 'existential',
       wellness: 'nutrition',
       wealth: 'finance',
       lifehacks: 'space',
+      picks: 'gallery',
       weekly: 'synthesis',
       aesthetics: 'philosophy'
     }[post.category] || 'philosophy';
@@ -375,6 +377,7 @@ function createPostElement(post) {
       wellness: 'wl-concept-pill',
       wealth: 'wf-concept-pill',
       lifehacks: 'lh-concept-pill',
+      picks: 'pk-concept-pill',
       weekly: 'wk-concept-pill',
       aesthetics: 'aes-concept-pill'
     };
@@ -384,6 +387,7 @@ function createPostElement(post) {
       wellness: '🌿',
       wealth: '🪙',
       lifehacks: '✨',
+      picks: '🎨',
       weekly: '🧭',
       aesthetics: '✦'
     };

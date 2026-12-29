@@ -1,5 +1,44 @@
 [
   {
+    "id": "picks-2026-12-29-daily-picks-01",
+    "category": "picks",
+    "pillar": "gallery",
+    "concept": "一影·一书·一乐·一画·一建筑",
+    "concept_en": "Film · Book · Music · Art · Architecture",
+    "domain": "每日艺文馆 × Google Arts & Culture × 静谧之光",
+    "domain_en": "Daily Picks × Google Arts & Culture × Quiet Light",
+    "palette": [
+      "#FAF6EE",
+      "#234E8E",
+      "#D9A638",
+      "#8C5A3C",
+      "#262523"
+    ],
+    "design_practice": "今晚花 3 分钟：打开 Google Arts & Culture 放大看维米尔《倒牛奶的女仆》的面包肌理与冷暖光，同时循环坂本龙一的钢琴独奏。",
+    "design_practice_en": "Spend 3 quiet minutes tonight: zoom into Vermeer's The Milkmaid on Google Arts & Culture while listening to Ryuichi Sakamoto's solo piano.",
+    "stage": "seedling",
+    "title": "每日艺文馆 #01｜《海街日记》×《看不见的城市》× 坂本龙一 × 维米尔《倒牛奶的女仆》× 流水别墅",
+    "date": "2026-12-29",
+    "excerpt": "今日份五重艺文精选：在是枝裕和的镰仓四季、卡尔维诺的 55 座想象之城、坂本龙一的冬日琴键、阿姆斯特丹国立博物馆馆藏维米尔名作与赖特流水别墅里，遇见静谧的日常之光。",
+    "markdown": "posts/picks-2026-12-29-daily-picks-01.md",
+    "tags": [
+      "每日艺文馆",
+      "电影推荐",
+      "好书推荐",
+      "世界名画",
+      "音乐与建筑"
+    ],
+    "title_en": "Daily Picks #01 | Our Little Sister · Invisible Cities · Sakamoto · Vermeer · Fallingwater",
+    "excerpt_en": "Five curated cultural gems under one quiet-light mood: Kore-eda's Kamakura seasons, Calvino's 55 cities, Sakamoto's piano, Vermeer's The Milkmaid, and Frank Lloyd Wright's Fallingwater.",
+    "tags_en": [
+      "Daily Picks",
+      "Cinema",
+      "Books",
+      "Art History",
+      "Music"
+    ]
+  },
+  {
     "id": "wellness-2026-12-29-protein-sleep-and-racket-recovery",
     "category": "wellness",
     "pillar": "nutrition",

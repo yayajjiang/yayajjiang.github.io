@@ -134,7 +134,7 @@
     <script src="blog.js"></script>
     <script>
       (function initDailyHub() {
-        var DAILY_CATEGORIES = ['meaning', 'aesthetics', 'classics', 'wellness', 'wealth', 'lifehacks', 'zpd', 'weekly'];
+        var DAILY_CATEGORIES = ['picks', 'meaning', 'aesthetics', 'classics', 'wellness', 'wealth', 'lifehacks', 'zpd', 'weekly'];
         var allDailyPosts = [];
         var activeBlock = 'all';
         var activeSub = 'all';
@@ -142,6 +142,7 @@
 
         var BLOCKS = [
           { key: 'all', icon: '✦', zh: '全部每日', en: 'All Daily', time: '05:00–07:00', page: 'daily.html' },
+          { key: 'picks', icon: '🎨', zh: '每日艺文馆', en: 'Daily Picks', time: '07:00', page: 'daily.html#picks' },
           { key: 'meaning', icon: '🕊️', zh: 'AI 与人的价值', en: 'Human Value & AI', time: '06:20', page: 'daily.html#meaning' },
           { key: 'aesthetics', icon: '◈', zh: '每日美学', en: 'Daily Aesthetics', time: '06:00', page: 'aesthetics.html' },
           { key: 'classics', icon: '🏮', zh: '温故知新', en: 'Timeless Classics', time: '06:10', page: 'classics.html' },
@@ -210,7 +211,7 @@
           var todayCount = allDailyPosts.filter(function(p) { return p.date === latestDate; }).length;
           el.innerHTML =
             '<span class="globe-stat-pill">✦ ' + allDailyPosts.length + ' ' + (isEn ? 'Total Daily Issues' : '篇每日沉淀') + '</span>' +
-            '<span class="globe-stat-pill">◈ 7 ' + (isEn ? 'Daily Pillars' : '大每日专题') + '</span>' +
+            '<span class="globe-stat-pill">◈ 8 ' + (isEn ? 'Daily Pillars' : '大每日专题') + '</span>' +
             '<span class="globe-stat-pill">☀️ ' + (isEn ? 'Latest ' : '最新 ') + escapeHtml(latestDate) + ' (' + todayCount + (isEn ? ' posts' : ' 篇') + ')</span>';
         }
 
@@ -218,7 +219,7 @@
           var host = document.getElementById('daily-briefing-strip');
           if (!host) return;
           var isEn = getLang() === 'en';
-          var cards = BLOCKS.slice(1, 8).map(function(b) {
+          var cards = BLOCKS.slice(1, 9).map(function(b) {
             var posts = allDailyPosts.filter(function(p) { return p.category === b.key; });
             var latest = posts[0];
             var isSelected = activeBlock === b.key;

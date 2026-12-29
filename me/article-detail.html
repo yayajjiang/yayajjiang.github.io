@@ -480,8 +480,8 @@
             const domLabel = SiteI18n.pick(article, 'domain', lang);
             const conceptLabel = SiteI18n.pick(article, 'concept', lang);
             if (conceptLabel) {
-              const clsMap = { classics: 'cls-concept-pill', meaning: 'mng-concept-pill', wellness: 'wl-concept-pill', wealth: 'wf-concept-pill', lifehacks: 'lh-concept-pill', weekly: 'wk-concept-pill' };
-              const iconMap = { classics: '📜 ', meaning: '🕊️ ', wellness: '🌿 ', wealth: '🪙 ', lifehacks: '✨ ', weekly: '🧭 ' };
+              const clsMap = { classics: 'cls-concept-pill', meaning: 'mng-concept-pill', wellness: 'wl-concept-pill', wealth: 'wf-concept-pill', lifehacks: 'lh-concept-pill', picks: 'pk-concept-pill', weekly: 'wk-concept-pill' };
+              const iconMap = { classics: '📜 ', meaning: '🕊️ ', wellness: '🌿 ', wealth: '🪙 ', lifehacks: '✨ ', picks: '🎨 ', weekly: '🧭 ' };
               const cCls = clsMap[article.category] || 'aes-concept-pill';
               const cIcon = iconMap[article.category] || '✦ ';
               html += '<span class="' + cCls + '">' + cIcon + escapeHtml(conceptLabel) + '</span>';
@@ -521,6 +521,7 @@
                 wellness: isEn ? '🌿 Self-Care · Action Today: ' : '🌿 好好养自己 · 今日行动：',
                 wealth: isEn ? '🪙 Wealth & Self · Principle: ' : '🪙 金融与自管 · 今日原则：',
                 lifehacks: isEn ? '✨ Life Craft · Try Today: ' : '✨ 生活小巧思 · 今日即用：',
+                picks: isEn ? '🎨 Daily Curation · Mood: ' : '🎨 今日艺文馆 · 策展主题：',
                 weekly: isEn ? '🧭 Weekly Synthesis · Focus: ' : '🧭 本周连线 · 下周实验：'
               };
               const label = labelMap[article.category] || (isEn ? '✦ Applied Eye · Practice: ' : '✦ 审美迁移 · 今日练习：');

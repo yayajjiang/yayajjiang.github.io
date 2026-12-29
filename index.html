@@ -1413,7 +1413,7 @@
           var lang = window.SiteI18n ? SiteI18n.getLang('en') : 'en';
           var isEn = lang === 'en';
           var essays = cachedPosts.filter(function(p) {
-            return Boolean(p && (p.markdown || ['articles', 'zpd', 'aesthetics', 'classics', 'meaning', 'wellness', 'wealth', 'lifehacks', 'weekly'].indexOf(p.category) !== -1));
+            return Boolean(p && (p.markdown || ['articles', 'zpd', 'aesthetics', 'classics', 'meaning', 'wellness', 'wealth', 'lifehacks', 'picks', 'weekly'].indexOf(p.category) !== -1));
           });
           if (!essays.length) {
             host.innerHTML = '<p class="card-desc">' + (isEn ? 'New essays coming soon.' : '新文章正在路上。') + '</p>';
@@ -1432,6 +1432,7 @@
               wellness: isEn ? '🌿 Body & Mind' : '🌿 身心与食养',
               wealth: isEn ? '🪙 Finance & Self' : '🪙 金融与自管',
               lifehacks: isEn ? '✨ Life Craft' : '✨ 生活小巧思',
+              picks: isEn ? '🎨 Daily Picks' : '🎨 每日艺文馆',
               weekly: isEn ? '🧭 Weekly Synthesis' : '🧭 每周合辑'
             };
             var badge = badgeMap[p.category] || (isEn ? '✍️ Essay' : '✍️ 随笔');

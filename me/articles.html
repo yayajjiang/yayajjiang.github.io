@@ -99,6 +99,7 @@
           <button type="button" class="filter-chip" data-essay-filter="wellness" data-i18n="life.art.fWellness">🌿 身心与食养</button>
           <button type="button" class="filter-chip" data-essay-filter="wealth" data-i18n="life.art.fWealth">🪙 金融与自我管理</button>
           <button type="button" class="filter-chip" data-essay-filter="lifehacks" data-i18n="life.art.fLifehacks">✨ 生活小巧思</button>
+          <button type="button" class="filter-chip" data-essay-filter="picks" data-i18n="life.art.fPicks">🎨 每日艺文馆</button>
           <button type="button" class="filter-chip" data-essay-filter="exploring" data-i18n="life.art.fExp">🧭 探索笔记</button>
         </div>
         <div class="editorial-search-wrap">
@@ -130,7 +131,7 @@
         var searchQuery = '';
 
         function isEssay(p) {
-          return Boolean(p && (p.markdown || ['articles', 'zpd', 'aesthetics', 'classics', 'meaning', 'wellness', 'wealth', 'lifehacks', 'weekly', 'exploring'].includes(p.category)));
+          return Boolean(p && (p.markdown || ['articles', 'zpd', 'aesthetics', 'classics', 'meaning', 'wellness', 'wealth', 'lifehacks', 'picks', 'weekly', 'exploring'].includes(p.category)));
         }
 
         function renderStats() {
