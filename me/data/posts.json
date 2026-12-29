@@ -1,5 +1,42 @@
 [
   {
+    "id": "aesthetics-2026-12-29-ma-negative-space-and-rhythm",
+    "category": "aesthetics",
+    "pillar": "philosophy",
+    "concept": "间 · Ma (間)",
+    "concept_en": "Ma (間) · Active Negative Space",
+    "domain": "东西方审美哲学 × 建筑空间 × 网页排印",
+    "domain_en": "Aesthetic Philosophy × Architecture × Web Typography",
+    "palette": [
+      "#FAF7F2",
+      "#1A1918",
+      "#9E9486",
+      "#B85D3B",
+      "#5B6356"
+    ],
+    "design_practice": "在任意页面做一次「减法实验」：关掉一层装饰背景并把大模块留白拉大 1.5×，观察主视觉是否反而更有分量。",
+    "design_practice_en": "Run a 5-minute subtraction test on any layout: hide one decorative background layer and increase section whitespace by 1.5× to see if the focal point gains presence.",
+    "stage": "seedling",
+    "title": "每日美学 #01｜「間（Ma）」：为什么高级的美学从来不是填满，而是留白与停顿的张力？",
+    "date": "2026-12-29",
+    "excerpt": "从安藤忠雄《光之教堂》的一道十字缝隙、小津安二郎的静物枕镜头，到瑞士网格的排印呼吸感——拆解东方美学概念「間」如何让网页、照片与空间瞬间拥有画廊般的从容。",
+    "markdown": "posts/aesthetics-2026-12-29-ma-negative-space-and-rhythm.md",
+    "tags": [
+      "每日美学",
+      "留白",
+      "审美哲学",
+      "排印与空间"
+    ],
+    "title_en": "Daily Aesthetics #01 | Ma (間): Why High Craft Lives in Negative Space & Pause",
+    "excerpt_en": "From Tadao Ando's Church of the Light and Ozu's pillow shots to Swiss grid typography—how the Japanese concept of Ma turns empty intervals into structural tension.",
+    "tags_en": [
+      "Daily Aesthetics",
+      "Negative Space",
+      "Aesthetic Philosophy",
+      "Typography"
+    ]
+  },
+  {
     "id": "zpd-2026-12-29-pythagorean-comma-equal-temperament",
     "category": "zpd",
     "domain": "音乐声学 × 数学 × 感知心理学",

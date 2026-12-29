@@ -64,6 +64,7 @@
         <a href="exploring.html" data-i18n="life.nav.exploring">🧭 在探索</a>
         <a href="articles.html" class="active" data-i18n="life.nav.articles">✍️ 文章</a>
         <a href="zpd.html" data-i18n="life.nav.zpd">🧠 认知边界</a>
+        <a href="aesthetics.html" data-i18n="life.nav.aesthetics">✦ 每日美学</a>
         <a href="prompts.html" data-i18n="life.nav.prompts">💡 Prompt库</a>
         <a href="gallery.html" data-i18n="life.nav.gallery">📷 影集</a>
         <a href="guestbook.html" data-i18n="life.nav.guestbook">💌 留言墙</a>
@@ -118,6 +119,7 @@
             </div>
 
             <div id="article-zpd-bridge" class="editorial-bridge-box" style="display:none;"></div>
+            <div id="article-palette-bar" class="editorial-palette-bar" style="display:none;"></div>
           </header>
 
           <div class="article-body editorial-prose" id="article-content"></div>
@@ -372,19 +374,58 @@
             const catMeta = CATEGORY_META[article.category] || { icon: '✍️', label: '文章', label_en: 'Essay', cls: 'cat-articles' };
             const catLabel = isEn ? (catMeta.label_en || catMeta.label) : catMeta.label;
             let html = '<span class="post-cat-badge ' + catMeta.cls + '">' + catMeta.icon + ' ' + escapeHtml(catLabel) + '</span>';
-            if (article.domain) html += '<span class="editorial-domain-pill">' + escapeHtml(article.domain) + '</span>';
+            const domLabel = SiteI18n.pick(article, 'domain', lang);
+            const conceptLabel = SiteI18n.pick(article, 'concept', lang);
+            if (conceptLabel) html += '<span class="aes-concept-pill">✦ ' + escapeHtml(conceptLabel) + '</span>';
+            if (domLabel) html += '<span class="editorial-domain-pill">' + escapeHtml(domLabel) + '</span>';
             if (article.difficulty) html += '<span class="editorial-domain-pill">🎯 ' + escapeHtml(article.difficulty) + '</span>';
             eyebrowEl.innerHTML = html;
           }
 
-          // ZPD cognitive bridge callout
+          // Highlight matching subnav tab for ZPD / Aesthetics
+          const subnavLinks = document.querySelectorAll('.life-subnav a');
+          if (subnavLinks.length) {
+            const targetHref = article.category === 'zpd'
+              ? 'zpd.html'
+              : (article.category === 'aesthetics' ? 'aesthetics.html' : 'articles.html');
+            subnavLinks.forEach(function(link) {
+              link.classList.toggle('active', link.getAttribute('href') === targetHref);
+            });
+          }
+
+          // ZPD cognitive bridge or Aesthetics design practice callout
           const bridgeEl = document.getElementById('article-zpd-bridge');
           if (bridgeEl) {
+            const practiceText = SiteI18n.pick(article, 'design_practice', lang);
             if (article.zpd_bridge) {
               bridgeEl.style.display = '';
               bridgeEl.innerHTML = '<strong>🌉 ' + (isEn ? 'Mental Model Bridge: ' : '认知桥梁：') + '</strong>' + escapeHtml(article.zpd_bridge);
+            } else if (practiceText) {
+              bridgeEl.style.display = '';
+              bridgeEl.innerHTML = '<strong>✦ ' + (isEn ? 'Applied Eye · Practice: ' : '审美迁移 · 今日练习：') + '</strong>' + escapeHtml(practiceText);
             } else {
               bridgeEl.style.display = 'none';
+            }
+          }
+
+          // Curated color palette bar for Aesthetics issues
+          const paletteEl = document.getElementById('article-palette-bar');
+          if (paletteEl) {
+            if (Array.isArray(article.palette) && article.palette.length > 0) {
+              const swatches = article.palette
+                .filter(function(c) { return /^#[0-9a-fA-F]{3,8}$/.test(String(c).trim()); })
+                .map(function(c) {
+                  return '<span class="editorial-swatch-chip"><i style="background:' + escapeHtml(c) + '"></i>' + escapeHtml(c.toUpperCase()) + '</span>';
+                })
+                .join('');
+              if (swatches) {
+                paletteEl.style.display = '';
+                paletteEl.innerHTML = '<span class="editorial-palette-label">' + (isEn ? 'ISSUE PALETTE' : '本期色板') + '</span>' + swatches;
+              } else {
+                paletteEl.style.display = 'none';
+              }
+            } else {
+              paletteEl.style.display = 'none';
             }
           }
 

@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>每日美学 · Daily Aesthetics · Yaya's Life 🐣</title>
+    <link rel="icon" type="image/svg+xml" href="../images/yaya-duck-logo.svg" />
+    <link rel="alternate icon" href="../favicon.ico" />
+    <link rel="apple-touch-icon" href="../images/yaya-duck-192.png" />
+
+    <script>
+      (function() {
+        var t = localStorage.getItem('yaya-theme');
+        if (t === 'dark' || (!t && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+          document.documentElement.setAttribute('data-theme', 'dark');
+        }
+      })();
+    </script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+    <link rel="stylesheet" href="../style.css" />
+    <link rel="stylesheet" href="blog-style.css" />
+  </head>
+
+  <body id="body" class="life-home aesthetics-page" data-category="aesthetics" data-i18n-title="life.aesthetics.title">
+    <div id="scroll-progress" class="life-scroll-progress" aria-hidden="true"></div>
+    <div class="life-aurora-bg" aria-hidden="true">
+      <div class="life-orb orb-a"></div>
+      <div class="life-orb orb-b"></div>
+      <div class="life-orb orb-c"></div>
+    </div>
+    <div class="life-grid-overlay" aria-hidden="true"></div>
+    <div class="film-grain-overlay" aria-hidden="true"></div>
+
+    <div id="main">
+      <header class="life-top-nav">
+        <a href="index.html" class="life-brand">
+          <img src="../images/yaya-duck-logo.svg" class="brand-duck-logo" alt="Yaya Duck Logo" />
+          <span data-i18n="nav.lifeBrand">Yaya 的生活空间</span>
+        </a>
+        <div class="life-nav-actions">
+          <div class="mode-switcher">
+            <a href="../index.html" class="mode-pill" data-i18n="nav.academic">🎓 学术主页</a>
+            <span class="mode-pill active" data-i18n="nav.life">🐣 生活空间</span>
+          </div>
+          <button id="lang-toggle" class="lang-toggle" onclick="SiteI18n.toggleLang()" aria-label="Switch language">EN</button>
+          <button class="theme-toggle" onclick="toggleTheme()" aria-label="Toggle color theme">
+            <span id="theme-icon">🌙</span>
+          </button>
+        </div>
+      </header>
+
+      <nav class="life-subnav">
+        <a href="index.html" data-i18n="life.nav.overview">✨ 总览</a>
+        <a href="sports.html" data-i18n="life.nav.sports">🏃‍♀️ 运动</a>
+        <a href="exploring.html" data-i18n="life.nav.exploring">🧭 在探索</a>
+        <a href="articles.html" data-i18n="life.nav.articles">✍️ 文章</a>
+        <a href="zpd.html" data-i18n="life.nav.zpd">🧠 认知边界</a>
+        <a href="aesthetics.html" class="active" data-i18n="life.nav.aesthetics">✦ 每日美学</a>
+        <a href="prompts.html" data-i18n="life.nav.prompts">💡 Prompt库</a>
+        <a href="gallery.html" data-i18n="life.nav.gallery">📷 影集</a>
+        <a href="guestbook.html" data-i18n="life.nav.guestbook">💌 留言墙</a>
+        <a href="life.html" data-i18n="life.nav.daily">🌿 日常</a>
+        <a href="reading.html" data-i18n="life.nav.reading">📚 读书</a>
+        <a href="media.html" data-i18n="life.nav.media">🎬 影视</a>
+        <a href="links.html" data-i18n="life.nav.links">🔗 链接</a>
+        <a href="projects.html" data-i18n="life.nav.projects">🛠️ 项目</a>
+      </nav>
+
+      <section class="life-hero-card aesthetics-masthead">
+        <div class="editorial-masthead-top">
+          <div class="life-badge aes-badge" data-i18n="life.aesthetics.badge">✦ Daily Aesthetics · 每日审美胶囊</div>
+          <span class="editorial-issue-stamp">06:00 CST // CURATED DAILY</span>
+        </div>
+        <h1 class="life-hero-title editorial-serif-display" data-i18n="life.aesthetics.heroTitle">每日美学 · Daily Aesthetics</h1>
+        <p class="art-motto" data-i18n-html="life.aesthetics.motto">
+          每天清晨 06:00，用 <em>一只更敏锐的眼睛</em> 重新看见留白、比例、光影与器物。
+        </p>
+        <p class="life-hero-desc" data-i18n="life.aesthetics.heroDesc">
+          横跨「界面与排印设计」「东西方审美哲学」「建筑空间与艺术史」「电影构图与摄影光影」四个维度：每天精读一个核心美学概念、拆解经典作品，并提炼一条可直接落到网页设计或日常观察里的审美练习。
+        </p>
+        <div id="aesthetics-stats-strip" class="zpd-stats-strip" aria-label="Aesthetics Stats"></div>
+      </section>
+
+      <div id="aesthetics-filter-bar" class="life-filter-bar" role="tablist" aria-label="Filter by aesthetic pillar"></div>
+
+      <div class="section-head">
+        <h2 data-i18n="life.aesthetics.listTitle">全部美学期刊</h2>
+        <span data-i18n="life.aesthetics.listSub">每日 06:00 自动策展 · 源自 me/data/posts.json</span>
+      </div>
+      <div class="post-list"></div>
+
+      <footer id="footer">
+        <span>© 2026 Yaya's Daily Aesthetics · ✦</span>
+        <a href="index.html" data-i18n="life.backOverview">← 返回 Life 总览</a>
+      </footer>
+    </div>
+
+    <script src="../i18n.js"></script>
+    <script src="data-layer.js"></script>
+    <script src="life-ui.js"></script>
+    <script src="blog.js"></script>
+    <script>
+      (function() {
+        var activePillar = 'all';
+        var cachedPosts = [];
+
+        var PILLARS = [
+          { key: 'ui-typography', zh: '界面与排印', en: 'UI & Typography' },
+          { key: 'philosophy', zh: '东西方审美哲学', en: 'Aesthetic Philosophy' },
+          { key: 'architecture-art', zh: '建筑与艺术史', en: 'Architecture & Art' },
+          { key: 'cinema-light', zh: '电影与光影', en: 'Cinema & Light' }
+        ];
+
+        function getLang() {
+          return window.SiteI18n ? SiteI18n.getLang('zh') : 'zh';
+        }
+
+        function renderStatsAndFilters() {
+          var isEn = getLang() === 'en';
+          var statsEl = document.getElementById('aesthetics-stats-strip');
+          var filterEl = document.getElementById('aesthetics-filter-bar');
+          if (!statsEl || !filterEl) return;
+
+          var pillarCounts = {};
+          var latestDate = cachedPosts.length > 0 ? (cachedPosts[0].date || '—') : '—';
+          var activePillarCount = 0;
+
+          cachedPosts.forEach(function(p) {
+            var k = p.pillar || 'philosophy';
+            pillarCounts[k] = (pillarCounts[k] || 0) + 1;
+          });
+          activePillarCount = Object.keys(pillarCounts).length;
+
+          statsEl.innerHTML =
+            '<span class="globe-stat-pill">✦ ' + cachedPosts.length + ' ' + (isEn ? (cachedPosts.length === 1 ? 'Issue' : 'Issues') : '期累计') + '</span>' +
+            '<span class="globe-stat-pill">◈ ' + activePillarCount + ' / 4 ' + (isEn ? 'Pillars Explored' : '个美学维度') + '</span>' +
+            '<span class="globe-stat-pill">🕒 ' + (isEn ? 'Daily 06:00 · Latest ' : '每日 06:00 · 最新 ') + escapeHtml(latestDate) + '</span>';
+
+          var btns = [
+            '<button type="button" class="life-filter-btn' + (activePillar === 'all' ? ' active' : '') + '" data-aes-pillar="all">' +
+              (isEn ? 'All Pillars' : '全部维度') + ' (' + cachedPosts.length + ')' +
+            '</button>'
+          ];
+
+          PILLARS.forEach(function(pl) {
+            var count = pillarCounts[pl.key] || 0;
+            btns.push(
+              '<button type="button" class="life-filter-btn' + (activePillar === pl.key ? ' active' : '') + '" data-aes-pillar="' + pl.key + '">' +
+                (isEn ? pl.en : pl.zh) + (count ? ' (' + count + ')' : '') +
+              '</button>'
+            );
+          });
+
+          filterEl.innerHTML = btns.join('');
+          filterEl.querySelectorAll('[data-aes-pillar]').forEach(function(btn) {
+            btn.addEventListener('click', function() {
+              activePillar = btn.getAttribute('data-aes-pillar') || 'all';
+              filterEl.querySelectorAll('[data-aes-pillar]').forEach(function(b) {
+                b.classList.toggle('active', b === btn);
+              });
+              applyPillarFilter();
+            });
+          });
+          applyPillarFilter();
+        }
+
+        function applyPillarFilter() {
+          document.querySelectorAll('.post-list .post-item').forEach(function(item) {
+            var p = item.dataset.pillar || '';
+            var show = activePillar === 'all' || p === activePillar;
+            item.style.display = show ? '' : 'none';
+          });
+        }
+
+        async function initAestheticsPage() {
+          try {
+            cachedPosts = await DataLayer.getPosts('aesthetics');
+          } catch (_) {
+            cachedPosts = [];
+          }
+          setTimeout(renderStatsAndFilters, 0);
+        }
+
+        document.addEventListener('DOMContentLoaded', initAestheticsPage);
+        window.addEventListener('yaya-lang-change', function() {
+          setTimeout(renderStatsAndFilters, 50);
+        });
+      })();
+    </script>
+  </body>
+</html>

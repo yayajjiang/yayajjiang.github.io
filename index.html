@@ -78,10 +78,6 @@
 
       <!-- Hero Bento Glass Card -->
       <section id="intro">
-        <span class="hud-corner hud-tl" aria-hidden="true"></span>
-        <span class="hud-corner hud-tr" aria-hidden="true"></span>
-        <span class="hud-corner hud-bl" aria-hidden="true"></span>
-        <span class="hud-corner hud-br" aria-hidden="true"></span>
         <div id="intro-text">
           <div class="hero-telemetry-row">
             <div class="hero-greeting">
@@ -203,15 +199,7 @@
           <div class="avatar-ring">
             <img src="images/profile.png" alt="Yaya (Jinya Jiang)" />
           </div>
-          <div class="visitor-card">
-            <div class="clustrmaps-map-wrap">
-              <script async src="//busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script>
-              <script type="text/javascript" id="mapmyvisitors" src="https://mapmyvisitors.com/map.js?cl=b2aaaa&w=175&t=n&d=b6vMWZCDQfn4tRzodLA32LMcmHZigA7aKBFC-qT-fdo&co=ffffff&cmo=6366f1&cmn=10b981&ct=808080"></script>
-            </div>
-            <span id="busuanzi_container_site_uv">
-              👋 Visitor #<span id="busuanzi_value_site_pv"></span> · Welcome!
-            </span>
-          </div>
+          <span class="portrait-caption">UCSD MSCS '26 · AI Agents</span>
         </div>
       </section>
 
@@ -760,6 +748,7 @@
               <div class="home-writing-actions">
                 <a class="action-chip" href="me/articles.html" data-i18n="home.writing.openAll" style="background: var(--accent-gradient); color: #fff !important; border-color: transparent;">Open Editorial Magazine →</a>
                 <a class="action-chip" href="me/zpd.html" data-i18n="home.writing.openZpd">🧠 ZPD Frontier</a>
+                <a class="action-chip" href="me/aesthetics.html" data-i18n="home.writing.openAesthetics">✦ Daily Aesthetics</a>
               </div>
             </div>
             <div id="home-writing-feed" class="home-writing-feed"></div>
@@ -987,6 +976,17 @@
             <span id="highfive-whisper" class="highfive-whisper" aria-live="polite"></span>
           </div>
           <span data-i18n="home.footer.updated">Last updated: Dec 2026</span>
+        </div>
+        <div class="footer-visitor-row">
+          <div class="visitor-card">
+            <div class="clustrmaps-map-wrap">
+              <script async src="//busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script>
+              <script type="text/javascript" id="mapmyvisitors" src="https://mapmyvisitors.com/map.js?cl=b2aaaa&w=140&t=n&d=b6vMWZCDQfn4tRzodLA32LMcmHZigA7aKBFC-qT-fdo&co=ffffff&cmo=2d4b8e&cmn=b85d3b&ct=808080"></script>
+            </div>
+            <span id="busuanzi_container_site_uv">
+              Visitor #<span id="busuanzi_value_site_pv"></span> · Welcome
+            </span>
+          </div>
         </div>
       </footer>
     </div>
@@ -1247,6 +1247,8 @@
         { group: 'Navigate', icon: '🚀', title: 'Open Source & Projects (6)', meta: '#opensource', action: function() { selectFilter('.projects', true); } },
         { group: 'Navigate', icon: '✍️', title: 'Essays & Long-Form Blog', meta: '#writing', action: function() { selectFilter('.writing', true); } },
         { group: 'Navigate', icon: '📖', title: 'Open Full Editorial Magazine (/me/articles.html)', meta: 'Blog', action: function() { window.location.href = 'me/articles.html'; } },
+        { group: 'Navigate', icon: '✦', title: 'Daily Aesthetics Monograph (/me/aesthetics.html)', meta: 'Aesthetics', action: function() { window.location.href = 'me/aesthetics.html'; } },
+        { group: 'Navigate', icon: '🧠', title: 'Daily Cognitive Frontier · ZPD (/me/zpd.html)', meta: 'ZPD', action: function() { window.location.href = 'me/zpd.html'; } },
         { group: 'Navigate', icon: '👩‍💻', title: 'Industry Experience (Amazon · Meituan)', meta: '#experience', action: function() { selectFilter('.intern', true); } },
         { group: 'Navigate', icon: '🎓', title: 'Education', meta: '#edu', action: function() { selectFilter('.edu', true); } },
         { group: 'Navigate', icon: '📚', title: 'Teaching & Service', meta: '#service', action: function() { selectFilter('.service', true); } },
@@ -1405,7 +1407,7 @@
           var lang = window.SiteI18n ? SiteI18n.getLang('en') : 'en';
           var isEn = lang === 'en';
           var essays = cachedPosts.filter(function(p) {
-            return Boolean(p && (p.markdown || p.category === 'articles' || p.category === 'zpd'));
+            return Boolean(p && (p.markdown || p.category === 'articles' || p.category === 'zpd' || p.category === 'aesthetics'));
           });
           if (!essays.length) {
             host.innerHTML = '<p class="card-desc">' + (isEn ? 'New essays coming soon.' : '新文章正在路上。') + '</p>';
@@ -1418,14 +1420,19 @@
             var tags = (isEn && Array.isArray(p.tags_en)) ? p.tags_en : (p.tags || []);
             var badge = p.category === 'zpd'
               ? (isEn ? '🧠 ZPD Deep Dive' : '🧠 认知边界')
-              : (isEn ? '✍️ Essay' : '✍️ 随笔');
+              : (p.category === 'aesthetics'
+                  ? (isEn ? '✦ Daily Aesthetics' : '✦ 每日美学')
+                  : (isEn ? '✍️ Essay' : '✍️ 随笔'));
+            var badgeCls = p.category === 'zpd'
+              ? 'venue-arxiv'
+              : (p.category === 'aesthetics' ? 'venue-emnlp' : 'venue-sigcse');
             var href = 'me/article-detail.html?id=' + encodeURIComponent(p.id);
             return (
               '<a class="home-essay-row" href="' + href + '">' +
                 '<span class="home-essay-num">' + num + '</span>' +
                 '<div class="home-essay-body">' +
                   '<div class="home-essay-meta">' +
-                    '<span class="venue-badge ' + (p.category === 'zpd' ? 'venue-arxiv' : 'venue-sigcse') + '">' + badge + '</span>' +
+                    '<span class="venue-badge ' + badgeCls + '">' + badge + '</span>' +
                     '<span class="home-essay-date">' + escHtml(p.date || '') + '</span>' +
                     (p.domain ? '<span class="home-essay-domain">' + escHtml(p.domain) + '</span>' : '') +
                   '</div>' +

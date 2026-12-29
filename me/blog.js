@@ -52,6 +52,7 @@ function estimateReadTime(text) {
 const CATEGORY_META = {
   articles: { label: '文章', label_en: 'Blog', icon: '✍️', cls: 'cat-articles' },
   zpd: { label: '认知边界', label_en: 'ZPD Daily', icon: '🧠', cls: 'cat-zpd' },
+  aesthetics: { label: '每日美学', label_en: 'Aesthetics', icon: '✦', cls: 'cat-aesthetics' },
   sports: { label: '运动', label_en: 'Sports', icon: '🏃‍♀️', cls: 'cat-sports' },
   exploring: { label: '探索', label_en: 'Exploring', icon: '🧭', cls: 'cat-exploring' },
   life: { label: '日常', label_en: 'Daily', icon: '🌿', cls: 'cat-life' },
@@ -343,6 +344,27 @@ function createPostElement(post) {
     if (diff || dom) {
       const label = [diff, dom].filter(Boolean).join(' · ');
       extraHTML = `<div class="zpd-meta-row"><span class="zpd-meta-pill">🎯 ${label}</span></div>` + extraHTML;
+    }
+    if (hasDetail) {
+      titleHTML = `<a href="article-detail.html?id=${encodeURIComponent(post.id)}">${title}</a>`;
+    }
+  } else if (post.category === 'aesthetics') {
+    postItem.dataset.pillar = post.pillar || 'philosophy';
+    postItem.dataset.domain = pickField(post, 'domain') || '';
+    const concept = pickField(post, 'concept');
+    const dom = pickField(post, 'domain');
+    const metaParts = [];
+    if (concept) metaParts.push(`<span class="aes-concept-pill">✦ ${escapeHtml(concept)}</span>`);
+    if (dom) metaParts.push(`<span class="aes-domain-pill">${escapeHtml(dom)}</span>`);
+    if (Array.isArray(post.palette) && post.palette.length > 0) {
+      const dots = post.palette
+        .filter(c => /^#[0-9a-fA-F]{3,8}$/.test(String(c).trim()))
+        .map(c => `<span class="aes-swatch-dot" style="background:${escapeHtml(c)}" title="${escapeHtml(c)}"></span>`)
+        .join('');
+      if (dots) metaParts.push(`<span class="aes-swatch-strip" aria-label="Color palette">${dots}</span>`);
+    }
+    if (metaParts.length > 0) {
+      extraHTML = `<div class="aes-meta-row">${metaParts.join('')}</div>` + extraHTML;
     }
     if (hasDetail) {
       titleHTML = `<a href="article-detail.html?id=${encodeURIComponent(post.id)}">${title}</a>`;
