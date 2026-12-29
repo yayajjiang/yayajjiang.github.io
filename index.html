@@ -749,6 +749,7 @@
                 <a class="action-chip" href="me/articles.html" data-i18n="home.writing.openAll" style="background: var(--accent-gradient); color: #fff !important; border-color: transparent;">Open Editorial Magazine →</a>
                 <a class="action-chip" href="me/zpd.html" data-i18n="home.writing.openZpd">🧠 ZPD Frontier</a>
                 <a class="action-chip" href="me/aesthetics.html" data-i18n="home.writing.openAesthetics">✦ Daily Aesthetics</a>
+                <a class="action-chip" href="me/classics.html" data-i18n="home.writing.openClassics">🏮 Chinese Classics</a>
               </div>
             </div>
             <div id="home-writing-feed" class="home-writing-feed"></div>
@@ -1248,6 +1249,7 @@
         { group: 'Navigate', icon: '✍️', title: 'Essays & Long-Form Blog', meta: '#writing', action: function() { selectFilter('.writing', true); } },
         { group: 'Navigate', icon: '📖', title: 'Open Full Editorial Magazine (/me/articles.html)', meta: 'Blog', action: function() { window.location.href = 'me/articles.html'; } },
         { group: 'Navigate', icon: '✦', title: 'Daily Aesthetics Monograph (/me/aesthetics.html)', meta: 'Aesthetics', action: function() { window.location.href = 'me/aesthetics.html'; } },
+        { group: 'Navigate', icon: '🏮', title: 'Chinese Classics · I Ching, Analects & History (/me/classics.html)', meta: 'Classics', action: function() { window.location.href = 'me/classics.html'; } },
         { group: 'Navigate', icon: '🧠', title: 'Daily Cognitive Frontier · ZPD (/me/zpd.html)', meta: 'ZPD', action: function() { window.location.href = 'me/zpd.html'; } },
         { group: 'Navigate', icon: '👩‍💻', title: 'Industry Experience (Amazon · Meituan)', meta: '#experience', action: function() { selectFilter('.intern', true); } },
         { group: 'Navigate', icon: '🎓', title: 'Education', meta: '#edu', action: function() { selectFilter('.edu', true); } },
@@ -1407,7 +1409,7 @@
           var lang = window.SiteI18n ? SiteI18n.getLang('en') : 'en';
           var isEn = lang === 'en';
           var essays = cachedPosts.filter(function(p) {
-            return Boolean(p && (p.markdown || p.category === 'articles' || p.category === 'zpd' || p.category === 'aesthetics'));
+            return Boolean(p && (p.markdown || p.category === 'articles' || p.category === 'zpd' || p.category === 'aesthetics' || p.category === 'classics'));
           });
           if (!essays.length) {
             host.innerHTML = '<p class="card-desc">' + (isEn ? 'New essays coming soon.' : '新文章正在路上。') + '</p>';
@@ -1422,10 +1424,14 @@
               ? (isEn ? '🧠 ZPD Deep Dive' : '🧠 认知边界')
               : (p.category === 'aesthetics'
                   ? (isEn ? '✦ Daily Aesthetics' : '✦ 每日美学')
-                  : (isEn ? '✍️ Essay' : '✍️ 随笔'));
+                  : (p.category === 'classics'
+                      ? (isEn ? '🏮 Chinese Classics' : '🏮 东方文脉')
+                      : (isEn ? '✍️ Essay' : '✍️ 随笔')));
             var badgeCls = p.category === 'zpd'
               ? 'venue-arxiv'
-              : (p.category === 'aesthetics' ? 'venue-emnlp' : 'venue-sigcse');
+              : (p.category === 'aesthetics'
+                  ? 'venue-emnlp'
+                  : (p.category === 'classics' ? 'venue-neurips' : 'venue-sigcse'));
             var href = 'me/article-detail.html?id=' + encodeURIComponent(p.id);
             return (
               '<a class="home-essay-row" href="' + href + '">' +

@@ -1,5 +1,42 @@
 [
   {
+    "id": "classics-2026-12-29-yijing-fu-hexagram-and-winter-solstice-colors",
+    "category": "classics",
+    "pillar": "yijing",
+    "concept": "复卦 ䷗ · 一阳来复",
+    "concept_en": "Hexagram Fu (䷗) · Return of Light",
+    "domain": "易经八卦 × 冬至物候 × 传统中国色",
+    "domain_en": "I Ching Bagua × Winter Solstice × Traditional Chinese Colors",
+    "palette": [
+      "#1C232A",
+      "#2F5C56",
+      "#8F3D2E",
+      "#D6CBB8",
+      "#F4EFE6"
+    ],
+    "design_practice": "「至日闭关，安静以养微阳」：面对一个刚萌芽的新想法或新习惯，先给它留出不受外界喧嚣打扰的静养窗口，不急于求成，也不急于用成熟标准否定它。",
+    "design_practice_en": "Protect fragile beginnings in quietness ('closing the passes at solstice'): give a newly sparked idea or habit an uninterrupted incubation window before judging it by mature standards.",
+    "stage": "seedling",
+    "title": "东方文脉 #01｜《易经·复卦（䷗）》与冬至节气色：为什么古人在最黑的冬天，看见「一阳来复」？",
+    "date": "2026-12-29",
+    "excerpt": "上坤下震、五阴压一阳：拆解冬至对应的「地雷复卦」为何讲究“至日闭关、静养微阳”，并从玄青、黛绿、梅染与素缣四色中读懂中国传统冬色的克制生机。",
+    "markdown": "posts/classics-2026-12-29-yijing-fu-hexagram-and-winter-solstice-colors.md",
+    "tags": [
+      "东方文脉",
+      "易经八卦",
+      "二十四节气",
+      "传统中国色"
+    ],
+    "title_en": "Chinese Classics #01 | I Ching Hexagram Fu (䷗) & Winter Solstice Colors",
+    "excerpt_en": "Five yin lines above one rising yang line: why the I Ching's Return hexagram counsels stillness at the winter solstice, and how traditional winter colors mirror that quiet spark.",
+    "tags_en": [
+      "Chinese Classics",
+      "I Ching",
+      "Solar Terms",
+      "Traditional Colors"
+    ]
+  },
+  {
     "id": "aesthetics-2026-12-29-ma-negative-space-and-rhythm",
     "category": "aesthetics",
     "pillar": "philosophy",

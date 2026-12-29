@@ -60,6 +60,7 @@
         <a href="articles.html" class="active" data-i18n="life.nav.articles">✍️ 文章</a>
         <a href="zpd.html" data-i18n="life.nav.zpd">🧠 认知边界</a>
         <a href="aesthetics.html" data-i18n="life.nav.aesthetics">✦ 每日美学</a>
+        <a href="classics.html" data-i18n="life.nav.classics">🏮 东方文脉</a>
         <a href="prompts.html" data-i18n="life.nav.prompts">💡 Prompt库</a>
         <a href="gallery.html" data-i18n="life.nav.gallery">📷 影集</a>
         <a href="guestbook.html" data-i18n="life.nav.guestbook">💌 留言墙</a>
@@ -96,6 +97,7 @@
           <button type="button" class="filter-chip" data-essay-filter="articles" data-i18n="life.art.fBlog">✍️ 个人随笔</button>
           <button type="button" class="filter-chip" data-essay-filter="zpd" data-i18n="life.art.fZpd">🧠 认知边界 ZPD</button>
           <button type="button" class="filter-chip" data-essay-filter="aesthetics" data-i18n="life.art.fAesthetics">✦ 每日美学</button>
+          <button type="button" class="filter-chip" data-essay-filter="classics" data-i18n="life.art.fClassics">🏮 东方文脉</button>
           <button type="button" class="filter-chip" data-essay-filter="exploring" data-i18n="life.art.fExp">🧭 探索笔记</button>
         </div>
         <div class="editorial-search-wrap">
@@ -127,7 +129,7 @@
         var searchQuery = '';
 
         function isEssay(p) {
-          return Boolean(p && (p.markdown || p.category === 'articles' || p.category === 'zpd' || p.category === 'aesthetics' || p.category === 'exploring'));
+          return Boolean(p && (p.markdown || p.category === 'articles' || p.category === 'zpd' || p.category === 'aesthetics' || p.category === 'classics' || p.category === 'exploring'));
         }
 
         function renderStats() {

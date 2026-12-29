@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>东方文脉 · 中国传统文化 · Yaya's Life 🐣</title>
+    <link rel="icon" type="image/svg+xml" href="../images/yaya-duck-logo.svg" />
+    <link rel="alternate icon" href="../favicon.ico" />
+    <link rel="apple-touch-icon" href="../images/yaya-duck-192.png" />
+
+    <script>
+      (function() {
+        var t = localStorage.getItem('yaya-theme');
+        if (t === 'dark' || (!t && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+          document.documentElement.setAttribute('data-theme', 'dark');
+        }
+      })();
+    </script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+    <link rel="stylesheet" href="../style.css" />
+    <link rel="stylesheet" href="blog-style.css" />
+  </head>
+
+  <body id="body" class="life-home classics-page" data-category="classics" data-i18n-title="life.classics.title">
+    <div id="scroll-progress" class="life-scroll-progress" aria-hidden="true"></div>
+    <div class="life-aurora-bg" aria-hidden="true">
+      <div class="life-orb orb-a"></div>
+      <div class="life-orb orb-b"></div>
+      <div class="life-orb orb-c"></div>
+    </div>
+    <div class="life-grid-overlay" aria-hidden="true"></div>
+    <div class="film-grain-overlay" aria-hidden="true"></div>
+
+    <div id="main">
+      <header class="life-top-nav">
+        <a href="index.html" class="life-brand">
+          <img src="../images/yaya-duck-logo.svg" class="brand-duck-logo" alt="Yaya Duck Logo" />
+          <span data-i18n="nav.lifeBrand">Yaya 的生活空间</span>
+        </a>
+        <div class="life-nav-actions">
+          <div class="mode-switcher">
+            <a href="../index.html" class="mode-pill" data-i18n="nav.academic">🎓 学术主页</a>
+            <span class="mode-pill active" data-i18n="nav.life">🐣 生活空间</span>
+          </div>
+          <button id="lang-toggle" class="lang-toggle" onclick="SiteI18n.toggleLang()" aria-label="Switch language">EN</button>
+          <button class="theme-toggle" onclick="toggleTheme()" aria-label="Toggle color theme">
+            <span id="theme-icon">🌙</span>
+          </button>
+        </div>
+      </header>
+
+      <nav class="life-subnav">
+        <a href="index.html" data-i18n="life.nav.overview">✨ 总览</a>
+        <a href="sports.html" data-i18n="life.nav.sports">🏃‍♀️ 运动</a>
+        <a href="exploring.html" data-i18n="life.nav.exploring">🧭 在探索</a>
+        <a href="articles.html" data-i18n="life.nav.articles">✍️ 文章</a>
+        <a href="zpd.html" data-i18n="life.nav.zpd">🧠 认知边界</a>
+        <a href="aesthetics.html" data-i18n="life.nav.aesthetics">✦ 每日美学</a>
+        <a href="classics.html" class="active" data-i18n="life.nav.classics">🏮 东方文脉</a>
+        <a href="prompts.html" data-i18n="life.nav.prompts">💡 Prompt库</a>
+        <a href="gallery.html" data-i18n="life.nav.gallery">📷 影集</a>
+        <a href="guestbook.html" data-i18n="life.nav.guestbook">💌 留言墙</a>
+        <a href="life.html" data-i18n="life.nav.daily">🌿 日常</a>
+        <a href="reading.html" data-i18n="life.nav.reading">📚 读书</a>
+        <a href="media.html" data-i18n="life.nav.media">🎬 影视</a>
+        <a href="links.html" data-i18n="life.nav.links">🔗 链接</a>
+        <a href="projects.html" data-i18n="life.nav.projects">🛠️ 项目</a>
+      </nav>
+
+      <section class="life-hero-card classics-masthead">
+        <div class="editorial-masthead-top">
+          <div class="life-badge cls-badge" data-i18n="life.classics.badge">🏮 Chinese Classics · 每日国学与东方文脉</div>
+          <span class="editorial-issue-stamp">06:15 CST // CLASSICS DAILY</span>
+        </div>
+        <h1 class="life-hero-title editorial-serif-display" data-i18n="life.classics.heroTitle">东方文脉 · 中国传统文化</h1>
+        <p class="art-motto" data-i18n-html="life.classics.motto">
+          每天清晨 06:15，在 <em>易理、经典、经世与节气色</em> 中读懂东方智慧的底层操作系统。
+        </p>
+        <p class="life-hero-desc" data-i18n="life.classics.heroDesc">
+          围绕「易经八卦」「论语与先秦诸子」「管子·盐铁论经世史论」「二十四节气与传统中国色」四大脉络：逐字精读一段真实原典，还原历史语境与思想交锋，并连接现代认知、审美与生活实践。
+        </p>
+        <div id="classics-stats-strip" class="zpd-stats-strip" aria-label="Classics Stats"></div>
+      </section>
+
+      <div id="classics-filter-bar" class="life-filter-bar" role="tablist" aria-label="Filter by classics track"></div>
+
+      <div class="section-head">
+        <h2 data-i18n="life.classics.listTitle">全部国学与文脉篇目</h2>
+        <span data-i18n="life.classics.listSub">每日 06:15 自动精读 · 源自 me/data/posts.json</span>
+      </div>
+      <div class="post-list"></div>
+
+      <footer id="footer">
+        <span>© 2026 Yaya's Eastern Classics · 🏮</span>
+        <a href="index.html" data-i18n="life.backOverview">← 返回 Life 总览</a>
+      </footer>
+    </div>
+
+    <script src="../i18n.js"></script>
+    <script src="data-layer.js"></script>
+    <script src="life-ui.js"></script>
+    <script src="blog.js"></script>
+    <script>
+      (function() {
+        var activeTrack = 'all';
+        var cachedPosts = [];
+
+        var TRACKS = [
+          { key: 'yijing', zh: '易经八卦', en: 'I Ching & Bagua' },
+          { key: 'lunyu-zi', zh: '论语与诸子', en: 'Analects & Philosophers' },
+          { key: 'statecraft', zh: '管子·盐铁论经世', en: 'Guanzi & Salt-Iron Debate' },
+          { key: 'solar-colors', zh: '节气与传统中国色', en: 'Solar Terms & Traditional Colors' }
+        ];
+
+        function getLang() {
+          return window.SiteI18n ? SiteI18n.getLang('zh') : 'zh';
+        }
+
+        function renderStatsAndFilters() {
+          var isEn = getLang() === 'en';
+          var statsEl = document.getElementById('classics-stats-strip');
+          var filterEl = document.getElementById('classics-filter-bar');
+          if (!statsEl || !filterEl) return;
+
+          var trackCounts = {};
+          var latestDate = cachedPosts.length > 0 ? (cachedPosts[0].date || '—') : '—';
+
+          cachedPosts.forEach(function(p) {
+            var k = p.pillar || 'yijing';
+            trackCounts[k] = (trackCounts[k] || 0) + 1;
+          });
+          var activeCount = Object.keys(trackCounts).length;
+
+          statsEl.innerHTML =
+            '<span class="globe-stat-pill">🏮 ' + cachedPosts.length + ' ' + (isEn ? (cachedPosts.length === 1 ? 'Essay' : 'Essays') : '篇精读') + '</span>' +
+            '<span class="globe-stat-pill">📜 ' + activeCount + ' / 4 ' + (isEn ? 'Traditions' : '条文化脉络') + '</span>' +
+            '<span class="globe-stat-pill">🕒 ' + (isEn ? 'Daily 06:15 · Latest ' : '每日 06:15 · 最新 ') + escapeHtml(latestDate) + '</span>';
+
+          var btns = [
+            '<button type="button" class="life-filter-btn' + (activeTrack === 'all' ? ' active' : '') + '" data-cls-track="all">' +
+              (isEn ? 'All Tracks' : '全部脉络') + ' (' + cachedPosts.length + ')' +
+            '</button>'
+          ];
+
+          TRACKS.forEach(function(tr) {
+            var count = trackCounts[tr.key] || 0;
+            btns.push(
+              '<button type="button" class="life-filter-btn' + (activeTrack === tr.key ? ' active' : '') + '" data-cls-track="' + tr.key + '">' +
+                (isEn ? tr.en : tr.zh) + (count ? ' (' + count + ')' : '') +
+              '</button>'
+            );
+          });
+
+          filterEl.innerHTML = btns.join('');
+          filterEl.querySelectorAll('[data-cls-track]').forEach(function(btn) {
+            btn.addEventListener('click', function() {
+              activeTrack = btn.getAttribute('data-cls-track') || 'all';
+              filterEl.querySelectorAll('[data-cls-track]').forEach(function(b) {
+                b.classList.toggle('active', b === btn);
+              });
+              applyTrackFilter();
+            });
+          });
+          applyTrackFilter();
+        }
+
+        function applyTrackFilter() {
+          document.querySelectorAll('.post-list .post-item').forEach(function(item) {
+            var p = item.dataset.pillar || '';
+            var show = activeTrack === 'all' || p === activeTrack;
+            item.style.display = show ? '' : 'none';
+          });
+        }
+
+        async function initClassicsPage() {
+          try {
+            cachedPosts = await DataLayer.getPosts('classics');
+          } catch (_) {
+            cachedPosts = [];
+          }
+          setTimeout(renderStatsAndFilters, 0);
+        }
+
+        document.addEventListener('DOMContentLoaded', initClassicsPage);
+        window.addEventListener('yaya-lang-change', function() {
+          setTimeout(renderStatsAndFilters, 50);
+        });
+      })();
+    </script>
+  </body>
+</html>

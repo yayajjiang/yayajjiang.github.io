@@ -53,6 +53,7 @@ const CATEGORY_META = {
   articles: { label: '文章', label_en: 'Blog', icon: '✍️', cls: 'cat-articles' },
   zpd: { label: '认知边界', label_en: 'ZPD Daily', icon: '🧠', cls: 'cat-zpd' },
   aesthetics: { label: '每日美学', label_en: 'Aesthetics', icon: '✦', cls: 'cat-aesthetics' },
+  classics: { label: '东方文脉', label_en: 'Classics', icon: '🏮', cls: 'cat-classics' },
   sports: { label: '运动', label_en: 'Sports', icon: '🏃‍♀️', cls: 'cat-sports' },
   exploring: { label: '探索', label_en: 'Exploring', icon: '🧭', cls: 'cat-exploring' },
   life: { label: '日常', label_en: 'Daily', icon: '🌿', cls: 'cat-life' },
@@ -348,13 +349,15 @@ function createPostElement(post) {
     if (hasDetail) {
       titleHTML = `<a href="article-detail.html?id=${encodeURIComponent(post.id)}">${title}</a>`;
     }
-  } else if (post.category === 'aesthetics') {
-    postItem.dataset.pillar = post.pillar || 'philosophy';
+  } else if (post.category === 'aesthetics' || post.category === 'classics') {
+    postItem.dataset.pillar = post.pillar || (post.category === 'classics' ? 'yijing' : 'philosophy');
     postItem.dataset.domain = pickField(post, 'domain') || '';
     const concept = pickField(post, 'concept');
     const dom = pickField(post, 'domain');
     const metaParts = [];
-    if (concept) metaParts.push(`<span class="aes-concept-pill">✦ ${escapeHtml(concept)}</span>`);
+    const pillCls = post.category === 'classics' ? 'cls-concept-pill' : 'aes-concept-pill';
+    const pillIcon = post.category === 'classics' ? '📜' : '✦';
+    if (concept) metaParts.push(`<span class="${pillCls}">${pillIcon} ${escapeHtml(concept)}</span>`);
     if (dom) metaParts.push(`<span class="aes-domain-pill">${escapeHtml(dom)}</span>`);
     if (Array.isArray(post.palette) && post.palette.length > 0) {
       const dots = post.palette

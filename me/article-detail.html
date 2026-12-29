@@ -65,6 +65,7 @@
         <a href="articles.html" class="active" data-i18n="life.nav.articles">✍️ 文章</a>
         <a href="zpd.html" data-i18n="life.nav.zpd">🧠 认知边界</a>
         <a href="aesthetics.html" data-i18n="life.nav.aesthetics">✦ 每日美学</a>
+        <a href="classics.html" data-i18n="life.nav.classics">🏮 东方文脉</a>
         <a href="prompts.html" data-i18n="life.nav.prompts">💡 Prompt库</a>
         <a href="gallery.html" data-i18n="life.nav.gallery">📷 影集</a>
         <a href="guestbook.html" data-i18n="life.nav.guestbook">💌 留言墙</a>
@@ -376,7 +377,11 @@
             let html = '<span class="post-cat-badge ' + catMeta.cls + '">' + catMeta.icon + ' ' + escapeHtml(catLabel) + '</span>';
             const domLabel = SiteI18n.pick(article, 'domain', lang);
             const conceptLabel = SiteI18n.pick(article, 'concept', lang);
-            if (conceptLabel) html += '<span class="aes-concept-pill">✦ ' + escapeHtml(conceptLabel) + '</span>';
+            if (conceptLabel) {
+              const cCls = article.category === 'classics' ? 'cls-concept-pill' : 'aes-concept-pill';
+              const cIcon = article.category === 'classics' ? '📜 ' : '✦ ';
+              html += '<span class="' + cCls + '">' + cIcon + escapeHtml(conceptLabel) + '</span>';
+            }
             if (domLabel) html += '<span class="editorial-domain-pill">' + escapeHtml(domLabel) + '</span>';
             if (article.difficulty) html += '<span class="editorial-domain-pill">🎯 ' + escapeHtml(article.difficulty) + '</span>';
             eyebrowEl.innerHTML = html;
@@ -387,7 +392,9 @@
           if (subnavLinks.length) {
             const targetHref = article.category === 'zpd'
               ? 'zpd.html'
-              : (article.category === 'aesthetics' ? 'aesthetics.html' : 'articles.html');
+              : (article.category === 'aesthetics'
+                  ? 'aesthetics.html'
+                  : (article.category === 'classics' ? 'classics.html' : 'articles.html'));
             subnavLinks.forEach(function(link) {
               link.classList.toggle('active', link.getAttribute('href') === targetHref);
             });
@@ -402,7 +409,10 @@
               bridgeEl.innerHTML = '<strong>🌉 ' + (isEn ? 'Mental Model Bridge: ' : '认知桥梁：') + '</strong>' + escapeHtml(article.zpd_bridge);
             } else if (practiceText) {
               bridgeEl.style.display = '';
-              bridgeEl.innerHTML = '<strong>✦ ' + (isEn ? 'Applied Eye · Practice: ' : '审美迁移 · 今日练习：') + '</strong>' + escapeHtml(practiceText);
+              const label = article.category === 'classics'
+                ? (isEn ? '🏮 Modern Resonance · Takeaway: ' : '🏮 古今对照 · 今日思辨：')
+                : (isEn ? '✦ Applied Eye · Practice: ' : '审美迁移 · 今日练习：');
+              bridgeEl.innerHTML = '<strong>' + label + '</strong>' + escapeHtml(practiceText);
             } else {
               bridgeEl.style.display = 'none';
             }
