@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>每日认知边界 · ZPD · Yaya's Life 🐣</title>
+    <link rel="icon" type="image/svg+xml" href="../images/yaya-duck-logo.svg" />
+    <link rel="alternate icon" href="../favicon.ico" />
+    <link rel="apple-touch-icon" href="../images/yaya-duck-192.png" />
+
+    <script>
+      (function() {
+        var t = localStorage.getItem('yaya-theme');
+        if (t === 'dark' || (!t && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+          document.documentElement.setAttribute('data-theme', 'dark');
+        }
+      })();
+    </script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Noto+Sans+SC:wght@400;500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+    <link rel="stylesheet" href="../style.css" />
+    <link rel="stylesheet" href="blog-style.css" />
+  </head>
+
+  <body id="body" class="life-home" data-category="zpd" data-i18n-title="life.zpd.title">
+    <div id="scroll-progress" class="life-scroll-progress" aria-hidden="true"></div>
+    <div class="life-aurora-bg" aria-hidden="true">
+      <div class="life-orb orb-a"></div>
+      <div class="life-orb orb-b"></div>
+      <div class="life-orb orb-c"></div>
+    </div>
+    <div class="life-grid-overlay" aria-hidden="true"></div>
+
+    <div id="main">
+      <header class="life-top-nav">
+        <a href="index.html" class="life-brand">
+          <img src="../images/yaya-duck-logo.svg" class="brand-duck-logo" alt="Yaya Duck Logo" />
+          <span data-i18n="nav.lifeBrand">Yaya 的生活空间</span>
+        </a>
+        <div class="life-nav-actions">
+          <div class="mode-switcher">
+            <a href="../index.html" class="mode-pill" data-i18n="nav.academic">🎓 学术主页</a>
+            <span class="mode-pill active" data-i18n="nav.life">🐣 生活空间</span>
+          </div>
+          <button id="lang-toggle" class="lang-toggle" onclick="SiteI18n.toggleLang()" aria-label="Switch language">EN</button>
+          <button class="theme-toggle" onclick="toggleTheme()" aria-label="Toggle color theme">
+            <span id="theme-icon">🌙</span>
+          </button>
+        </div>
+      </header>
+
+      <nav class="life-subnav">
+        <a href="index.html" data-i18n="life.nav.overview">✨ 总览</a>
+        <a href="sports.html" data-i18n="life.nav.sports">🏃‍♀️ 运动</a>
+        <a href="exploring.html" data-i18n="life.nav.exploring">🧭 在探索</a>
+        <a href="articles.html" data-i18n="life.nav.articles">✍️ 文章</a>
+        <a href="zpd.html" class="active" data-i18n="life.nav.zpd">🧠 认知边界</a>
+        <a href="prompts.html" data-i18n="life.nav.prompts">💡 Prompt库</a>
+        <a href="gallery.html" data-i18n="life.nav.gallery">📷 影集</a>
+        <a href="guestbook.html" data-i18n="life.nav.guestbook">💌 留言墙</a>
+        <a href="life.html" data-i18n="life.nav.daily">🌿 日常</a>
+        <a href="reading.html" data-i18n="life.nav.reading">📚 读书</a>
+        <a href="media.html" data-i18n="life.nav.media">🎬 影视</a>
+        <a href="links.html" data-i18n="life.nav.links">🔗 链接</a>
+        <a href="projects.html" data-i18n="life.nav.projects">🛠️ 项目</a>
+      </nav>
+
+      <section class="life-hero-card">
+        <div class="life-badge" data-i18n="life.zpd.badge">🧠 ZPD · Zone of Proximal Development</div>
+        <h1 class="life-hero-title" data-i18n="life.zpd.heroTitle">每日认知边界 · ZPD</h1>
+        <p class="life-hero-desc" data-i18n="life.zpd.heroDesc">
+          结合维果茨基「最近发展区」理论，由 GhostBot 每天 05:00 主动探索一个跨学科陌生领域：借用已有心智模型做脚手架，配真实可核实来源、反问引导与 3 道非开放性原理检验题，并同步沉淀到 Obsidian 知识库。
+        </p>
+        <div id="zpd-stats-strip" class="zpd-stats-strip" aria-label="ZPD Stats"></div>
+      </section>
+
+      <div id="zpd-filter-bar" class="life-filter-bar" role="tablist" aria-label="Filter by domain"></div>
+
+      <div class="section-head">
+        <h2 data-i18n="life.zpd.listTitle">全部认知拓展篇目</h2>
+        <span data-i18n="life.zpd.listSub">GhostBot × Obsidian 自动同步 · 仅公开正文与检验题</span>
+      </div>
+      <div class="post-list"></div>
+
+      <footer id="footer">
+        <span>© 2026 Yaya's Life Space · 🧠</span>
+        <a href="index.html" data-i18n="life.backOverview">← 返回 Life 总览</a>
+      </footer>
+    </div>
+
+    <script src="../i18n.js"></script>
+    <script src="data-layer.js"></script>
+    <script src="life-ui.js"></script>
+    <script src="blog.js"></script>
+    <script>
+      (function() {
+        let activeDomain = 'all';
+        let cachedZpdPosts = [];
+
+        function getLang() {
+          return window.SiteI18n ? SiteI18n.getLang('zh') : 'zh';
+        }
+
+        function renderZpdStatsAndFilters() {
+          const isEn = getLang() === 'en';
+          const statsEl = document.getElementById('zpd-stats-strip');
+          const filterEl = document.getElementById('zpd-filter-bar');
+          if (!statsEl || !filterEl) return;
+
+          const domainCounts = {};
+          let latestDiff = 'L3';
+          let latestDate = '—';
+          if (cachedZpdPosts.length > 0) {
+            latestDiff = cachedZpdPosts[0].difficulty || 'L3';
+            latestDate = cachedZpdPosts[0].date || '—';
+          }
+          cachedZpdPosts.forEach(p => {
+            const d = p.domain || (isEn ? 'Cross-Domain' : '跨学科');
+            domainCounts[d] = (domainCounts[d] || 0) + 1;
+          });
+          const domains = Object.keys(domainCounts);
+
+          statsEl.innerHTML = `
+            <span class="globe-stat-pill">📚 ${cachedZpdPosts.length} ${isEn ? (cachedZpdPosts.length === 1 ? 'Essay' : 'Essays') : '篇累计'}</span>
+            <span class="globe-stat-pill">🧭 ${domains.length} ${isEn ? (domains.length === 1 ? 'Domain' : 'Domains') : '个跨学科交叉'}</span>
+            <span class="globe-stat-pill">📈 ${isEn ? 'Current Level' : '当前难度'} ${escapeHtml(latestDiff)}</span>
+            <span class="globe-stat-pill">🕒 ${isEn ? 'Latest' : '最新'} ${escapeHtml(latestDate)}</span>
+          `;
+
+          if (domains.length === 0) {
+            filterEl.innerHTML = '';
+            return;
+          }
+
+          filterEl.innerHTML = [
+            `<button type="button" class="life-filter-btn${activeDomain === 'all' ? ' active' : ''}" data-zpd-domain="all">${isEn ? '✨ All Domains' : '✨ 全部领域'} (${cachedZpdPosts.length})</button>`,
+            ...domains.map(d =>
+              `<button type="button" class="life-filter-btn${activeDomain === d ? ' active' : ''}" data-zpd-domain="${escapeHtml(d)}">${escapeHtml(d)} (${domainCounts[d]})</button>`
+            )
+          ].join('');
+
+          filterEl.querySelectorAll('[data-zpd-domain]').forEach(btn => {
+            btn.addEventListener('click', () => {
+              activeDomain = btn.getAttribute('data-zpd-domain') || 'all';
+              filterEl.querySelectorAll('[data-zpd-domain]').forEach(b => b.classList.toggle('active', b === btn));
+              applyDomainFilter();
+            });
+          });
+          applyDomainFilter();
+        }
+
+        function applyDomainFilter() {
+          document.querySelectorAll('.post-list .post-item').forEach(item => {
+            const dom = item.dataset.domain || '';
+            const show = activeDomain === 'all' || dom === activeDomain;
+            item.style.display = show ? '' : 'none';
+          });
+        }
+
+        async function initZpdPage() {
+          try {
+            cachedZpdPosts = await DataLayer.getPosts('zpd');
+          } catch (_) {
+            cachedZpdPosts = [];
+          }
+          // Wait a tick for blog.js DOMContentLoaded rendering
+          setTimeout(renderZpdStatsAndFilters, 0);
+        }
+
+        document.addEventListener('DOMContentLoaded', initZpdPage);
+        window.addEventListener('yaya-lang-change', function() {
+          setTimeout(renderZpdStatsAndFilters, 50);
+        });
+      })();
+    </script>
+  </body>
+</html>

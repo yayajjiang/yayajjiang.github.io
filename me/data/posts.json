@@ -1,56 +1,145 @@
 [
   {
+    "id": "zpd-2026-12-23-speech-information-rate-39-bits",
+    "category": "zpd",
+    "domain": "语言学 × 信息论 × 听觉神经科学",
+    "difficulty": "L3",
+    "stage": "seedling",
+    "title": "为什么世界上的语言听起来语速差那么多，每秒传递的信息量却都收敛在 ~39 bits/s？",
+    "date": "2026-12-23",
+    "excerpt": "日语和西班牙语听起来像机关枪，汉语和英语听起来节奏慢半拍。但 17 种语言的跨语系实测揭示了一个惊人的带宽收敛现象：决定上限的不是嘴巴，而是大脑听觉皮层的解码时钟。",
+    "markdown": "posts/zpd-2026-12-23-speech-information-rate-39-bits.md",
+    "tags": [
+      "ZPD",
+      "语言学",
+      "信息论",
+      "神经科学"
+    ],
+    "title_en": "Why Do Languages Differ in Speed Yet Converge on ~39 Bits per Second?",
+    "excerpt_en": "Japanese and Spanish sound rapid-fire while Mandarin and English feel steadier—yet 17 languages converge near ~39 bits/s because the real bottleneck is the auditory cortex clock, not the tongue.",
+    "tags_en": [
+      "ZPD",
+      "Linguistics",
+      "Information Theory",
+      "Neuroscience"
+    ],
+    "zpd_bridge": "从 LLM Tokenizer（词表大小与 tokens/s 权衡）与推理解码出发，理解人类语言的带宽守恒与皮层 θ–γ 神经振荡时钟"
+  },
+  {
     "id": "welcome-to-life-space",
     "category": "articles",
+    "stage": "evergreen",
     "title": "你好，欢迎来到我的生活空间 🐣",
+    "title_en": "Hello, Welcome to My Life Space 🐣",
     "date": "2026-12-21",
     "excerpt": "学术之外的另一侧：记录打过的球、正在探索学习的新方向、个人随笔与生活碎片，以及为什么我选择了零维护的静态 Markdown + Git。",
+    "excerpt_en": "The off-duty side beyond papers: racket sports, curiosity tracks, essays, everyday moments, and why I chose zero-maintenance static Markdown + Git.",
     "markdown": "posts/welcome-to-life-space.md",
-    "tags": ["随笔", "Life", "Static Blog"]
+    "markdown_en": "posts/welcome-to-life-space.en.md",
+    "tags": [
+      "随笔",
+      "Life",
+      "Static Blog"
+    ],
+    "tags_en": [
+      "Essay",
+      "Life",
+      "Static Blog"
+    ]
   },
   {
     "id": "weekend-badminton-2026-12",
     "category": "sports",
     "type": "badminton",
     "title": "周末双打球局 · 解压满分",
+    "title_en": "Weekend Badminton Doubles · Instant Recharge",
     "date": "2026-12-15",
     "excerpt": "和朋友打了两小时羽毛球双打，跑位和网前配合状态在线，暴汗完脑子瞬间清爽。",
-    "tags": ["羽毛球", "双打"]
+    "excerpt_en": "Two hours of high-tempo badminton doubles with friends—crisp net rallies and a complete mental reset.",
+    "tags": [
+      "羽毛球",
+      "双打"
+    ],
+    "tags_en": [
+      "Badminton",
+      "Doubles"
+    ]
   },
   {
     "id": "agent-skills-workflow-2026-12",
     "category": "exploring",
     "type": "building",
+    "stage": "budding",
     "title": "用模块化 Agent Skills 搭建自己的科研与生活工作流",
+    "title_en": "Building Modular Agent Skills for Research & Everyday Workflows",
     "date": "2026-12-10",
     "excerpt": "把每天查论文、做对比、整理笔记拆解成可复用的 SKILL.md，让 Coding Agent 变成靠谱的个人研究搭档。",
-    "tags": ["AI Agents", "Workflow", "PaperTrace"]
+    "excerpt_en": "Turning daily paper reading, synthesis, and note-taking into reusable SKILL.md modules for coding agents.",
+    "tags": [
+      "AI Agents",
+      "Workflow",
+      "PaperTrace"
+    ],
+    "tags_en": [
+      "AI Agents",
+      "Workflow",
+      "PaperTrace"
+    ]
   },
   {
     "id": "san-diego-sunset-2026-12",
     "category": "life",
     "title": "冬日圣地亚哥海岸线日落",
+    "title_en": "Winter Sunset Along the San Diego Coast",
     "date": "2026-12-06",
     "excerpt": "晚霞把整个海面染成了橘粉渐变，正好拿来给新的 Life Version 当灵感配色。",
-    "tags": ["San Diego", "日落"]
+    "excerpt_en": "Peach-and-rose sunset glowing across the Pacific—direct color inspiration for this Warm Aurora Life Space.",
+    "tags": [
+      "San Diego",
+      "日落"
+    ],
+    "tags_en": [
+      "San Diego",
+      "Sunset"
+    ]
   },
   {
     "id": "papertrace-curated-link",
     "category": "links",
+    "stage": "evergreen",
     "title": "PaperTrace — Interactive ML Paper Deep-Dives & Agent Skills",
+    "title_en": "PaperTrace — Interactive ML Paper Deep-Dives & Agent Skills",
     "url": "https://github.com/yayajjiang/PaperTrace",
     "date": "2026-12-01",
     "excerpt": "自己维护的双语交互式论文精读与 5 个模块化 Claude Code Agent Skills 合集。",
-    "tags": ["Open Source", "LLM"]
+    "excerpt_en": "My open-source hub for bilingual interactive ML paper walkthroughs and 5 modular Claude Code Agent Skills.",
+    "tags": [
+      "Open Source",
+      "LLM"
+    ],
+    "tags_en": [
+      "Open Source",
+      "LLM"
+    ]
   },
   {
     "id": "reading-make-it-stick",
     "category": "reading",
+    "stage": "seedling",
     "title": "Make It Stick",
+    "title_en": "Make It Stick",
     "author": "Peter C. Brown et al.",
     "rating": 5,
     "date": "2026-11-20",
     "excerpt": "关于间隔重复、主动回忆和元认知的经典之作——做 CS 教育研究之后重读更有共鸣。",
-    "tags": ["认知科学", "学习方法"]
+    "excerpt_en": "A classic on spaced retrieval, active recall, and metacognition—resonates even more after working on CS education research.",
+    "tags": [
+      "认知科学",
+      "学习方法"
+    ],
+    "tags_en": [
+      "Cognitive Science",
+      "Learning"
+    ]
   }
 ]

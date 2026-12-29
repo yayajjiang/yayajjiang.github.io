@@ -4,7 +4,9 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>文章详情 · Yaya's Life 🐣</title>
-    <link rel="icon" href="../favicon.ico" />
+    <link rel="icon" type="image/svg+xml" href="../images/yaya-duck-logo.svg" />
+    <link rel="alternate icon" href="../favicon.ico" />
+    <link rel="apple-touch-icon" href="../images/yaya-duck-192.png" />
 
     <script>
       (function() {
@@ -17,13 +19,18 @@
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Noto+Sans+SC:wght@400;500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+    <!-- Optional KaTeX for publication-grade LaTeX formulas (graceful fallback if offline) -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
 
     <link rel="stylesheet" href="../style.css" />
     <link rel="stylesheet" href="blog-style.css" />
   </head>
 
-  <body id="body" class="life-home">
+  <body id="body" class="life-home reader-page">
     <div id="scroll-progress" class="life-scroll-progress" aria-hidden="true"></div>
     <div class="life-aurora-bg" aria-hidden="true">
       <div class="life-orb orb-a"></div>
@@ -31,18 +38,20 @@
       <div class="life-orb orb-c"></div>
     </div>
     <div class="life-grid-overlay" aria-hidden="true"></div>
+    <div class="film-grain-overlay" aria-hidden="true"></div>
 
-    <div id="main">
+    <div id="main" class="reader-container">
       <header class="life-top-nav">
         <a href="index.html" class="life-brand">
-          <span class="life-brand-dot"></span>
-          <span>Yaya's Life 🐣</span>
+          <img src="../images/yaya-duck-logo.svg" class="brand-duck-logo" alt="Yaya Duck Logo" />
+          <span data-i18n="nav.lifeBrand">Yaya 的生活空间</span>
         </a>
         <div class="life-nav-actions">
           <div class="mode-switcher">
-            <a href="../index.html" class="mode-pill">🎓 Academic</a>
-            <span class="mode-pill active">🐣 Life</span>
+            <a href="../index.html" class="mode-pill" data-i18n="nav.academic">🎓 学术主页</a>
+            <span class="mode-pill active" data-i18n="nav.life">🐣 生活空间</span>
           </div>
+          <button id="lang-toggle" class="lang-toggle" onclick="SiteI18n.toggleLang()" aria-label="Switch language">EN</button>
           <button class="theme-toggle" onclick="toggleTheme()" aria-label="Toggle color theme">
             <span id="theme-icon">🌙</span>
           </button>
@@ -50,59 +59,101 @@
       </header>
 
       <nav class="life-subnav">
-        <a href="index.html">✨ 总览</a>
-        <a href="sports.html">🏃‍♀️ 运动</a>
-        <a href="exploring.html">🧭 在探索</a>
-        <a href="articles.html" class="active">✍️ 文章</a>
-        <a href="life.html">🌿 日常</a>
-        <a href="reading.html">📚 读书</a>
-        <a href="media.html">🎬 影视</a>
-        <a href="links.html">🔗 链接</a>
-        <a href="projects.html">🛠️ 项目</a>
+        <a href="index.html" data-i18n="life.nav.overview">✨ 总览</a>
+        <a href="sports.html" data-i18n="life.nav.sports">🏃‍♀️ 运动</a>
+        <a href="exploring.html" data-i18n="life.nav.exploring">🧭 在探索</a>
+        <a href="articles.html" class="active" data-i18n="life.nav.articles">✍️ 文章</a>
+        <a href="zpd.html" data-i18n="life.nav.zpd">🧠 认知边界</a>
+        <a href="prompts.html" data-i18n="life.nav.prompts">💡 Prompt库</a>
+        <a href="gallery.html" data-i18n="life.nav.gallery">📷 影集</a>
+        <a href="guestbook.html" data-i18n="life.nav.guestbook">💌 留言墙</a>
+        <a href="life.html" data-i18n="life.nav.daily">🌿 日常</a>
+        <a href="reading.html" data-i18n="life.nav.reading">📚 读书</a>
+        <a href="media.html" data-i18n="life.nav.media">🎬 影视</a>
+        <a href="links.html" data-i18n="life.nav.links">🔗 链接</a>
+        <a href="projects.html" data-i18n="life.nav.projects">🛠️ 项目</a>
       </nav>
 
-      <article class="article-detail-card">
-        <div class="article-header">
-          <h1 class="article-title" id="article-title">加载中...</h1>
-          <div class="article-meta" id="article-meta">
-            <span id="article-date"></span>
-            <span id="article-readtime"></span>
+      <!-- 2-Column Distill-Grade Editorial Reader Shell -->
+      <div class="reader-shell">
+        <!-- Sticky Left Table of Contents Rail -->
+        <aside class="reader-toc-rail" id="reader-toc-rail" aria-label="Table of contents">
+          <div class="toc-sticky-card">
+            <div class="toc-header">
+              <span class="toc-label" data-i18n="life.reader.toc">本文目录</span>
+              <span id="toc-progress-pct" class="toc-pct">0%</span>
+            </div>
+            <div class="toc-progress-track">
+              <div id="toc-progress-fill" class="toc-progress-fill"></div>
+            </div>
+            <nav id="article-toc" class="toc-nav"></nav>
+            <button type="button" class="toc-top-btn" onclick="window.scrollTo({top:0,behavior:'smooth'})" data-i18n="life.reader.top">↑ 回到顶部</button>
           </div>
-          <div class="post-tags" id="article-tags"></div>
-        </div>
+        </aside>
 
-        <div class="article-body" id="article-content"></div>
+        <!-- Main Editorial Reading Column -->
+        <article class="article-detail-card editorial-reader">
+          <header class="article-header editorial-header">
+            <div class="editorial-eyebrow-row" id="article-eyebrow"></div>
+            <h1 class="article-title editorial-serif-title" id="article-title">Loading...</h1>
+            <p class="editorial-deck" id="article-deck"></p>
 
-        <!-- Local Heart Like + Optional Giscus Comments (GitHub Discussions) -->
-        <div class="post-interaction">
-          <div class="like-section">
-            <button class="like-button" id="like-btn" onclick="handleLike()">
-              <span id="like-icon">♡</span>
-              <span id="like-label">喜欢这篇</span>
-            </button>
+            <div class="article-meta" id="article-meta">
+              <span id="article-date"></span>
+              <span id="article-readtime"></span>
+              <span id="article-wordcount"></span>
+            </div>
+
+            <div class="post-tags" id="article-tags"></div>
+
+            <!-- Reader Controls: Serif/Sans, Text Size, Focus Mode, Share -->
+            <div class="reader-controls" role="toolbar" aria-label="Reading Preferences">
+              <button type="button" id="btn-font-mode" class="reader-ctrl-btn" onclick="toggleReaderFont()">Aa 衬线书卷</button>
+              <div class="reader-size-group">
+                <button type="button" class="reader-ctrl-btn" onclick="stepReaderSize(-1)" aria-label="Decrease font size">A−</button>
+                <button type="button" class="reader-ctrl-btn" onclick="stepReaderSize(1)" aria-label="Increase font size">A+</button>
+              </div>
+              <button type="button" id="btn-focus-mode" class="reader-ctrl-btn" onclick="toggleFocusMode()">⛶ 沉浸阅读</button>
+              <button type="button" id="btn-share-link" class="reader-ctrl-btn" onclick="shareArticleLink()">🔗 复制链接</button>
+            </div>
+
+            <div id="article-zpd-bridge" class="editorial-bridge-box" style="display:none;"></div>
+          </header>
+
+          <div class="article-body editorial-prose" id="article-content"></div>
+
+          <!-- Prev / Next Essay Navigation -->
+          <nav id="article-prev-next" class="editorial-prev-next" aria-label="Adjacent Essays"></nav>
+
+          <div class="post-interaction">
+            <div class="like-section">
+              <button class="like-button" id="like-btn" onclick="handleLike()">
+                <span id="like-icon">♡</span>
+                <span id="like-label">喜欢这篇</span>
+              </button>
+            </div>
+
+            <div class="giscus-box" id="giscus-container">
+              <h3 data-i18n="life.detail.commentsTitle">💬 评论区</h3>
+              <p class="giscus-hint" data-i18n-html="life.detail.giscusHint">
+                当前为纯静态零数据库模式。想开启免费评论，只需在 GitHub 仓库打开 Discussions，并在 <code>me/article-detail.html</code> 填入 <code>GISCUS_CONFIG</code> 的 <code>repoId</code> 与 <code>categoryId</code>（前往 <a href="https://giscus.app/zh-CN" target="_blank" rel="noopener">giscus.app</a> 获取）。
+              </p>
+            </div>
           </div>
-
-          <div class="giscus-box" id="giscus-container">
-            <h3>💬 评论区</h3>
-            <p class="giscus-hint">
-              当前为纯静态零数据库模式。想开启免费评论，只需在 GitHub 仓库打开 Discussions，并在 <code>me/article-detail.html</code> 填入 <code>GISCUS_CONFIG</code> 的 <code>repoId</code> 与 <code>categoryId</code>（前往 <a href="https://giscus.app/zh-CN" target="_blank" rel="noopener">giscus.app</a> 获取）。
-            </p>
-          </div>
-        </div>
-      </article>
+        </article>
+      </div>
 
       <footer id="footer">
-        <span>© 2026 Yaya's Life Space · 🐣</span>
-        <a href="articles.html">← 返回文章列表</a>
+        <span>© 2026 Yaya's Editorial Monograph · 🐣</span>
+        <a href="articles.html" data-i18n="life.backArticles">← 返回文章列表</a>
       </footer>
     </div>
 
+    <script src="../i18n.js"></script>
     <script src="data-layer.js"></script>
     <script src="life-ui.js"></script>
     <script src="blog.js"></script>
     <script>
-      // Optional zero-database comments via Giscus (GitHub Discussions)
-      // Visit https://giscus.app/zh-CN to get your repoId and categoryId.
       const GISCUS_CONFIG = {
         repo: 'yayajjiang/yayajjiang.github.io',
         repoId: '',
@@ -112,44 +163,261 @@
 
       const urlParams = new URLSearchParams(window.location.search);
       const articleId = urlParams.get('id');
+      const READER_SIZES = ['sm', 'md', 'lg'];
+      let tocObserver = null;
+
+      function applyReaderPrefs() {
+        const font = localStorage.getItem('yaya-reader-font') || 'serif';
+        const size = localStorage.getItem('yaya-reader-size') || 'md';
+        const bodyEl = document.getElementById('article-content');
+        if (bodyEl) {
+          bodyEl.classList.toggle('reader-serif', font === 'serif');
+          bodyEl.classList.remove('size-sm', 'size-md', 'size-lg');
+          bodyEl.classList.add('size-' + size);
+        }
+        const fontBtn = document.getElementById('btn-font-mode');
+        if (fontBtn) {
+          fontBtn.textContent = font === 'serif'
+            ? SiteI18n.t('life.reader.serif')
+            : SiteI18n.t('life.reader.sans');
+          fontBtn.classList.toggle('active', font === 'serif');
+        }
+        const focusBtn = document.getElementById('btn-focus-mode');
+        if (focusBtn) {
+          const isFocus = document.body.classList.contains('reader-focus-mode');
+          focusBtn.textContent = isFocus
+            ? SiteI18n.t('life.reader.exitFocus')
+            : SiteI18n.t('life.reader.focus');
+          focusBtn.classList.toggle('active', isFocus);
+        }
+        const shareBtn = document.getElementById('btn-share-link');
+        if (shareBtn && !shareBtn.dataset.copied) {
+          shareBtn.textContent = SiteI18n.t('life.reader.share');
+        }
+      }
+
+      function toggleReaderFont() {
+        const cur = localStorage.getItem('yaya-reader-font') || 'serif';
+        localStorage.setItem('yaya-reader-font', cur === 'serif' ? 'sans' : 'serif');
+        applyReaderPrefs();
+      }
+
+      function stepReaderSize(delta) {
+        const cur = localStorage.getItem('yaya-reader-size') || 'md';
+        const idx = Math.max(0, READER_SIZES.indexOf(cur));
+        const next = READER_SIZES[Math.min(READER_SIZES.length - 1, Math.max(0, idx + delta))];
+        localStorage.setItem('yaya-reader-size', next);
+        applyReaderPrefs();
+      }
+
+      function toggleFocusMode() {
+        document.body.classList.toggle('reader-focus-mode');
+        applyReaderPrefs();
+      }
+
+      function shareArticleLink() {
+        const btn = document.getElementById('btn-share-link');
+        if (!navigator.clipboard || !btn) return;
+        navigator.clipboard.writeText(window.location.href).then(function() {
+          btn.dataset.copied = '1';
+          btn.textContent = SiteI18n.t('life.reader.copied');
+          setTimeout(function() {
+            delete btn.dataset.copied;
+            btn.textContent = SiteI18n.t('life.reader.share');
+          }, 1800);
+        });
+      }
+
+      function buildTableOfContents() {
+        const contentEl = document.getElementById('article-content');
+        const tocEl = document.getElementById('article-toc');
+        const railEl = document.getElementById('reader-toc-rail');
+        if (!contentEl || !tocEl || !railEl) return;
+
+        if (tocObserver) { tocObserver.disconnect(); tocObserver = null; }
+
+        const headings = Array.from(contentEl.querySelectorAll('h2, h3'));
+        if (headings.length < 2) {
+          railEl.classList.add('is-empty');
+          tocEl.innerHTML = '';
+          return;
+        }
+        railEl.classList.remove('is-empty');
+
+        const links = headings.map(function(h, idx) {
+          const id = 'sec-' + idx;
+          h.id = id;
+          if (!h.querySelector('.heading-anchor')) {
+            const a = document.createElement('a');
+            a.className = 'heading-anchor';
+            a.href = '#' + id;
+            a.textContent = '#';
+            a.setAttribute('aria-label', 'Section link');
+            h.appendChild(a);
+          }
+          const isSub = h.tagName.toLowerCase() === 'h3';
+          const text = h.textContent.replace(/#$/, '').trim();
+          return '<a class="toc-link' + (isSub ? ' toc-sub' : '') + '" href="#' + id + '" data-toc-id="' + id + '">' + escapeHtml(text) + '</a>';
+        });
+        tocEl.innerHTML = links.join('');
+
+        // Scroll-spy active heading
+        if ('IntersectionObserver' in window) {
+          tocObserver = new IntersectionObserver(function(entries) {
+            entries.forEach(function(entry) {
+              if (entry.isIntersecting) {
+                const activeId = entry.target.id;
+                tocEl.querySelectorAll('.toc-link').forEach(function(l) {
+                  l.classList.toggle('active', l.getAttribute('data-toc-id') === activeId);
+                });
+              }
+            });
+          }, { rootMargin: '-18% 0px -70% 0px', threshold: 0 });
+          headings.forEach(function(h) { tocObserver.observe(h); });
+        }
+      }
+
+      function updateReadingProgress() {
+        const docH = document.documentElement.scrollHeight - window.innerHeight;
+        const pct = docH > 0 ? Math.min(100, Math.max(0, Math.round((window.scrollY / docH) * 100))) : 0;
+        const pctEl = document.getElementById('toc-progress-pct');
+        const fillEl = document.getElementById('toc-progress-fill');
+        if (pctEl) pctEl.textContent = pct + '%';
+        if (fillEl) fillEl.style.width = pct + '%';
+      }
+
+      window.addEventListener('scroll', updateReadingProgress, { passive: true });
+
+      function renderKaTeXIfAvailable() {
+        const el = document.getElementById('article-content');
+        if (!el || typeof window.renderMathInElement !== 'function') return;
+        try {
+          window.renderMathInElement(el, {
+            delimiters: [
+              { left: '$$', right: '$$', display: true },
+              { left: '$', right: '$', display: false }
+            ],
+            throwOnError: false
+          });
+        } catch (_) {}
+      }
+
+      async function renderPrevNext(currentId) {
+        const host = document.getElementById('article-prev-next');
+        if (!host) return;
+        const posts = await DataLayer.loadAll();
+        const essays = (posts || []).filter(function(p) { return Boolean(p.markdown); });
+        const idx = essays.findIndex(function(p) { return p.id === currentId; });
+        if (idx < 0 || essays.length < 2) { host.innerHTML = ''; return; }
+        const prev = essays[idx + 1] || null; // older
+        const next = essays[idx - 1] || null; // newer
+        const lang = SiteI18n.getLang('zh');
+
+        host.innerHTML =
+          (prev
+            ? '<a class="prev-next-card" href="article-detail.html?id=' + encodeURIComponent(prev.id) + '">' +
+                '<span class="pn-label">' + escapeHtml(SiteI18n.t('life.reader.prev')) + '</span>' +
+                '<span class="pn-title">' + escapeHtml(SiteI18n.pick(prev, 'title', lang)) + '</span>' +
+              '</a>'
+            : '<div></div>') +
+          (next
+            ? '<a class="prev-next-card pn-right" href="article-detail.html?id=' + encodeURIComponent(next.id) + '">' +
+                '<span class="pn-label">' + escapeHtml(SiteI18n.t('life.reader.next')) + '</span>' +
+                '<span class="pn-title">' + escapeHtml(SiteI18n.pick(next, 'title', lang)) + '</span>' +
+              '</a>'
+            : '<div></div>');
+      }
 
       document.addEventListener('DOMContentLoaded', async function() {
+        applyReaderPrefs();
         if (!articleId) {
-          document.getElementById('article-title').textContent = '文章未找到';
-          document.getElementById('article-content').innerHTML = '<p>请从文章列表重新进入。</p>';
+          const isEn = SiteI18n.getLang('zh') === 'en';
+          document.getElementById('article-title').textContent = isEn ? 'Article not found' : '文章未找到';
+          document.getElementById('article-content').innerHTML = isEn ? '<p>Please open an article from the blog list.</p>' : '<p>请从文章列表重新进入。</p>';
           return;
         }
         await loadArticleDetail(articleId);
         syncLikeButton(articleId);
         mountGiscusIfConfigured();
+        updateReadingProgress();
+      });
+
+      window.addEventListener('load', renderKaTeXIfAvailable);
+
+      window.addEventListener('yaya-lang-change', async function() {
+        applyReaderPrefs();
+        if (!articleId) return;
+        await loadArticleDetail(articleId);
+        syncLikeButton(articleId);
       });
 
       async function loadArticleDetail(id) {
-        const article = await DataLayer.getPost(id);
+        const lang = SiteI18n.getLang('zh');
+        const isEn = lang === 'en';
+        const article = await DataLayer.getPost(id, lang);
         if (article) {
-          document.title = article.title + " · Yaya's Life 🐣";
-          document.getElementById('article-title').textContent = article.title;
-          document.getElementById('article-date').textContent = formatDate(article.date);
-          const rawBody = article.content || article.excerpt || '';
-          document.getElementById('article-readtime').textContent = ' · ' + estimateReadTime(rawBody);
-          if (Array.isArray(article.tags) && article.tags.length > 0) {
-            document.getElementById('article-tags').innerHTML = article.tags
-              .map(function(t) { return '<span class="post-tag">#' + escapeHtml(t) + '</span>'; })
-              .join('');
+          const title = SiteI18n.pick(article, 'title', lang);
+          const excerpt = SiteI18n.pick(article, 'excerpt', lang);
+          document.title = title + " · Yaya's Life 🐣";
+          document.getElementById('article-title').textContent = title;
+          const deckEl = document.getElementById('article-deck');
+          if (deckEl) {
+            deckEl.textContent = excerpt || '';
+            deckEl.style.display = excerpt ? '' : 'none';
           }
+
+          // Eyebrow badges
+          const eyebrowEl = document.getElementById('article-eyebrow');
+          if (eyebrowEl) {
+            const catMeta = CATEGORY_META[article.category] || { icon: '✍️', label: '文章', label_en: 'Essay', cls: 'cat-articles' };
+            const catLabel = isEn ? (catMeta.label_en || catMeta.label) : catMeta.label;
+            let html = '<span class="post-cat-badge ' + catMeta.cls + '">' + catMeta.icon + ' ' + escapeHtml(catLabel) + '</span>';
+            if (article.domain) html += '<span class="editorial-domain-pill">' + escapeHtml(article.domain) + '</span>';
+            if (article.difficulty) html += '<span class="editorial-domain-pill">🎯 ' + escapeHtml(article.difficulty) + '</span>';
+            eyebrowEl.innerHTML = html;
+          }
+
+          // ZPD cognitive bridge callout
+          const bridgeEl = document.getElementById('article-zpd-bridge');
+          if (bridgeEl) {
+            if (article.zpd_bridge) {
+              bridgeEl.style.display = '';
+              bridgeEl.innerHTML = '<strong>🌉 ' + (isEn ? 'Mental Model Bridge: ' : '认知桥梁：') + '</strong>' + escapeHtml(article.zpd_bridge);
+            } else {
+              bridgeEl.style.display = 'none';
+            }
+          }
+
+          document.getElementById('article-date').textContent = formatDate(article.date);
+          const rawBody = article.content || excerpt || '';
+          document.getElementById('article-readtime').textContent = ' · ' + estimateReadTime(rawBody);
+          const wc = countWordsAndChars(rawBody);
+          document.getElementById('article-wordcount').textContent = wc ? (' · ' + wc.toLocaleString() + (isEn ? ' words' : ' 字')) : '';
+
+          const tags = (isEn && Array.isArray(article.tags_en)) ? article.tags_en : article.tags;
+          document.getElementById('article-tags').innerHTML = Array.isArray(tags)
+            ? tags.map(function(t) { return '<span class="post-tag">#' + escapeHtml(t) + '</span>'; }).join('')
+            : '';
           document.getElementById('article-content').innerHTML = parseMarkdown(rawBody);
+
+          buildTableOfContents();
+          renderKaTeXIfAvailable();
+          renderPrevNext(id);
         } else {
-          document.getElementById('article-title').textContent = '文章未找到';
-          document.getElementById('article-content').innerHTML = '<p>这篇文章可能已被移动或重命名。</p>';
+          document.getElementById('article-title').textContent = isEn ? 'Article not found' : '文章未找到';
+          document.getElementById('article-content').innerHTML = isEn ? '<p>This post may have been moved.</p>' : '<p>这篇文章可能已被移动或重命名。</p>';
         }
       }
 
       function syncLikeButton(postId) {
+        const isEn = SiteI18n.getLang('zh') === 'en';
         const likeData = DataLayer.getLikes(postId);
         const likeBtn = document.getElementById('like-btn');
         likeBtn.classList.toggle('liked', Boolean(likeData.liked));
         document.getElementById('like-icon').textContent = likeData.liked ? '♥' : '♡';
-        document.getElementById('like-label').textContent = likeData.liked ? '已收藏喜欢' : '喜欢这篇';
+        document.getElementById('like-label').textContent = likeData.liked
+          ? (isEn ? 'Liked' : '已收藏喜欢')
+          : (isEn ? 'Like this post' : '喜欢这篇');
       }
 
       function handleLike() {
@@ -164,6 +432,7 @@
         if (!container) return;
         container.innerHTML = '';
         const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+        const isEn = SiteI18n.getLang('zh') === 'en';
         const script = document.createElement('script');
         script.src = 'https://giscus.app/client.js';
         script.async = true;
@@ -179,7 +448,7 @@
         script.setAttribute('data-emit-metadata', '0');
         script.setAttribute('data-input-position', 'bottom');
         script.setAttribute('data-theme', isDark ? 'dark_dimmed' : 'light');
-        script.setAttribute('data-lang', 'zh-CN');
+        script.setAttribute('data-lang', isEn ? 'en' : 'zh-CN');
         container.appendChild(script);
       }
     </script>

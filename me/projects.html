@@ -4,7 +4,9 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>个人项目 · Yaya's Life 🐣</title>
-    <link rel="icon" href="../favicon.ico" />
+    <link rel="icon" type="image/svg+xml" href="../images/yaya-duck-logo.svg" />
+    <link rel="alternate icon" href="../favicon.ico" />
+    <link rel="apple-touch-icon" href="../images/yaya-duck-192.png" />
 
     <script>
       (function() {
@@ -23,7 +25,7 @@
     <link rel="stylesheet" href="blog-style.css" />
   </head>
 
-  <body id="body" class="life-home" data-category="projects">
+  <body id="body" class="life-home" data-category="projects" data-i18n-title="life.proj.title">
     <div id="scroll-progress" class="life-scroll-progress" aria-hidden="true"></div>
     <div class="life-aurora-bg" aria-hidden="true">
       <div class="life-orb orb-a"></div>
@@ -35,14 +37,15 @@
     <div id="main">
       <header class="life-top-nav">
         <a href="index.html" class="life-brand">
-          <span class="life-brand-dot"></span>
-          <span>Yaya's Life 🐣</span>
+          <img src="../images/yaya-duck-logo.svg" class="brand-duck-logo" alt="Yaya Duck Logo" />
+          <span data-i18n="nav.lifeBrand">Yaya's Life</span>
         </a>
         <div class="life-nav-actions">
           <div class="mode-switcher">
-            <a href="../index.html" class="mode-pill">🎓 Academic</a>
-            <span class="mode-pill active">🐣 Life</span>
+            <a href="../index.html" class="mode-pill" data-i18n="nav.academic">🎓 Academic</a>
+            <span class="mode-pill active" data-i18n="nav.life">🐣 Life</span>
           </div>
+          <button id="lang-toggle" class="lang-toggle" onclick="SiteI18n.toggleLang()" aria-label="Switch language">EN</button>
           <button class="theme-toggle" onclick="toggleTheme()" aria-label="Toggle color theme">
             <span id="theme-icon">🌙</span>
           </button>
@@ -50,21 +53,25 @@
       </header>
 
       <nav class="life-subnav">
-        <a href="index.html">✨ 总览</a>
-        <a href="sports.html">🏃‍♀️ 运动</a>
-        <a href="exploring.html">🧭 在探索</a>
-        <a href="articles.html">✍️ 文章</a>
-        <a href="life.html">🌿 日常</a>
-        <a href="reading.html">📚 读书</a>
-        <a href="media.html">🎬 影视</a>
-        <a href="links.html">🔗 链接</a>
-        <a href="projects.html" class="active">🛠️ 项目</a>
+        <a href="index.html" data-i18n="life.nav.overview">✨ 总览</a>
+        <a href="sports.html" data-i18n="life.nav.sports">🏃‍♀️ 运动</a>
+        <a href="exploring.html" data-i18n="life.nav.exploring">🧭 在探索</a>
+        <a href="articles.html" data-i18n="life.nav.articles">✍️ 文章</a>
+        <a href="zpd.html" data-i18n="life.nav.zpd">🧠 认知边界</a>
+        <a href="prompts.html" data-i18n="life.nav.prompts">💡 Prompt库</a>
+        <a href="gallery.html" data-i18n="life.nav.gallery">📷 影集</a>
+        <a href="guestbook.html" data-i18n="life.nav.guestbook">💌 留言墙</a>
+        <a href="life.html" data-i18n="life.nav.daily">🌿 日常</a>
+        <a href="reading.html" data-i18n="life.nav.reading">📚 读书</a>
+        <a href="media.html" data-i18n="life.nav.media">🎬 影视</a>
+        <a href="links.html" data-i18n="life.nav.links">🔗 链接</a>
+        <a href="projects.html" class="active" data-i18n="life.nav.projects">🛠️ 项目</a>
       </nav>
 
       <section class="life-hero-card">
-        <div class="life-badge">🛠️ Side Quests &amp; Toys</div>
-        <h1 class="life-hero-title">个人小项目</h1>
-        <p class="life-hero-desc">
+        <div class="life-badge" data-i18n="life.proj.badge">🛠️ Side Quests &amp; Toys</div>
+        <h1 class="life-hero-title" data-i18n="life.proj.heroTitle">个人小项目</h1>
+        <p class="life-hero-desc" data-i18n="life.proj.heroDesc">
           科研之外顺手折腾的小工具、玩具项目和实验性想法。
         </p>
       </section>
@@ -76,8 +83,8 @@
             <span class="stage-pill stage-building">Open Source</span>
           </div>
           <h3>PaperTrace &amp; Claude Code Skills</h3>
-          <p>双语交互式论文精读平台 + 5 个模块化科研 Agent Skills，让每天追论文和写实验都更丝滑。</p>
-          <span class="bento-arrow">前往 GitHub →</span>
+          <p data-i18n="life.proj.c1d">双语交互式论文精读平台 + 5 个模块化科研 Agent Skills，让每天追论文和写实验都更丝滑。</p>
+          <span class="bento-arrow" data-i18n="life.proj.c1a">前往 GitHub →</span>
         </a>
 
         <a href="index.html" class="bento-card tilt-enabled">
@@ -86,23 +93,24 @@
             <span class="stage-pill stage-active">Live</span>
           </div>
           <h3>Yaya's Life Space</h3>
-          <p>双模式个人网站（Academic ↔ Life）+ Warm Aurora 毛玻璃风 + 零维护静态 Markdown / JSON + Git。</p>
-          <span class="bento-arrow">浏览总览 →</span>
+          <p data-i18n="life.proj.c2d">双模式个人网站（Academic ↔ Life）+ Warm Aurora 毛玻璃风 + 3D 轨迹地球与零数据库 Markdown。</p>
+          <span class="bento-arrow" data-i18n="life.proj.c2a">浏览总览 →</span>
         </a>
       </section>
 
       <div class="section-head">
-        <h2>更多记录</h2>
-        <span>编辑 me/data/posts.json 更新</span>
+        <h2 data-i18n="life.proj.listTitle">更多记录</h2>
+        <span data-i18n="life.proj.listSub">编辑 me/data/posts.json 更新</span>
       </div>
       <div class="post-list"></div>
 
       <footer id="footer">
         <span>© 2026 Yaya's Life Space · 🛠️</span>
-        <a href="index.html">← 返回 Life 总览</a>
+        <a href="index.html" data-i18n="life.backOverview">← 返回 Life 总览</a>
       </footer>
     </div>
 
+    <script src="../i18n.js"></script>
     <script src="data-layer.js"></script>
     <script src="life-ui.js"></script>
     <script src="blog.js"></script>

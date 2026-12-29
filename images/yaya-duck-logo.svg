@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
+  <defs>
+    <linearGradient id="duckBg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#fef3c7"/>
+      <stop offset="52%" stop-color="#fbcfe8"/>
+      <stop offset="100%" stop-color="#c7d2fe"/>
+    </linearGradient>
+    <linearGradient id="duckBody" x1="0.2" y1="0" x2="0.85" y2="1">
+      <stop offset="0%" stop-color="#fde047"/>
+      <stop offset="55%" stop-color="#fbbf24"/>
+      <stop offset="100%" stop-color="#f59e0b"/>
+    </linearGradient>
+    <linearGradient id="duckWing" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#fef08a"/>
+      <stop offset="100%" stop-color="#f59e0b"/>
+    </linearGradient>
+    <linearGradient id="duckBill" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#fb923c"/>
+      <stop offset="100%" stop-color="#ea580c"/>
+    </linearGradient>
+    <linearGradient id="auroraSpark" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="100%" stop-color="#6366f1"/>
+    </linearGradient>
+    <filter id="duckSoftShadow" x="-15%" y="-15%" width="130%" height="135%">
+      <feDropShadow dx="0" dy="5" stdDeviation="5" flood-color="#7c2d12" flood-opacity="0.16"/>
+    </filter>
+  </defs>
+
+  <!-- Rounded Squircle Aurora Backdrop -->
+  <rect x="4" y="4" width="120" height="120" rx="34" fill="url(#duckBg)"/>
+  <rect x="7" y="7" width="114" height="114" rx="31" fill="none" stroke="#ffffff" stroke-opacity="0.7" stroke-width="2.5"/>
+
+  <!-- Subtle Water Ripple -->
+  <ellipse cx="62" cy="102" rx="34" ry="6.5" fill="#ffffff" fill-opacity="0.45"/>
+
+  <!-- Duck Character -->
+  <g filter="url(#duckSoftShadow)">
+    <!-- Cute top tuft feather -->
+    <path d="M56 30 C52 19, 60 15, 65 24 C67 17, 75 19, 71 29 Z" fill="#fbbf24"/>
+
+    <!-- Plump Body -->
+    <ellipse cx="60" cy="81" rx="34" ry="23" fill="url(#duckBody)"/>
+    <!-- Little upturned tail -->
+    <path d="M30 74 Q20 65 24 58 Q33 63 39 70 Z" fill="#f59e0b"/>
+
+    <!-- Round Head -->
+    <circle cx="67" cy="51" r="24" fill="url(#duckBody)"/>
+
+    <!-- Soft Wing Arc -->
+    <path d="M39 78 C42 68, 63 67, 70 79 C63 91, 44 90, 39 78 Z" fill="url(#duckWing)" stroke="#d97706" stroke-opacity="0.35" stroke-width="1.5"/>
+
+    <!-- Glossy Dark Eyes with Catchlights -->
+    <circle cx="60" cy="48" r="4.2" fill="#1e1b4b"/>
+    <circle cx="58.6" cy="46.4" r="1.45" fill="#ffffff"/>
+    <circle cx="77" cy="48" r="4.2" fill="#1e1b4b"/>
+    <circle cx="75.6" cy="46.4" r="1.45" fill="#ffffff"/>
+
+    <!-- Rosy Blush Cheeks -->
+    <ellipse cx="52.5" cy="56" rx="4.6" ry="2.8" fill="#fb7185" fill-opacity="0.58"/>
+    <ellipse cx="83" cy="56" rx="4.2" ry="2.6" fill="#fb7185" fill-opacity="0.52"/>
+
+    <!-- Cute Rounded Orange Bill -->
+    <path d="M62 54.5 C66 51.5, 76 51.5, 81 55.2 C83.5 57, 81.5 62.2, 74 63 C67 63.7, 60.5 61.2, 60.5 57.5 C60.5 56.2, 61 55.2, 62 54.5 Z" fill="url(#duckBill)"/>
+    <!-- Tiny smile line inside bill -->
+    <path d="M63 58 Q72 60.5 79.5 57.6" fill="none" stroke="#c2410c" stroke-width="1.4" stroke-linecap="round" stroke-opacity="0.55"/>
+  </g>
+
+  <!-- 4-point Aurora Sparkle Star -->
+  <path d="M98 20 L100.8 27.2 L108 30 L100.8 32.8 L98 40 L95.2 32.8 L88 30 L95.2 27.2 Z" fill="url(#auroraSpark)"/>
+  <circle cx="30" cy="30" r="3" fill="#ffffff" fill-opacity="0.85"/>
+</svg>

@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800">
+  <defs>
+    <linearGradient id="trailSky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0ea5e9"/>
+      <stop offset="55%" stop-color="#38bdf8"/>
+      <stop offset="100%" stop-color="#fef3c7"/>
+    </linearGradient>
+    <linearGradient id="ridge1" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#14b8a6"/>
+      <stop offset="100%" stop-color="#0f766e"/>
+    </linearGradient>
+    <linearGradient id="ridge2" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#d97706"/>
+      <stop offset="100%" stop-color="#78350f"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="800" fill="url(#trailSky)"/>
+  <circle cx="940" cy="180" r="64" fill="#fffbeb" opacity="0.92"/>
+  <!-- Distant coastal mountains -->
+  <path d="M0,450 Q220,310 460,420 T920,370 L1200,430 L1200,800 L0,800 Z" fill="url(#ridge1)" opacity="0.88"/>
+  <!-- Foreground sandstone cliff (Torrey Pines vibes) -->
+  <path d="M0,560 Q280,450 560,550 T1200,500 L1200,800 L0,800 Z" fill="url(#ridge2)"/>
+  <!-- Winding trail -->
+  <path d="M480,800 Q540,680 610,610 T740,515" fill="none" stroke="#fef3c7" stroke-width="10" stroke-linecap="round" opacity="0.72"/>
+  <g font-family="ui-monospace, monospace" font-size="18" fill="#ffffff" opacity="0.8">
+    <text x="48" y="756">TORREY PINES TRAIL · COASTAL HIKE</text>
+    <text x="1152" y="756" text-anchor="end">8.4 KM · PACIFIC BREEZE</text>
+  </g>
+</svg>

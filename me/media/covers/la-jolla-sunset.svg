@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1e1b4b"/>
+      <stop offset="38%" stop-color="#7c2d6e"/>
+      <stop offset="68%" stop-color="#f97316"/>
+      <stop offset="100%" stop-color="#fde047"/>
+    </linearGradient>
+    <radialGradient id="sun" cx="50%" cy="64%" r="28%">
+      <stop offset="0%" stop-color="#fffbeb" stop-opacity="0.98"/>
+      <stop offset="40%" stop-color="#fed7aa" stop-opacity="0.65"/>
+      <stop offset="100%" stop-color="#fb923c" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="sea" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ea580c" stop-opacity="0.85"/>
+      <stop offset="35%" stop-color="#4c1d95" stop-opacity="0.92"/>
+      <stop offset="100%" stop-color="#0f172a"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="800" fill="url(#sky)"/>
+  <circle cx="600" cy="510" r="320" fill="url(#sun)"/>
+  <circle cx="600" cy="505" r="76" fill="#fffbeb" opacity="0.95"/>
+  <!-- Soft clouds -->
+  <ellipse cx="260" cy="240" rx="190" ry="22" fill="#fda4af" opacity="0.28"/>
+  <ellipse cx="910" cy="200" rx="220" ry="26" fill="#fdba74" opacity="0.25"/>
+  <ellipse cx="740" cy="310" rx="160" ry="16" fill="#fde68a" opacity="0.22"/>
+  <!-- Ocean -->
+  <rect y="510" width="1200" height="290" fill="url(#sea)"/>
+  <!-- Sun reflection -->
+  <g fill="#fef08a" opacity="0.72">
+    <rect x="520" y="524" width="160" height="6" rx="3"/>
+    <rect x="540" y="544" width="120" height="5" rx="2.5" opacity="0.8"/>
+    <rect x="505" y="568" width="190" height="5" rx="2.5" opacity="0.6"/>
+    <rect x="550" y="596" width="100" height="4" rx="2" opacity="0.5"/>
+    <rect x="530" y="628" width="140" height="4" rx="2" opacity="0.35"/>
+  </g>
+  <!-- La Jolla cliffs silhouette -->
+  <path d="M0,560 L150,520 L290,545 L420,595 L0,680 Z" fill="#1e1b4b" opacity="0.88"/>
+  <path d="M1200,545 L1020,515 L880,555 L780,605 L1200,670 Z" fill="#1e1b4b" opacity="0.82"/>
+  <!-- Minimalist palm silhouettes -->
+  <g stroke="#0f172a" stroke-width="5" stroke-linecap="round" fill="none" opacity="0.9">
+    <path d="M135,550 Q145,480 160,430"/>
+    <path d="M160,430 Q125,418 100,438 M160,430 Q140,400 112,404 M160,430 Q192,410 218,430 M160,430 Q188,432 210,456"/>
+  </g>
+  <!-- Film grain badge -->
+  <g font-family="ui-monospace, monospace" font-size="18" fill="#ffffff" opacity="0.72">
+    <text x="48" y="756">LA JOLLA COVE · 32.8509° N, 117.2713° W</text>
+    <text x="1152" y="756" text-anchor="end">GOLDEN HOUR · 35MM</text>
+  </g>
+</svg>

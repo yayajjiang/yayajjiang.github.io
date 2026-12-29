@@ -1,0 +1,47 @@
+{
+  "seedNotes": [
+    {
+      "id": "seed-1",
+      "sticker": "🐣",
+      "author": "Yaya",
+      "message": "欢迎路过这个小角落！不需要登录，留下一句此刻的心情、一首歌、或者任何想对世界说的话吧 🤍",
+      "message_en": "Welcome to this quiet corner! No login needed — leave a thought, a song, or a gentle wish for the world 🤍",
+      "date": "2026-12-29",
+      "pinned": true
+    },
+    {
+      "id": "seed-2",
+      "sticker": "🕊️",
+      "author": "Anonymous",
+      "message": "愿每个认真生活的人都被温柔以待，Love & Peace ✨",
+      "message_en": "May everyone trying their best be met with gentleness. Love & Peace ✨",
+      "date": "2026-12-28"
+    }
+  ],
+  "fortuneNotes": [
+    {
+      "zh": "不必急着赶路，云也是慢慢飘过天空的。",
+      "en": "No need to rush — even clouds take their time crossing the sky."
+    },
+    {
+      "zh": "今天哪怕只完成了一件很小的小事，也值得给自己鼓鼓掌 🐣",
+      "en": "Even one tiny thing finished today deserves a quiet cheer 🐣"
+    },
+    {
+      "zh": "技术冰冷的时候，记得抬头看看真实的人、风和晚霞。",
+      "en": "When technology feels cold, look up at real people, wind, and sunset light."
+    },
+    {
+      "zh": "如果此刻有点累，就允许自己理直气壮地发呆十分钟 ☕",
+      "en": "If you're tired right now, give yourself permission to daydream for ten guilt-free minutes ☕"
+    },
+    {
+      "zh": "真诚永远是最稀缺、也最有穿透力的力量 🤍",
+      "en": "Sincerity is always the rarest and strongest signal 🤍"
+    },
+    {
+      "zh": "去打一场球、散一次步、吃一顿热乎饭，很多烦恼会在运动里散掉 🎾",
+      "en": "Play a match, take a walk, eat a warm meal — half of life's worries dissolve in motion 🎾"
+    }
+  ]
+}

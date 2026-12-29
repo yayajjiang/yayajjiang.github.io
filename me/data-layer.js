@@ -39,22 +39,24 @@
       return all.filter(p => p.category === category);
     },
 
-    async getPost(id) {
+    async getPost(id, lang) {
       const all = await loadAll();
       const found = all.find(p => String(p.id) === String(id));
       if (!found) return null;
 
       const post = Object.assign({}, found);
-      if (post.markdown && !post.content) {
+      const useEn = lang === 'en';
+      const mdPath = useEn && post.markdown_en ? post.markdown_en : post.markdown;
+      if (mdPath) {
         try {
-          const res = await fetch(post.markdown, { cache: 'no-cache' });
+          const res = await fetch(mdPath, { cache: 'no-cache' });
           if (res.ok) {
             post.content = await res.text();
           } else {
-            console.warn('Failed to fetch markdown:', post.markdown, res.status);
+            console.warn('Failed to fetch markdown:', mdPath, res.status);
           }
         } catch (err) {
-          console.warn('Exception fetching markdown:', post.markdown, err);
+          console.warn('Exception fetching markdown:', mdPath, err);
         }
       }
       return post;

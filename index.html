@@ -19,7 +19,9 @@
     <meta property="og:type" content="website" />
     <meta property="og:image" content="images/profile.png" />
     <meta name="twitter:card" content="summary" />
-    <link rel="icon" href="favicon.ico" />
+    <link rel="icon" type="image/svg+xml" href="images/yaya-duck-logo.svg" />
+    <link rel="alternate icon" href="favicon.ico" />
+    <link rel="apple-touch-icon" href="images/yaya-duck-192.png" />
 
     <!-- Prevent flash of wrong theme -->
     <script>
@@ -34,13 +36,13 @@
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@400;600;700&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet" />
 
     <!-- Custom Style -->
     <link rel="stylesheet" href="style.css" />
   </head>
 
-  <body id="body" class="aurora-home">
+  <body id="body" class="aurora-home" data-i18n-title="home.title">
     <!-- Scroll Progress Aurora Bar -->
     <div id="scroll-progress" class="scroll-progress" aria-hidden="true"></div>
 
@@ -51,22 +53,24 @@
       <div class="aurora-orb orb-3"></div>
     </div>
     <div class="aurora-grid-overlay" aria-hidden="true"></div>
+    <div class="film-grain-overlay" aria-hidden="true"></div>
     <canvas id="neural-canvas" aria-hidden="true"></canvas>
 
     <div id="main">
       <!-- Floating Glass Navigation -->
       <header class="top-nav">
         <a href="#" class="nav-brand" onclick="selectFilter('.highlight', true); return false;">
-          <span class="brand-dot"></span>
+          <img src="images/yaya-duck-logo.svg" class="brand-duck-logo" alt="Yaya Duck Logo" />
           <span>Yaya Jiang</span>
         </a>
         <div class="nav-actions">
           <div class="mode-switcher" role="navigation" aria-label="Site Mode">
-            <span class="mode-pill active">🎓 Academic</span>
-            <a href="me/" class="mode-pill duck-cursor" title="Switch to Yaya's Life Version">🐣 Life</a>
+            <span class="mode-pill active" data-i18n="nav.academic">🎓 Academic</span>
+            <a href="me/" class="mode-pill duck-cursor" data-i18n="nav.life" title="Switch to Yaya's Life Version">🐣 Life</a>
           </div>
           <button class="cmd-trigger" onclick="openCmdPalette()" aria-label="Open quick jump command palette" title="Quick Jump (⌘K / Ctrl+K)">⌘K</button>
-          <button id="theme-toggle" class="theme-toggle" onclick="toggleTheme()" aria-label="Toggle color theme" title="Switch Dark / Light Mode">
+          <button id="lang-toggle" class="lang-toggle" onclick="SiteI18n.toggleLang()" aria-label="Switch language" title="切换为中文">中</button>
+          <button id="theme-toggle" class="theme-toggle" onclick="toggleTheme(event)" aria-label="Toggle color theme" title="Switch Dark / Light Mode">
             <span id="theme-icon">🌙</span>
           </button>
         </div>
@@ -74,10 +78,23 @@
 
       <!-- Hero Bento Glass Card -->
       <section id="intro">
+        <span class="hud-corner hud-tl" aria-hidden="true"></span>
+        <span class="hud-corner hud-tr" aria-hidden="true"></span>
+        <span class="hud-corner hud-bl" aria-hidden="true"></span>
+        <span class="hud-corner hud-br" aria-hidden="true"></span>
         <div id="intro-text">
-          <div class="hero-greeting">
-            <span class="status-pulse"></span>
-            <span>AI Agents &amp; ML Systems · M.S. CS '26 @ UC San Diego</span>
+          <div class="hero-telemetry-row">
+            <div class="hero-greeting">
+              <span class="status-pulse"></span>
+              <span data-i18n="home.greeting">AI Agents &amp; ML Systems · M.S. CS '26 @ UC San Diego</span>
+            </div>
+            <span class="hero-coord-tag">
+              <span data-i18n="home.location">📍 Beijing, China</span>
+              <span class="hero-clock-sep">·</span>
+              <span id="beijing-clock" class="hero-clock">--:-- CST</span>
+              <span class="hero-clock-sep">·</span>
+              <span id="beijing-greeting" class="hero-greeting-time"></span>
+            </span>
           </div>
 
           <div class="hero-title-row">
@@ -87,34 +104,47 @@
             </span>
           </div>
 
-          <div class="typewriter-line" aria-live="polite">
-            <span class="typewriter-prefix">&gt;_</span>
-            <span id="typewriter-text">Building AI Agents &amp; Modular Skills</span>
-            <span class="typewriter-caret" aria-hidden="true"></span>
+          <p class="art-motto" data-i18n-html="home.artMotto">
+            Where <em>neural systems</em> meet <em>human craft</em>.
+          </p>
+
+          <!-- Kimi-Style Minimal Explore Bar -->
+          <div class="kimi-explore-wrap">
+            <form class="kimi-prompt-bar" onsubmit="openCmdWithQuery(this); return false;">
+              <span class="kimi-spark" aria-hidden="true">✦</span>
+              <input type="text" class="kimi-prompt-input" data-i18n-placeholder="home.kimi.placeholder" placeholder="Explore papers, open source, essays, or jump anywhere..." autocomplete="off" />
+              <button type="submit" class="kimi-prompt-submit" aria-label="Quick jump">⌘K</button>
+            </form>
+            <div class="kimi-quick-chips">
+              <button type="button" class="kimi-chip" onclick="selectFilter('.publication', true)" data-i18n="home.kimi.c1">💡 Featured Papers</button>
+              <button type="button" class="kimi-chip" onclick="selectFilter('.projects', true)" data-i18n="home.kimi.c2">🚀 SkillsBench &amp; PaperTrace</button>
+              <button type="button" class="kimi-chip" onclick="selectFilter('.writing', true)" data-i18n="home.kimi.c3">✍️ Latest Essays</button>
+              <a class="kimi-chip" href="me/" data-i18n="home.kimi.c4">🐣 Visit Life Space</a>
+            </div>
           </div>
 
-          <p class="hero-lead">
+          <p class="hero-lead" data-i18n-html="home.lead1">
             Hi! I'm <strong>Yaya (Jinya Jiang)</strong>, an AI researcher &amp; engineer building <strong>AI Agents and Efficient LLM Systems</strong>. I earned my <strong>M.S. in Computer Science (Machine Learning)</strong> from <a href="https://ucsd.edu/" target="_blank" rel="noopener">UC San Diego</a> in June 2026 and my B.S. in Computer Science (Minor in Mathematics) at UCSD in 2024.
           </p>
 
-          <p class="hero-lead">
+          <p class="hero-lead" data-i18n-html="home.lead2">
             My work focuses on <strong>agentic capabilities, skills &amp; long-horizon evaluation</strong> (<a href="https://github.com/benchflow-ai/skillsbench" target="_blank" rel="noopener">SkillsBench</a>, <a href="https://scitra.org" target="_blank" rel="noopener">SciTra</a>, <a href="https://github.com/yayajjiang/PaperTrace" target="_blank" rel="noopener">PaperTrace</a>, <a href="https://arxiv.org/abs/2602.00169" target="_blank" rel="noopener">Scientific Agents</a>) and <strong>multi-agent &amp; high-throughput LLM serving systems</strong> (<a href="https://arxiv.org/search/?query=Multi-Agent+LLM+Serving+Is+a+Full-Stack+Problem&amp;searchtype=title" target="_blank" rel="noopener">Multi-Agent LLM Serving</a>, <a href="https://arxiv.org/abs/2606.02544" target="_blank" rel="noopener">SimSD @ NeurIPS '26</a>), alongside <a href="https://aclanthology.org/2024.emnlp-main.841/" target="_blank" rel="noopener">weakly-supervised NLP</a> and human-centered computing education.
           </p>
 
           <div class="interest-tags">
-            <span class="interest-tag">🤖 AI Agents &amp; Agent Skills</span>
-            <span class="interest-tag">🖧 Multi-Agent LLM Systems</span>
-            <span class="interest-tag">🧭 Agent Benchmarks &amp; Trajectories</span>
-            <span class="interest-tag">⚡ Efficient LLM Inference</span>
-            <span class="interest-tag">🎓 Human-AI &amp; Education</span>
+            <span class="interest-tag" data-i18n="home.tag1">🤖 AI Agents &amp; Agent Skills</span>
+            <span class="interest-tag" data-i18n="home.tag2">🖧 Multi-Agent LLM Systems</span>
+            <span class="interest-tag" data-i18n="home.tag3">🧭 Agent Benchmarks &amp; Trajectories</span>
+            <span class="interest-tag" data-i18n="home.tag4">⚡ Efficient LLM Inference</span>
+            <span class="interest-tag" data-i18n="home.tag5">🎓 Human-AI &amp; Education</span>
           </div>
 
           <!-- Expandable Bio Drawer -->
           <div id="more-bio" class="drawer-box">
-            <p>
+            <p data-i18n-html="home.bio1">
               At UC San Diego, I worked with Prof. <a href="https://shangjingbo1226.github.io/" target="_blank" rel="noopener">Jingbo Shang</a> in the Shang Data Lab (beginning through the <a href="https://ersp.ucsd.edu/home" target="_blank" rel="noopener">ERSP</a> program) on LLM efficiency, multi-agent systems, and weakly-supervised NLP, as well as with Prof. <a href="https://sites.google.com/ucsd.edu/alvarado/home" target="_blank" rel="noopener">Christine Alvarado</a> and Prof. <a href="https://datascience.ucsd.edu/people/soohyun-nam-liao/" target="_blank" rel="noopener">Soohyun Nam Liao</a> on data-driven learning systems.
             </p>
-            <p style="margin-top: 0.6rem;">
+            <p style="margin-top: 0.6rem;" data-i18n-html="home.bio2">
               In industry and open source, I worked as a Jr. Applied Scientist Intern at <strong>Amazon</strong> (2025–2026) and a Software Engineer Intern at <strong>Meituan</strong> (2024), while actively building open-source agent evaluation harnesses and modular coding-agent skill ecosystems.
             </p>
           </div>
@@ -131,7 +161,7 @@
                 <button class="copy-chip" onclick="copyText('yayajinyajiang@gmail.com', this)">Copy</button>
               </div>
               <div class="contact-row">
-                <span>📍 San Diego / Bay Area, CA</span>
+                <span data-i18n="home.contact.loc">📍 Beijing, China</span>
               </div>
             </div>
           </div>
@@ -140,11 +170,11 @@
           <div class="social-links">
             <button id="btn-bio" class="social-btn" onclick="toggleDrawer('more-bio', 'btn-bio')">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
-              <span>Bio</span>
+              <span data-i18n="home.btn.bio">Bio</span>
             </button>
             <button id="btn-contact" class="social-btn" onclick="toggleDrawer('more-contact', 'btn-contact')">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
-              <span>Contact</span>
+              <span data-i18n="home.btn.contact">Contact</span>
             </button>
             <a class="social-btn" href="https://github.com/yayajjiang" target="_blank" rel="noopener">
               <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.09 3.29 9.4 7.86 10.92.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.18-3.09-.12-.29-.51-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11.02 11.02 0 0 1 5.78 0c2.2-1.49 3.16-1.18 3.16-1.18.63 1.59.24 2.76.12 3.05.74.81 1.18 1.83 1.18 3.09 0 4.41-2.69 5.38-5.26 5.67.41.36.78 1.06.78 2.14 0 1.55-.01 2.79-.01 3.17 0 .31.21.68.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg>
@@ -158,13 +188,13 @@
               <svg viewBox="0 0 24 24" fill="currentColor"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77Z"/></svg>
               <span>LinkedIn</span>
             </a>
-            <button class="social-btn" onclick="selectFilter('.projects')">
+            <button class="social-btn" onclick="selectFilter('.projects', true)">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
-              <span>Open Source</span>
+              <span data-i18n="home.btn.os">Open Source</span>
             </button>
-            <button class="social-btn" onclick="selectFilter('.cv')">
+            <button class="social-btn" onclick="selectFilter('.cv', true)">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
-              <span>CV</span>
+              <span data-i18n="home.btn.cv">CV</span>
             </button>
           </div>
         </div>
@@ -185,19 +215,36 @@
         </div>
       </section>
 
+      <!-- Human-Centered Neural Network ("Love & Peace") -->
+      <section id="people-network-stage" class="people-net-stage" aria-label="Human-Centered Neural Network">
+        <div class="people-net-header">
+          <div>
+            <div class="people-net-eyebrow" data-i18n="home.people.eyebrow">HUMAN-CENTERED NEURAL NETWORK · LOVE &amp; PEACE</div>
+            <h2 class="people-net-title" data-i18n="home.people.title">Technology Begins &amp; Ends with People</h2>
+            <p class="people-net-sub" data-i18n="home.people.sub">A neural network for human needs and feelings — from empathy and listening to warmth, love, and peace. Click any node to send a wave forward.</p>
+          </div>
+          <div class="people-net-filters">
+            <button type="button" class="people-filter-pill active" data-love-pulse data-i18n="home.people.pulseBtn">✦ Send Warmth</button>
+          </div>
+        </div>
+        <canvas class="people-net-canvas"></canvas>
+        <div class="people-net-detail" aria-live="polite"></div>
+      </section>
+
       <!-- Segmented Glass Filter Tabs -->
       <div class="filter-bar-wrap">
         <div id="filters" class="button-group" role="tablist" aria-label="Content Sections">
-          <button class="button is-checked" data-filter=".highlight">🔥 News</button>
-          <button class="button" data-filter=".publication">💡 Pubs <span class="tab-count">6</span></button>
-          <button class="button" data-filter=".projects">🚀 Open Source <span class="tab-count">6</span></button>
-          <button class="button" data-filter=".intern">👩‍💻 Experience</button>
-          <button class="button" data-filter=".edu">🎓 Edu</button>
-          <button class="button" data-filter=".service">📚 Service</button>
-          <button class="button" data-filter=".cv">📃 CV</button>
-          <button class="button" data-filter=".misc">🧩 Misc</button>
-          <button class="button" data-filter=".links">🔗 Links</button>
-          <button class="button" data-filter="*">✨ All</button>
+          <button class="button is-checked" data-filter=".highlight" data-i18n="home.tab.news">🔥 News</button>
+          <button class="button" data-filter=".publication" data-i18n-html="home.tab.pubs">💡 Pubs <span class="tab-count">6</span></button>
+          <button class="button" data-filter=".projects" data-i18n-html="home.tab.os">🚀 Open Source <span class="tab-count">6</span></button>
+          <button class="button" data-filter=".writing" data-i18n="home.tab.writing">✍️ Writing</button>
+          <button class="button" data-filter=".intern" data-i18n="home.tab.exp">👩‍💻 Experience</button>
+          <button class="button" data-filter=".edu" data-i18n="home.tab.edu">🎓 Edu</button>
+          <button class="button" data-filter=".service" data-i18n="home.tab.service">📚 Service</button>
+          <button class="button" data-filter=".cv" data-i18n="home.tab.cv">📃 CV</button>
+          <button class="button" data-filter=".misc" data-i18n="home.tab.misc">🧩 Misc</button>
+          <button class="button" data-filter=".links" data-i18n="home.tab.links">🔗 Links</button>
+          <button class="button" data-filter="*" data-i18n="home.tab.all">✨ All</button>
         </div>
       </div>
 
@@ -206,12 +253,12 @@
 
         <!-- ==================== NEWS / HIGHLIGHTS ==================== -->
         <div class="list-item all-only-heading" data-all-only="true">
-          <h2>🔥 Latest News</h2>
+          <h2 data-i18n="home.sec.news">🔥 Latest News</h2>
         </div>
 
         <div class="list-item highlight is-new" data-category="highlight">
           <span class="news-date-pill">2026.11</span>
-          <div class="description">
+          <div class="description" data-i18n-html="home.news.1">
             <span class="news-tag-new">Agent Sys</span>
             🖧 New preprint <strong>"Multi-Agent LLM Serving Is a Full-Stack Problem: A Small Step Towards Algorithm–System Co-Design"</strong> is out! Check it out on <a href="https://arxiv.org/search/?query=Multi-Agent+LLM+Serving+Is+a+Full-Stack+Problem&amp;searchtype=title" target="_blank" rel="noopener">arXiv</a> / <a href="https://openreview.net/search?term=Multi-Agent+LLM+Serving+Is+a+Full-Stack+Problem" target="_blank" rel="noopener">OpenReview</a>.
           </div>
@@ -219,7 +266,7 @@
 
         <div class="list-item highlight is-new" data-category="highlight">
           <span class="news-date-pill">2026.10</span>
-          <div class="description">
+          <div class="description" data-i18n-html="home.news.2">
             <span class="news-tag-new">New</span>
             🎉 Our paper <strong>"Better Plans, Better Outcomes: Integrating Historical Data into Student Planning in a Computing Course"</strong> has been accepted to <strong>SIGCSE TS 2027</strong>! Check out the preprint <a href="https://arxiv.org/abs/2611.05143" target="_blank" rel="noopener">here</a>.
           </div>
@@ -227,7 +274,7 @@
 
         <div class="list-item highlight is-new" data-category="highlight">
           <span class="news-date-pill">2026.09</span>
-          <div class="description">
+          <div class="description" data-i18n-html="home.news.3">
             <span class="news-tag-new">New</span>
             🎉 Our paper <strong>"SimSD: Simple Speculative Decoding in Diffusion Language Models"</strong> has been accepted to <strong>NeurIPS 2026</strong>! Check out the <a href="https://arxiv.org/abs/2606.02544" target="_blank" rel="noopener">paper</a> and <a href="https://github.com/airevo2/SimSD-release" target="_blank" rel="noopener">code</a>.
           </div>
@@ -235,7 +282,7 @@
 
         <div class="list-item highlight is-new" data-category="highlight">
           <span class="news-date-pill">2026.07</span>
-          <div class="description">
+          <div class="description" data-i18n-html="home.news.4">
             <span class="news-tag-new">Agent</span>
             🛠️ Released <a href="https://github.com/yayajjiang/PaperTrace" target="_blank" rel="noopener"><strong>PaperTrace</strong></a> — interactive bilingual ML paper deep-dives paired with modular <strong>Claude Code Agent Skills</strong> for autonomous research tracking and synthesis, alongside contributions to <a href="https://scitra.org" target="_blank" rel="noopener"><strong>SciTra</strong></a>!
           </div>
@@ -243,70 +290,70 @@
 
         <div class="list-item highlight is-new" data-category="highlight">
           <span class="news-date-pill">2026.06</span>
-          <div class="description">
+          <div class="description" data-i18n-html="home.news.5">
             🎓 Graduated with my <strong>M.S. in Computer Science (Machine Learning)</strong> from <strong>UC San Diego</strong>!
           </div>
         </div>
 
         <div class="list-item highlight is-new" data-category="highlight">
           <span class="news-date-pill">2026.02</span>
-          <div class="description">
+          <div class="description" data-i18n-html="home.news.6">
             🤖 Contributed containerized agent tasks &amp; evaluation tooling to <a href="https://github.com/benchflow-ai/skillsbench" target="_blank" rel="noopener"><strong>SkillsBench</strong></a> (<a href="https://arxiv.org/abs/2602.12670" target="_blank" rel="noopener">arXiv:2602.12670</a>) and co-authored <a href="https://arxiv.org/abs/2602.00169" target="_blank" rel="noopener"><strong>Towards Agentic Intelligence for Materials Science</strong></a>!
           </div>
         </div>
 
         <div class="list-item highlight" data-category="highlight">
           <span class="news-date-pill">2025.06</span>
-          <div class="description">
+          <div class="description" data-i18n-html="home.news.7">
             🏅 Selected for the 2025 <a href="https://cseaabscholarships.ucsd.edu/home" target="_blank" rel="noopener">CSE Alumni Advisory Board Leadership Scholarship</a> at UC San Diego!
           </div>
         </div>
 
         <div class="list-item highlight" data-category="highlight">
           <span class="news-date-pill">2024.11</span>
-          <div class="description">
+          <div class="description" data-i18n-html="home.news.8">
             ✈️ Attended <strong>EMNLP 2024</strong> (November 12–16, 2024) in Miami, Florida, USA!
           </div>
         </div>
 
         <div class="list-item highlight" data-category="highlight">
           <span class="news-date-pill">2024.09</span>
-          <div class="description">
+          <div class="description" data-i18n-html="home.news.9">
             🎉 One paper accepted by <strong>EMNLP 2024</strong>! Check it out <a href="https://aclanthology.org/2024.emnlp-main.841/" target="_blank" rel="noopener">here</a>.
           </div>
         </div>
 
         <div class="list-item highlight" data-category="highlight">
           <span class="news-date-pill">2024.09</span>
-          <div class="description">
+          <div class="description" data-i18n-html="home.news.10">
             🚀 Started my M.S. in Computer Science (CS75 — Artificial Intelligence / Machine Learning track) at UC San Diego!
           </div>
         </div>
 
         <div class="list-item highlight" data-category="highlight">
           <span class="news-date-pill">2024.03</span>
-          <div class="description">
+          <div class="description" data-i18n-html="home.news.11">
             🎤 Attended and volunteered at <strong>SIGCSE 2024</strong> (March 20–23, 2024) in Portland, Oregon, USA!
           </div>
         </div>
 
         <div class="list-item highlight" data-category="highlight">
           <span class="news-date-pill">2023.10</span>
-          <div class="description">
+          <div class="description" data-i18n-html="home.news.12">
             🎉 One paper accepted by <strong>SIGCSE 2024</strong>! Check it out <a href="https://dl.acm.org/doi/10.1145/3626252.3630956" target="_blank" rel="noopener">here</a>.
           </div>
         </div>
 
         <div class="list-item highlight" data-category="highlight">
           <span class="news-date-pill">2021.09</span>
-          <div class="description">
+          <div class="description" data-i18n-html="home.news.13">
             🌊 Started my B.S. in Computer Science at UC San Diego!
           </div>
         </div>
 
         <!-- ==================== PUBLICATIONS ==================== -->
         <div class="list-item all-only-heading" data-all-only="true">
-          <h2>💡 Publications</h2>
+          <h2 data-i18n="home.sec.pubs">💡 Publications</h2>
         </div>
 
         <!-- Pub 0: Multi-Agent LLM Serving (arXiv 2026) -->
@@ -326,7 +373,7 @@
               <p class="pub-authors">
                 Zhongkai Yu, <span class="author-me">Jinya Jiang</span>, Longtian Bao, Junxia Cui, Jingyi Zhang, Zhengan Cheng, Zaifeng Pan, Jingbo Shang, Yufei Ding
               </p>
-              <p class="pub-summary">
+              <p class="pub-summary" data-i18n="home.pub0.sum">
                 Formulates multi-agent LLM workflows as typed graphs paired with a phase-aware cost model (capturing prefill bursts, KV-cache residency, and fan-in barrier slack), enabling static runtime optimizations (up to 2.42× faster TTFT) and dynamic graph rewrites.
               </p>
               <div class="pub-actions">
@@ -364,7 +411,7 @@
               <p class="pub-authors">
                 Jiaen Yu, <span class="author-me">Jinya Jiang</span>, Soohyun Nam Liao
               </p>
-              <p class="pub-summary">
+              <p class="pub-summary" data-i18n="home.pub1.sum">
                 Embeds cohort-level historical effort &amp; difficulty benchmarks into the CompassX workflow across 252 students, driving realistic milestone planning, higher plan adherence, and stronger programming &amp; exam outcomes.
               </p>
               <div class="pub-actions">
@@ -402,7 +449,7 @@
               <p class="pub-authors">
                 Junxia Cui, Haotian Ye, Runchu Tian, Hongcan Guo, <span class="author-me">Jinya Jiang</span>, Haoru Li, Chaojie Ren, Yiming Huang, Kaijie Zhu, Zhongkai Yu, Kun Zhou, Jingbo Shang
               </p>
-              <p class="pub-summary">
+              <p class="pub-summary" data-i18n="home.pub2.sum">
                 Introduces a training-free temporal causal attention mask and RoPE alignment that enables plug-and-play token-level speculative decoding in diffusion LLMs with up to 7.46× throughput acceleration.
               </p>
               <div class="pub-actions">
@@ -441,7 +488,7 @@
               <p class="pub-authors">
                 Huan Zhang, Yizhan Li, Wenhao Huang, Ziyu Hou, Yu Song, Xuye Liu, Farshid Effaty, <span class="author-me">Jinya Jiang</span>, Sifan Wu, Qianggang Ding, Izumi Takahara, Leonard R. MacGillivray, Teruyasu Mizoguchi, Tianshu Yu, Lizi Liao, Yuyu Luo, Yu Rong, Jia Li, Ying Diao, Heng Ji, Bang Liu
               </p>
-              <p class="pub-summary">
+              <p class="pub-summary" data-i18n="home.pub3.sum">
                 Establishes a full-stack agentic framework for scientific discovery—bridging multimodal foundation models, hypothesis generation, uncertainty-aware experiment planning, simulation tools, and closed-loop lab execution.
               </p>
               <div class="pub-actions">
@@ -479,7 +526,7 @@
               <p class="pub-authors">
                 Xintong Li, <span class="author-me">Jinya Jiang</span>, Ria Dharmani, Jayanth Srinivasa, Gaowen Liu, Jingbo Shang
               </p>
-              <p class="pub-summary">
+              <p class="pub-summary" data-i18n-html="home.pub4.sum">
                 Pioneered <strong>X-MLClass</strong>, discovering emerging long-tail label spaces directly from raw unlabeled corpora via LLM keyphrase clustering and zero-shot entailment refinement—expanding label space coverage by <strong>40%</strong> over traditional methods.
               </p>
               <div class="pub-actions">
@@ -540,7 +587,7 @@
 
         <!-- ==================== OPEN SOURCE & PROJECTS ==================== -->
         <div class="list-item all-only-heading" data-all-only="true">
-          <h2>🚀 Open Source &amp; Projects</h2>
+          <h2 data-i18n="home.sec.os">🚀 Open Source &amp; Projects</h2>
         </div>
 
         <!-- Project 1: SkillsBench -->
@@ -558,7 +605,7 @@
                 <a href="https://github.com/benchflow-ai/skillsbench" target="_blank" rel="noopener">SkillsBench: Benchmarking How Well Agent Skills Work Across Diverse Tasks</a>
               </h3>
               <div class="meta-subtitle" style="margin-bottom: 0.1rem;">Task &amp; Code Contributor · 2026</div>
-              <p class="pub-summary">
+              <p class="pub-summary" data-i18n-html="home.proj1.sum">
                 An open-source evaluation benchmark treating modular <strong>Agent Skills</strong> (procedural instructions, scripts, and domain references mounted at inference time) as first-class artifacts across containerized tasks—demonstrating +16.2% higher agent pass rates with curated skills.
               </p>
               <div class="pub-actions">
@@ -585,7 +632,7 @@
                 <a href="https://github.com/yayajjiang/PaperTrace" target="_blank" rel="noopener">PaperTrace: Interactive ML Paper Deep-Dives &amp; Autonomous Research Agent Skills</a>
               </h3>
               <div class="meta-subtitle" style="margin-bottom: 0.1rem;">Author · Open-Source Agentic Research Workflow · 2026</div>
-              <p class="pub-summary">
+              <p class="pub-summary" data-i18n-html="home.proj2.sum">
                 Combines bilingual interactive visual walkthroughs of frontier AI papers with 5 modular <strong>Claude Code Agent Skills</strong> (<code>papertrace-deep-dive</code>, <code>ai-research</code>, <code>daily-digest</code>, <code>weekly-research-narrative</code>, <code>research-signal-curator</code>) for anti-hallucination research curation and experiment design.
               </p>
               <div class="cmd-snippet">
@@ -614,7 +661,7 @@
                 <a href="https://scitra.org" target="_blank" rel="noopener">SciTra: Cost-Aware Science Trajectory Evaluation Framework</a>
               </h3>
               <div class="meta-subtitle" style="margin-bottom: 0.1rem;">Open Community &amp; Task Evaluation Ecosystem · 2026</div>
-              <p class="pub-summary">
+              <p class="pub-summary" data-i18n="home.proj3.sum">
                 Standardizes trajectory representations, agent-neutral Docker workspaces, and deterministic rubric scoring for long-horizon scientific AI agents—jointly benchmarking task quality against wall-clock time, API spend, and token/compute budgets.
               </p>
               <div class="pub-actions">
@@ -639,7 +686,7 @@
                 <a href="https://arxiv.org/abs/2611.05143" target="_blank" rel="noopener">CompassX Learning Platform · UC San Diego</a>
               </h3>
               <div class="meta-subtitle" style="margin-bottom: 0.1rem;">Web Developer &amp; Researcher · Nov. 2024 – 2026</div>
-              <p class="pub-summary">
+              <p class="pub-summary" data-i18n="home.proj4.sum">
                 Co-developed CompassX, an interactive learning platform fostering metacognitive study behaviors—including historical-data-guided assignment planning, progress monitoring, and self-evaluation—deployed across 250+ undergraduate CS students.
               </p>
               <div class="pub-actions">
@@ -664,7 +711,7 @@
                 <a href="https://ersp.ucsd.edu/" target="_blank" rel="noopener">Efficient Document Processing · ERSP, UC San Diego</a>
               </h3>
               <div class="meta-subtitle" style="margin-bottom: 0.1rem;">Undergraduate ML Researcher &amp; Web Dev · Sep. 2022 – Sep. 2023</div>
-              <p class="pub-summary">
+              <p class="pub-summary" data-i18n-html="home.proj5.sum">
                 Fine-tuned <strong>BERT, RoBERTa, and LayoutLM</strong> QA models and deployed a Flask application for UCSD's International Students &amp; Programs Office (ISPO) to highlight critical fields in offer letters, plus contributed to the layout-preserving PDF annotation platform <strong>DOCMASTER</strong>.
               </p>
               <div class="pub-actions">
@@ -690,16 +737,38 @@
                 <a href="images/kaggle_top3.svg" target="_blank" rel="noopener">Taxi Ride Duration Prediction · Deep Learning &amp; Ensemble</a>
               </h3>
               <div class="meta-subtitle" style="margin-bottom: 0.1rem;">Deep Learning Developer · UC San Diego · Mar. 2023 – Jun. 2023</div>
-              <p class="pub-summary">
+              <p class="pub-summary" data-i18n-html="home.proj6.sum">
                 Engineered Haversine distance and cyclic time features, combined an <strong>embedding-layer MLP</strong> with Random Forest and an ensemble of <strong>6,240 hyperparameter-tuned XGBoost regressors</strong>, and introduced validation-based voting to handle extreme trips—achieving a <strong>Top-3 finish</strong>.
               </p>
             </div>
           </div>
         </div>
 
+        <!-- ==================== ESSAYS & WRITING (AUTO-SYNCED FROM /me/) ==================== -->
+        <div class="list-item all-only-heading" data-all-only="true">
+          <h2 data-i18n="home.sec.writing">✍️ Essays &amp; Long-Form Writing</h2>
+        </div>
+
+        <div class="list-item writing" data-category="writing">
+          <div class="glass-card home-writing-shell">
+            <div class="home-writing-header">
+              <div>
+                <div class="home-writing-eyebrow" data-i18n="home.writing.eyebrow">EDITORIAL MONOGRAPH // ESSAYS &amp; RESEARCH NOTES</div>
+                <h3 class="home-writing-title" data-i18n="home.writing.title">Writing in the Era of Long-Form Blogs</h3>
+                <p class="card-desc" data-i18n="home.writing.desc">Deep essays on AI agents, information theory, research craft, and interdisciplinary thinking — auto-synced from static Markdown.</p>
+              </div>
+              <div class="home-writing-actions">
+                <a class="action-chip" href="me/articles.html" data-i18n="home.writing.openAll" style="background: var(--accent-gradient); color: #fff !important; border-color: transparent;">Open Editorial Magazine →</a>
+                <a class="action-chip" href="me/zpd.html" data-i18n="home.writing.openZpd">🧠 ZPD Frontier</a>
+              </div>
+            </div>
+            <div id="home-writing-feed" class="home-writing-feed"></div>
+          </div>
+        </div>
+
         <!-- ==================== INTERNSHIPS ==================== -->
         <div class="list-item all-only-heading" data-all-only="true">
-          <h2>👩‍💻 Industry Experience</h2>
+          <h2 data-i18n="home.sec.exp">👩‍💻 Industry Experience</h2>
         </div>
 
         <div class="list-item intern" data-category="intern">
@@ -710,7 +779,7 @@
             <div class="card-info">
               <h3><a href="https://www.amazon.com/" target="_blank" rel="noopener">Amazon</a></h3>
               <div class="meta-subtitle">Jr. Applied Scientist Intern · San Diego, CA · Jun. 2025 – Jun. 2026</div>
-              <p class="card-desc">Applied machine learning, LLM agent workflows, and large-scale modeling &amp; experimentation.</p>
+              <p class="card-desc" data-i18n="home.exp.amazon">Applied machine learning, LLM agent workflows, and large-scale modeling &amp; experimentation.</p>
             </div>
           </div>
         </div>
@@ -723,14 +792,14 @@
             <div class="card-info">
               <h3><a href="https://www.meituan.com/en-US/about-us" target="_blank" rel="noopener">Meituan</a></h3>
               <div class="meta-subtitle">Software Engineer Intern · Beijing · Jun. 2024 – Sep. 2024</div>
-              <p class="card-desc">Shipped a real-time React/Redux update platform (<strong>+300% productivity</strong>, <strong>−80% data update time</strong>), engineered accessible dynamic font scaling across core user journeys, and built Appium automated test suites for price-label validation.</p>
+              <p class="card-desc" data-i18n-html="home.exp.meituan">Shipped a real-time React/Redux update platform (<strong>+300% productivity</strong>, <strong>−80% data update time</strong>), engineered accessible dynamic font scaling across core user journeys, and built Appium automated test suites for price-label validation.</p>
             </div>
           </div>
         </div>
 
         <!-- ==================== EDUCATION ==================== -->
         <div class="list-item all-only-heading" data-all-only="true">
-          <h2>🎓 Education</h2>
+          <h2 data-i18n="home.sec.edu">🎓 Education</h2>
         </div>
 
         <div class="list-item edu" data-category="edu">
@@ -751,13 +820,13 @@
 
         <!-- ==================== TEACHING & SERVICE ==================== -->
         <div class="list-item service section-heading-item" data-category="service">
-          <div class="service-impact-pill">
+          <div class="service-impact-pill" data-i18n="home.service.impact">
             ✨ 200+ Lab &amp; Office Hours · 400+ Student Issues Resolved · Python / Java / C
           </div>
         </div>
 
         <div class="list-item service section-heading-item" data-category="service">
-          <h2>👩‍🏫 Teaching Assistant</h2>
+          <h2 data-i18n="home.service.ta">👩‍🏫 Teaching Assistant</h2>
         </div>
 
         <div class="list-item service" data-category="service">
@@ -779,7 +848,7 @@
         </div>
 
         <div class="list-item service section-heading-item" data-category="service">
-          <h2>💡 Undergraduate Tutor</h2>
+          <h2 data-i18n="home.service.tutor">💡 Undergraduate Tutor</h2>
         </div>
 
         <div class="list-item service" data-category="service">
@@ -802,7 +871,7 @@
 
         <!-- ==================== CV ==================== -->
         <div class="list-item all-only-heading" data-all-only="true">
-          <h2>📃 Curriculum Vitae</h2>
+          <h2 data-i18n="home.sec.cv">📃 Curriculum Vitae</h2>
         </div>
 
         <div class="list-item cv" data-category="cv">
@@ -822,7 +891,7 @@
 
         <!-- ==================== MISC ==================== -->
         <div class="list-item all-only-heading" data-all-only="true">
-          <h2>🧩 Life &amp; Coffee Chat</h2>
+          <h2 data-i18n="home.sec.misc">🧩 Life &amp; Coffee Chat</h2>
         </div>
 
         <div class="list-item misc" data-category="misc">
@@ -830,28 +899,28 @@
             <div class="life-portal-card">
               <div class="life-portal-header">
                 <div>
-                  <h3 style="font-size: 1.2rem; font-weight: 800; margin-bottom: 0.2rem;">🐣 Explore My Life Version</h3>
-                  <p class="card-desc" style="font-size: 0.9rem;">Beyond research &amp; papers — sports logs, what I'm actively learning, personal essays, books, and daily snapshots.</p>
+                  <h3 style="font-size: 1.2rem; font-weight: 800; margin-bottom: 0.2rem;" data-i18n="home.misc.portalTitle">🐣 Explore My Life Version</h3>
+                  <p class="card-desc" style="font-size: 0.9rem;" data-i18n="home.misc.portalDesc">Beyond research &amp; papers — 3D footprint globe, activity calendar, sports logs, what I'm exploring, and personal essays.</p>
                 </div>
-                <a class="action-chip" href="me/" style="background: linear-gradient(135deg, #f97316, #ec4899); color: #fff !important; border-color: transparent;">Enter Life Space →</a>
+                <a class="action-chip" href="me/" data-i18n="home.misc.portalBtn" style="background: linear-gradient(135deg, #f97316, #ec4899); color: #fff !important; border-color: transparent;">Enter Life Space →</a>
               </div>
               <div class="life-portal-chips">
-                <a class="life-portal-chip duck-cursor" href="me/sports.html">🏃‍♀️ Sports</a>
-                <a class="life-portal-chip duck-cursor" href="me/exploring.html">🧭 Exploring &amp; Learning</a>
-                <a class="life-portal-chip duck-cursor" href="me/articles.html">✍️ Personal Blog</a>
-                <a class="life-portal-chip duck-cursor" href="me/reading.html">📚 Reading</a>
-                <a class="life-portal-chip duck-cursor" href="me/life.html">🌿 Daily Life</a>
+                <a class="life-portal-chip duck-cursor" href="me/sports.html" data-i18n="life.nav.sports">🏃‍♀️ Sports</a>
+                <a class="life-portal-chip duck-cursor" href="me/exploring.html" data-i18n="life.nav.exploring">🧭 Exploring</a>
+                <a class="life-portal-chip duck-cursor" href="me/articles.html" data-i18n="life.nav.articles">✍️ Blog</a>
+                <a class="life-portal-chip duck-cursor" href="me/reading.html" data-i18n="life.nav.reading">📚 Reading</a>
+                <a class="life-portal-chip duck-cursor" href="me/life.html" data-i18n="life.nav.daily">🌿 Daily</a>
               </div>
             </div>
             <div>
-              <h3 style="font-size: 1.18rem; font-weight: 700; margin-bottom: 0.45rem;">🏓 Life &amp; Hobbies</h3>
-              <p class="card-desc">
+              <h3 style="font-size: 1.18rem; font-weight: 700; margin-bottom: 0.45rem;" data-i18n="home.misc.hobbiesTitle">🏓 Life &amp; Hobbies</h3>
+              <p class="card-desc" data-i18n="home.misc.hobbiesDesc">
                 Outside of research and coding, I love racket sports and staying active—table tennis, badminton, tennis, and skating! I also enjoy hiking, traveling 🌏️, and photography 📷.
               </p>
             </div>
             <div style="width: 100%; margin-top: 0.5rem;">
-              <h3 style="font-size: 1.18rem; font-weight: 700; margin-bottom: 0.35rem;">☕ Coffee Chat?</h3>
-              <p class="card-desc" style="margin-bottom: 1rem;">
+              <h3 style="font-size: 1.18rem; font-weight: 700; margin-bottom: 0.35rem;" data-i18n="home.misc.chatTitle">☕ Coffee Chat?</h3>
+              <p class="card-desc" style="margin-bottom: 1rem;" data-i18n="home.misc.chatDesc">
                 I'm always happy to chat about AI agents, research, grad school, or anything fun—feel free to grab a time slot below!
               </p>
               <!-- Calendly inline widget begin -->
@@ -864,12 +933,12 @@
 
         <!-- ==================== FRIENDS / LINKS ==================== -->
         <div class="list-item all-only-heading" data-all-only="true">
-          <h2>🔗 Friends</h2>
+          <h2 data-i18n="home.sec.friends">🔗 Friends</h2>
         </div>
 
         <div class="list-item links" data-category="links">
           <div class="glass-card" style="flex-direction: column; width: 100%;">
-            <h3 style="font-size: 1.15rem; font-weight: 700;">✨ Friends Around the Web</h3>
+            <h3 style="font-size: 1.15rem; font-weight: 700;" data-i18n="home.friends.title">✨ Friends Around the Web</h3>
             <div class="friends-grid">
               <a href="https://eleanor825.github.io/" target="_blank" rel="noopener" class="friend-glass-card">
                 <img src="friends/huanzhang.jpg" class="friend-avatar" alt="Huan Zhang (Eleanor)" />
@@ -909,7 +978,15 @@
         </ol>
         <div class="footer-bottom">
           <span>© 2026 Yaya (Jinya Jiang)</span>
-          <span>Last updated: Dec 2026</span>
+          <div class="highfive-wrap">
+            <button type="button" id="highfive-btn" class="highfive-btn">
+              <span>✋</span>
+              <span data-i18n="home.footer.highfive">High-Five</span>
+              <span id="highfive-count" class="highfive-count"></span>
+            </button>
+            <span id="highfive-whisper" class="highfive-whisper" aria-live="polite"></span>
+          </div>
+          <span data-i18n="home.footer.updated">Last updated: Dec 2026</span>
         </div>
       </footer>
     </div>
@@ -933,13 +1010,17 @@
       <div class="cmd-modal" onclick="event.stopPropagation()">
         <div class="cmd-header">
           <span style="font-size: 1rem;">⌘</span>
-          <input id="cmd-input" class="cmd-input" type="text" placeholder="Jump to section, paper, project, or switch to Life Mode..." autocomplete="off" />
+          <input id="cmd-input" class="cmd-input" type="text" data-i18n-placeholder="home.cmd.placeholder" placeholder="Jump to section, paper, project, or switch to Life Mode..." autocomplete="off" />
           <span class="cmd-kbd">ESC</span>
         </div>
         <div id="cmd-list" class="cmd-list"></div>
       </div>
     </div>
 
+    <script src="i18n.js"></script>
+    <script src="art-tech-fx.js"></script>
+    <script src="delight-fx.js"></script>
+    <script src="people-network.js"></script>
     <script>
       // Interactive mouse aurora spotlight
       document.addEventListener('mousemove', function(e) {
@@ -965,151 +1046,68 @@
         }
       }
 
-      function toggleTheme() {
-        var isDark = document.documentElement.getAttribute('data-theme') === 'dark';
-        if (isDark) {
-          document.documentElement.removeAttribute('data-theme');
-          localStorage.setItem('yaya-theme', 'light');
+      function toggleTheme(evt) {
+        var apply = function() {
+          var isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+          if (isDark) {
+            document.documentElement.removeAttribute('data-theme');
+            localStorage.setItem('yaya-theme', 'light');
+          } else {
+            document.documentElement.setAttribute('data-theme', 'dark');
+            localStorage.setItem('yaya-theme', 'dark');
+          }
+          syncThemeIcon();
+        };
+        if (window.DelightFX && DelightFX.toggleThemeWithRipple) {
+          DelightFX.toggleThemeWithRipple(evt, apply);
         } else {
-          document.documentElement.setAttribute('data-theme', 'dark');
-          localStorage.setItem('yaya-theme', 'dark');
+          apply();
         }
-        syncThemeIcon();
       }
 
-      // Cycling role typewriter in Hero
-      (function initTypewriter() {
-        var el = document.getElementById('typewriter-text');
+      // Initialize subtle background Synaptic Neural Network & People Constellation
+      if (window.ArtTechFX) {
+        ArtTechFX.initSynapticNetwork('neural-canvas', { variant: 'academic' });
+      }
+      if (window.PeopleNetwork) {
+        PeopleNetwork.init('people-network-stage');
+      }
+
+      // Live Beijing local clock (Asia/Shanghai)
+      (function initBeijingClock() {
+        var el = document.getElementById('beijing-clock');
         if (!el) return;
-        if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-          return;
-        }
-        var phrases = [
-          'Building AI Agents & Modular Skills',
-          'Multi-Agent LLM Serving & Systems',
-          'Efficient Diffusion LLM Inference (NeurIPS \'26)',
-          'Open-Source Agent Benchmarks (SkillsBench · SciTra)'
-        ];
-        var pIdx = 0;
-        var cIdx = phrases[0].length;
-        var deleting = true;
-
-        function tick() {
-          var current = phrases[pIdx];
-          if (deleting) {
-            cIdx--;
-            el.textContent = current.slice(0, cIdx);
-            if (cIdx <= 0) {
-              deleting = false;
-              pIdx = (pIdx + 1) % phrases.length;
-              setTimeout(tick, 320);
-              return;
-            }
-            setTimeout(tick, 24);
-          } else {
-            cIdx++;
-            el.textContent = current.slice(0, cIdx);
-            if (cIdx >= current.length) {
-              deleting = true;
-              setTimeout(tick, 2000);
-              return;
-            }
-            setTimeout(tick, 44);
-          }
-        }
-        setTimeout(tick, 1800);
-      })();
-
-      // Interactive neural/agent-graph constellation canvas
-      (function initNeuralCanvas() {
-        var canvas = document.getElementById('neural-canvas');
-        if (!canvas || !canvas.getContext) return;
-        if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-          return;
-        }
-        var ctx = canvas.getContext('2d');
-        var width = 0, height = 0;
-        var mouse = { x: -9999, y: -9999 };
-        var nodes = [];
-
-        function resize() {
-          width = canvas.width = window.innerWidth;
-          height = canvas.height = window.innerHeight;
-          var count = width < 768 ? 22 : 44;
-          nodes = [];
-          for (var i = 0; i < count; i++) {
-            nodes.push({
-              x: Math.random() * width,
-              y: Math.random() * height,
-              vx: (Math.random() - 0.5) * 0.42,
-              vy: (Math.random() - 0.5) * 0.42,
-              r: 1.4 + Math.random() * 1.8
+        function update() {
+          try {
+            var now = new Date();
+            var timeStr = now.toLocaleTimeString('en-GB', {
+              timeZone: 'Asia/Shanghai',
+              hour: '2-digit',
+              minute: '2-digit',
+              hour12: false
             });
+            el.textContent = timeStr + ' CST';
+          } catch (_) {
+            el.textContent = 'UTC+8';
           }
         }
-
-        window.addEventListener('resize', resize, { passive: true });
-        window.addEventListener('mousemove', function(e) {
-          mouse.x = e.clientX;
-          mouse.y = e.clientY;
-        }, { passive: true });
-        window.addEventListener('mouseout', function() {
-          mouse.x = -9999;
-          mouse.y = -9999;
-        });
-
-        resize();
-
-        function draw() {
-          ctx.clearRect(0, 0, width, height);
-          var isDark = document.documentElement.getAttribute('data-theme') === 'dark';
-          var nodeColor = isDark ? 'rgba(129, 140, 248, 0.72)' : 'rgba(79, 70, 229, 0.45)';
-          var lineRGB = isDark ? '56, 189, 248' : '99, 102, 241';
-
-          for (var i = 0; i < nodes.length; i++) {
-            var a = nodes[i];
-            a.x += a.vx;
-            a.y += a.vy;
-            if (a.x < 0 || a.x > width) a.vx *= -1;
-            if (a.y < 0 || a.y > height) a.vy *= -1;
-
-            // Gentle attraction toward pointer
-            var mdx = mouse.x - a.x;
-            var mdy = mouse.y - a.y;
-            var mdist = Math.hypot(mdx, mdy);
-            if (mdist < 140 && mdist > 0.1) {
-              a.x += (mdx / mdist) * 0.35;
-              a.y += (mdy / mdist) * 0.35;
-              ctx.beginPath();
-              ctx.strokeStyle = 'rgba(' + lineRGB + ', ' + (0.28 * (1 - mdist / 140)).toFixed(3) + ')';
-              ctx.lineWidth = 1;
-              ctx.moveTo(a.x, a.y);
-              ctx.lineTo(mouse.x, mouse.y);
-              ctx.stroke();
-            }
-
-            ctx.beginPath();
-            ctx.fillStyle = nodeColor;
-            ctx.arc(a.x, a.y, a.r, 0, Math.PI * 2);
-            ctx.fill();
-
-            for (var j = i + 1; j < nodes.length; j++) {
-              var b = nodes[j];
-              var dist = Math.hypot(a.x - b.x, a.y - b.y);
-              if (dist < 135) {
-                ctx.beginPath();
-                ctx.strokeStyle = 'rgba(' + lineRGB + ', ' + (0.16 * (1 - dist / 135)).toFixed(3) + ')';
-                ctx.lineWidth = 0.85;
-                ctx.moveTo(a.x, a.y);
-                ctx.lineTo(b.x, b.y);
-                ctx.stroke();
-              }
-            }
-          }
-          requestAnimationFrame(draw);
-        }
-        draw();
+        update();
+        setInterval(update, 30000);
       })();
+
+      function openCmdWithQuery(form) {
+        var inp = form && form.querySelector('.kimi-prompt-input');
+        var q = inp ? inp.value.trim() : '';
+        openCmdPalette();
+        if (q) {
+          var cmdInput = document.getElementById('cmd-input');
+          if (cmdInput) {
+            cmdInput.value = q;
+            cmdInput.dispatchEvent(new Event('input'));
+          }
+          if (inp) inp.value = '';
+        }
+      }
 
       // Subtle 3D tilt + holographic specular sheen on desktop fine pointers
       (function initCardTilt() {
@@ -1146,6 +1144,9 @@
         '#publications': '.publication',
         '#opensource': '.projects',
         '#projects': '.projects',
+        '#writing': '.writing',
+        '#blog': '.writing',
+        '#essays': '.writing',
         '#interns': '.intern',
         '#experience': '.intern',
         '#edu': '.edu',
@@ -1160,6 +1161,7 @@
         '.highlight': '#news',
         '.publication': '#pubs',
         '.projects': '#opensource',
+        '.writing': '#writing',
         '.intern': '#experience',
         '.edu': '#edu',
         '.service': '#service',
@@ -1243,6 +1245,8 @@
         { group: 'Navigate', icon: '🔥', title: 'Latest News', meta: '#news', action: function() { selectFilter('.highlight', true); } },
         { group: 'Navigate', icon: '💡', title: 'Publications (6)', meta: '#pubs', action: function() { selectFilter('.publication', true); } },
         { group: 'Navigate', icon: '🚀', title: 'Open Source & Projects (6)', meta: '#opensource', action: function() { selectFilter('.projects', true); } },
+        { group: 'Navigate', icon: '✍️', title: 'Essays & Long-Form Blog', meta: '#writing', action: function() { selectFilter('.writing', true); } },
+        { group: 'Navigate', icon: '📖', title: 'Open Full Editorial Magazine (/me/articles.html)', meta: 'Blog', action: function() { window.location.href = 'me/articles.html'; } },
         { group: 'Navigate', icon: '👩‍💻', title: 'Industry Experience (Amazon · Meituan)', meta: '#experience', action: function() { selectFilter('.intern', true); } },
         { group: 'Navigate', icon: '🎓', title: 'Education', meta: '#edu', action: function() { selectFilter('.edu', true); } },
         { group: 'Navigate', icon: '📚', title: 'Teaching & Service', meta: '#service', action: function() { selectFilter('.service', true); } },
@@ -1258,6 +1262,7 @@
         { group: 'Open Source', icon: '🌟', title: 'SkillsBench: Agent Skills Benchmark', meta: 'GitHub', action: function() { window.open('https://github.com/benchflow-ai/skillsbench', '_blank'); } },
         { group: 'Open Source', icon: '🔬', title: 'PaperTrace & Claude Code Agent Skills', meta: 'GitHub', action: function() { window.open('https://github.com/yayajjiang/PaperTrace', '_blank'); } },
         { group: 'Open Source', icon: '🧭', title: 'SciTra: Cost-Aware Science Trajectory', meta: 'scitra.org', action: function() { window.open('https://scitra.org', '_blank'); } },
+        { group: 'Actions', icon: '🌐', title: 'Switch Language (English / 中文)', meta: 'EN / 中', action: function() { if (window.SiteI18n) SiteI18n.toggleLang(); } },
         { group: 'Actions', icon: '🌗', title: 'Toggle Dark / Light Theme', meta: 'Theme', action: function() { toggleTheme(); } },
         { group: 'Actions', icon: '📧', title: 'Copy Email (yayajinyajiang@gmail.com)', meta: 'Copy', action: function() { if (navigator.clipboard) navigator.clipboard.writeText('yayajinyajiang@gmail.com'); } }
       ];
@@ -1385,6 +1390,63 @@
         if (!codeEl) return;
         copyText(codeEl.textContent, btn);
       }
+
+      // Auto-sync Essays & Blog feed from me/data/posts.json into the Writing tab
+      (function initHomeWritingFeed() {
+        var cachedPosts = null;
+        function escHtml(s) {
+          return String(s || '').replace(/[&<>"']/g, function(c) {
+            return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+          });
+        }
+        function renderFeed() {
+          var host = document.getElementById('home-writing-feed');
+          if (!host || !Array.isArray(cachedPosts)) return;
+          var lang = window.SiteI18n ? SiteI18n.getLang('en') : 'en';
+          var isEn = lang === 'en';
+          var essays = cachedPosts.filter(function(p) {
+            return Boolean(p && (p.markdown || p.category === 'articles' || p.category === 'zpd'));
+          });
+          if (!essays.length) {
+            host.innerHTML = '<p class="card-desc">' + (isEn ? 'New essays coming soon.' : '新文章正在路上。') + '</p>';
+            return;
+          }
+          host.innerHTML = essays.map(function(p, idx) {
+            var num = String(idx + 1).padStart(2, '0');
+            var title = window.SiteI18n ? SiteI18n.pick(p, 'title', lang) : (p.title_en || p.title);
+            var excerpt = window.SiteI18n ? SiteI18n.pick(p, 'excerpt', lang) : (p.excerpt_en || p.excerpt);
+            var tags = (isEn && Array.isArray(p.tags_en)) ? p.tags_en : (p.tags || []);
+            var badge = p.category === 'zpd'
+              ? (isEn ? '🧠 ZPD Deep Dive' : '🧠 认知边界')
+              : (isEn ? '✍️ Essay' : '✍️ 随笔');
+            var href = 'me/article-detail.html?id=' + encodeURIComponent(p.id);
+            return (
+              '<a class="home-essay-row" href="' + href + '">' +
+                '<span class="home-essay-num">' + num + '</span>' +
+                '<div class="home-essay-body">' +
+                  '<div class="home-essay-meta">' +
+                    '<span class="venue-badge ' + (p.category === 'zpd' ? 'venue-arxiv' : 'venue-sigcse') + '">' + badge + '</span>' +
+                    '<span class="home-essay-date">' + escHtml(p.date || '') + '</span>' +
+                    (p.domain ? '<span class="home-essay-domain">' + escHtml(p.domain) + '</span>' : '') +
+                  '</div>' +
+                  '<h4 class="home-essay-title">' + escHtml(title) + '</h4>' +
+                  (excerpt ? '<p class="home-essay-excerpt">' + escHtml(excerpt) + '</p>' : '') +
+                  (tags.length ? '<div class="home-essay-tags">' + tags.map(function(t) { return '<span>#' + escHtml(t) + '</span>'; }).join('') + '</div>' : '') +
+                '</div>' +
+                '<span class="home-essay-arrow" aria-hidden="true">→</span>' +
+              '</a>'
+            );
+          }).join('');
+        }
+        fetch('me/data/posts.json', { cache: 'no-cache' })
+          .then(function(r) { return r.ok ? r.json() : []; })
+          .then(function(data) {
+            cachedPosts = Array.isArray(data) ? data : [];
+            renderFeed();
+          })
+          .catch(function() {});
+        window.addEventListener('yaya-lang-change', renderFeed);
+      })();
 
       // Initialize state on load (URL hash overrides cached tab)
       syncThemeIcon();

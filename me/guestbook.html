@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>留言墙 · Yaya's Life 🐣</title>
+    <link rel="icon" type="image/svg+xml" href="../images/yaya-duck-logo.svg" />
+    <link rel="alternate icon" href="../favicon.ico" />
+    <link rel="apple-touch-icon" href="../images/yaya-duck-192.png" />
+
+    <script>
+      (function() {
+        var t = localStorage.getItem('yaya-theme');
+        if (t === 'dark' || (!t && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+          document.documentElement.setAttribute('data-theme', 'dark');
+        }
+      })();
+    </script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;600&family=Noto+Sans+SC:wght@400;500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+    <link rel="stylesheet" href="../style.css" />
+    <link rel="stylesheet" href="blog-style.css" />
+  </head>
+
+  <body id="body" class="life-home" data-category="guestbook" data-i18n-title="life.gb.title">
+    <div id="scroll-progress" class="life-scroll-progress" aria-hidden="true"></div>
+    <div class="life-aurora-bg" aria-hidden="true">
+      <div class="life-orb orb-a"></div>
+      <div class="life-orb orb-b"></div>
+      <div class="life-orb orb-c"></div>
+    </div>
+    <div class="life-grid-overlay" aria-hidden="true"></div>
+
+    <div id="main">
+      <header class="life-top-nav">
+        <a href="index.html" class="life-brand">
+          <img src="../images/yaya-duck-logo.svg" class="brand-duck-logo" alt="Yaya Duck Logo" />
+          <span data-i18n="nav.lifeBrand">Yaya 的生活空间</span>
+        </a>
+        <div class="life-nav-actions">
+          <div class="mode-switcher">
+            <a href="../index.html" class="mode-pill" data-i18n="nav.academic">🎓 学术主页</a>
+            <span class="mode-pill active" data-i18n="nav.life">🐣 生活空间</span>
+          </div>
+          <button id="lang-toggle" class="lang-toggle" onclick="SiteI18n.toggleLang()" aria-label="Switch language">EN</button>
+          <button class="theme-toggle" onclick="toggleTheme(event)" aria-label="Toggle color theme">
+            <span id="theme-icon">🌙</span>
+          </button>
+        </div>
+      </header>
+
+      <nav class="life-subnav">
+        <a href="index.html" data-i18n="life.nav.overview">✨ 总览</a>
+        <a href="sports.html" data-i18n="life.nav.sports">🏃‍♀️ 运动</a>
+        <a href="exploring.html" data-i18n="life.nav.exploring">🧭 在探索</a>
+        <a href="articles.html" data-i18n="life.nav.articles">✍️ 文章</a>
+        <a href="zpd.html" data-i18n="life.nav.zpd">🧠 认知边界</a>
+        <a href="prompts.html" data-i18n="life.nav.prompts">💡 Prompt库</a>
+        <a href="gallery.html" data-i18n="life.nav.gallery">📷 影集</a>
+        <a href="guestbook.html" class="active" data-i18n="life.nav.guestbook">💌 留言墙</a>
+        <a href="life.html" data-i18n="life.nav.daily">🌿 日常</a>
+        <a href="reading.html" data-i18n="life.nav.reading">📚 读书</a>
+        <a href="media.html" data-i18n="life.nav.media">🎬 影视</a>
+        <a href="links.html" data-i18n="life.nav.links">🔗 链接</a>
+        <a href="projects.html" data-i18n="life.nav.projects">🛠️ 项目</a>
+      </nav>
+
+      <!-- Hero + Random Fortune Note Drawer -->
+      <section class="life-hero-card">
+        <div class="life-badge" data-i18n="life.gb.badge">💌 Pass By · Leave a Note</div>
+        <h1 class="life-hero-title" data-i18n="life.gb.heroTitle">路过留句话 · 纸条墙</h1>
+        <p class="life-hero-desc" data-i18n="life.gb.heroDesc">
+          不需要注册、不需要登录。路过这里的朋友，欢迎留下一句此刻的心情、一首歌或一份祝福，Love &amp; Peace 🤍
+        </p>
+
+        <!-- Random Warm Note Switch (xiqianyangyi-inspired) -->
+        <div class="gb-fortune-strip">
+          <div id="gb-fortune-box" class="gb-fortune-quote"></div>
+          <button type="button" id="gb-fortune-btn" class="gb-fortune-btn" data-i18n="life.gb.drawNote">🎲 换一张纸条</button>
+        </div>
+      </section>
+
+      <!-- Lightweight 1-Tap Mood Check-in -->
+      <section class="gb-card gb-mood-section" aria-label="Today's Mood Check-in">
+        <div class="gb-card-title" data-i18n="life.gb.moodTitle">🌤️ 路过这里的你，今天感觉怎么样？（点一下即可）</div>
+        <div id="gb-mood-row" class="gb-mood-row"></div>
+        <div id="gb-mood-wish" class="gb-mood-wish" aria-live="polite"></div>
+      </section>
+
+      <!-- Zero-Login Sticky Note Composer -->
+      <section class="gb-card gb-composer-card" aria-label="Leave a note">
+        <div class="gb-composer-head">
+          <span class="gb-card-title" data-i18n="life.gb.composeTitle">✍️ 写一张纸条贴上墙</span>
+          <span id="gb-mode-badge" class="gb-mode-badge"></span>
+        </div>
+        <form id="gb-form" class="gb-form">
+          <div class="gb-form-row">
+            <div id="gb-sticker-row" class="gb-sticker-row" role="group" aria-label="Choose sticker"></div>
+            <input id="gb-author" type="text" maxlength="28" class="gb-input" data-i18n-placeholder="life.gb.authorPlaceholder" placeholder="你的昵称（留空即匿名）" autocomplete="off" />
+            <!-- Anti-bot honeypot -->
+            <input id="gb-website" type="text" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px;opacity:0;" aria-hidden="true" />
+          </div>
+          <textarea id="gb-message" rows="3" maxlength="240" required class="gb-textarea" data-i18n-placeholder="life.gb.msgPlaceholder" placeholder="写一句温柔的话、今日小事、或者推一首你喜欢的歌..."></textarea>
+          <div class="gb-form-foot">
+            <span id="gb-char-count" class="gb-char-count">0 / 240</span>
+            <span id="gb-form-status" class="gb-form-status" aria-live="polite"></span>
+            <button type="submit" class="gb-submit-btn" data-i18n="life.gb.submitBtn">贴上纸条 ✨</button>
+          </div>
+        </form>
+      </section>
+
+      <!-- Paper Notes Wall -->
+      <div class="section-head">
+        <h2 data-i18n="life.gb.wallTitle">📌 纸条墙</h2>
+        <span data-i18n="life.gb.wallSub">免登录 · 支持 Cloudflare Workers 永久免费同步</span>
+      </div>
+      <section id="gb-notes-wall" class="gb-notes-wall" aria-label="Guestbook Notes"></section>
+
+      <footer id="footer">
+        <span>© 2026 Yaya's Life Space · 💌</span>
+        <a href="index.html" data-i18n="life.backOverview">← 返回 Life 总览</a>
+      </footer>
+    </div>
+
+    <script src="../i18n.js"></script>
+    <script src="life-ui.js"></script>
+    <script src="guestbook.js"></script>
+  </body>
+</html>

@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>好用 Prompt 专题 · Yaya's Life 🐣</title>
+    <link rel="icon" type="image/svg+xml" href="../images/yaya-duck-logo.svg" />
+    <link rel="alternate icon" href="../favicon.ico" />
+    <link rel="apple-touch-icon" href="../images/yaya-duck-192.png" />
+
+    <script>
+      (function() {
+        var t = localStorage.getItem('yaya-theme');
+        if (t === 'dark' || (!t && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+          document.documentElement.setAttribute('data-theme', 'dark');
+        }
+      })();
+    </script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Noto+Sans+SC:wght@400;500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+    <link rel="stylesheet" href="../style.css" />
+    <link rel="stylesheet" href="blog-style.css" />
+  </head>
+
+  <body id="body" class="life-home" data-category="prompts" data-i18n-title="life.prompts.title">
+    <div id="scroll-progress" class="life-scroll-progress" aria-hidden="true"></div>
+    <div class="life-aurora-bg" aria-hidden="true">
+      <div class="life-orb orb-a"></div>
+      <div class="life-orb orb-b"></div>
+      <div class="life-orb orb-c"></div>
+    </div>
+    <div class="life-grid-overlay" aria-hidden="true"></div>
+
+    <div id="main">
+      <header class="life-top-nav">
+        <a href="index.html" class="life-brand">
+          <img src="../images/yaya-duck-logo.svg" class="brand-duck-logo" alt="Yaya Duck Logo" />
+          <span data-i18n="nav.lifeBrand">Yaya 的生活空间</span>
+        </a>
+        <div class="life-nav-actions">
+          <div class="mode-switcher">
+            <a href="../index.html" class="mode-pill" data-i18n="nav.academic">🎓 学术主页</a>
+            <span class="mode-pill active" data-i18n="nav.life">🐣 生活空间</span>
+          </div>
+          <button id="lang-toggle" class="lang-toggle" onclick="SiteI18n.toggleLang()" aria-label="Switch language">EN</button>
+          <button class="theme-toggle" onclick="toggleTheme()" aria-label="Toggle color theme">
+            <span id="theme-icon">🌙</span>
+          </button>
+        </div>
+      </header>
+
+      <nav class="life-subnav">
+        <a href="index.html" data-i18n="life.nav.overview">✨ 总览</a>
+        <a href="sports.html" data-i18n="life.nav.sports">🏃‍♀️ 运动</a>
+        <a href="exploring.html" data-i18n="life.nav.exploring">🧭 在探索</a>
+        <a href="articles.html" data-i18n="life.nav.articles">✍️ 文章</a>
+        <a href="zpd.html" data-i18n="life.nav.zpd">🧠 认知边界</a>
+        <a href="prompts.html" class="active" data-i18n="life.nav.prompts">💡 Prompt库</a>
+        <a href="gallery.html" data-i18n="life.nav.gallery">📷 影集</a>
+        <a href="guestbook.html" data-i18n="life.nav.guestbook">💌 留言墙</a>
+        <a href="life.html" data-i18n="life.nav.daily">🌿 日常</a>
+        <a href="reading.html" data-i18n="life.nav.reading">📚 读书</a>
+        <a href="media.html" data-i18n="life.nav.media">🎬 影视</a>
+        <a href="links.html" data-i18n="life.nav.links">🔗 链接</a>
+        <a href="projects.html" data-i18n="life.nav.projects">🛠️ 项目</a>
+      </nav>
+
+      <section class="life-hero-card">
+        <div class="life-badge" data-i18n="life.prompts.badge">✨ Prompt Lab · 有趣又好用</div>
+        <h1 class="life-hero-title" data-i18n="life.prompts.heroTitle">好用 Prompt 专题</h1>
+        <p class="life-hero-desc" data-i18n="life.prompts.heroDesc">
+          由 GhostBot 每天 05:15 扫描 AIHOT（数字生命卡兹克）、Simon Willison、Hacker News 与 GitHub 精选更新：每条均附真实原链接、别人实测效果与一键复制提示词，并同步沉淀至 Obsidian「Prompt-百宝箱」。
+        </p>
+        <div id="prompts-stats-strip" class="zpd-stats-strip" aria-label="Prompt Collection Stats"></div>
+      </section>
+
+      <div class="prompt-toolbar">
+        <input
+          type="search"
+          id="prompt-search-input"
+          class="prompt-search-input"
+          data-i18n-placeholder="life.prompts.searchPlaceholder"
+          placeholder="搜索 Prompt 标题、用途、作者或关键词..."
+          aria-label="Search prompts"
+        />
+        <div id="prompt-cat-bar" class="life-filter-bar" role="tablist" aria-label="Filter by category"></div>
+        <div id="prompt-source-bar" class="prompt-source-bar" aria-label="Filter by source"></div>
+      </div>
+
+      <div class="section-head">
+        <h2 data-i18n="life.prompts.listTitle">精选 Prompt 清单</h2>
+        <span id="prompts-result-count" data-i18n="life.prompts.listSub">源自 me/data/prompts.json · 一键复制即用</span>
+      </div>
+      <section id="prompts-grid" class="prompts-grid" aria-label="Curated Prompt Cards"></section>
+
+      <footer id="footer">
+        <span>© 2026 Yaya's Life Space · 💡</span>
+        <a href="index.html" data-i18n="life.backOverview">← 返回 Life 总览</a>
+      </footer>
+    </div>
+
+    <script src="../i18n.js"></script>
+    <script src="life-ui.js"></script>
+    <script src="prompts.js"></script>
+  </body>
+</html>

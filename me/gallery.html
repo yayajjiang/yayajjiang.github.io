@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>影集 · Yaya's Life 🐣</title>
+    <link rel="icon" type="image/svg+xml" href="../images/yaya-duck-logo.svg" />
+    <link rel="alternate icon" href="../favicon.ico" />
+    <link rel="apple-touch-icon" href="../images/yaya-duck-192.png" />
+
+    <script>
+      (function() {
+        var t = localStorage.getItem('yaya-theme');
+        if (t === 'dark' || (!t && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+          document.documentElement.setAttribute('data-theme', 'dark');
+        }
+      })();
+    </script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Noto+Sans+SC:wght@400;500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+    <link rel="stylesheet" href="../style.css" />
+    <link rel="stylesheet" href="blog-style.css" />
+  </head>
+
+  <body id="body" class="life-home" data-category="gallery" data-i18n-title="life.gallery.title">
+    <div id="scroll-progress" class="life-scroll-progress" aria-hidden="true"></div>
+    <div class="life-aurora-bg" aria-hidden="true">
+      <div class="life-orb orb-a"></div>
+      <div class="life-orb orb-b"></div>
+      <div class="life-orb orb-c"></div>
+    </div>
+    <div class="life-grid-overlay" aria-hidden="true"></div>
+
+    <div id="main">
+      <header class="life-top-nav">
+        <a href="index.html" class="life-brand">
+          <img src="../images/yaya-duck-logo.svg" class="brand-duck-logo" alt="Yaya Duck Logo" />
+          <span data-i18n="nav.lifeBrand">Yaya 的生活空间</span>
+        </a>
+        <div class="life-nav-actions">
+          <div class="mode-switcher">
+            <a href="../index.html" class="mode-pill" data-i18n="nav.academic">🎓 学术主页</a>
+            <span class="mode-pill active" data-i18n="nav.life">🐣 生活空间</span>
+          </div>
+          <button id="lang-toggle" class="lang-toggle" onclick="SiteI18n.toggleLang()" aria-label="Switch language">EN</button>
+          <button class="theme-toggle" onclick="toggleTheme()" aria-label="Toggle color theme">
+            <span id="theme-icon">🌙</span>
+          </button>
+        </div>
+      </header>
+
+      <nav class="life-subnav">
+        <a href="index.html" data-i18n="life.nav.overview">✨ 总览</a>
+        <a href="sports.html" data-i18n="life.nav.sports">🏃‍♀️ 运动</a>
+        <a href="exploring.html" data-i18n="life.nav.exploring">🧭 在探索</a>
+        <a href="articles.html" data-i18n="life.nav.articles">✍️ 文章</a>
+        <a href="zpd.html" data-i18n="life.nav.zpd">🧠 认知边界</a>
+        <a href="prompts.html" data-i18n="life.nav.prompts">💡 Prompt库</a>
+        <a href="gallery.html" class="active" data-i18n="life.nav.gallery">📷 影集</a>
+        <a href="guestbook.html" data-i18n="life.nav.guestbook">💌 留言墙</a>
+        <a href="life.html" data-i18n="life.nav.daily">🌿 日常</a>
+        <a href="reading.html" data-i18n="life.nav.reading">📚 读书</a>
+        <a href="media.html" data-i18n="life.nav.media">🎬 影视</a>
+        <a href="links.html" data-i18n="life.nav.links">🔗 链接</a>
+        <a href="projects.html" data-i18n="life.nav.projects">🛠️ 项目</a>
+      </nav>
+
+      <section class="life-hero-card">
+        <div class="life-badge" data-i18n="life.gallery.badge">📷 Photo &amp; Video Wall</div>
+        <h1 class="life-hero-title" data-i18n="life.gallery.heroTitle">照片与视频影集</h1>
+        <p class="life-hero-desc" data-i18n="life.gallery.heroDesc">
+          用镜头留住旅途光影、球场高光与日常切片——支持高清大图灯箱浏览、本地 MP4 短片以及 Bilibili / YouTube 视频直连播放。
+        </p>
+        <div id="gallery-stats" class="gallery-stats"></div>
+      </section>
+
+      <section class="gallery-toolbar" aria-label="Gallery Filters">
+        <div class="gallery-filter-group">
+          <button class="filter-chip active" data-media-filter="all" data-i18n="life.gallery.mAll">✨ 全部</button>
+          <button class="filter-chip" data-media-filter="photo" data-i18n="life.gallery.mPhoto">📷 照片</button>
+          <button class="filter-chip" data-media-filter="video" data-i18n="life.gallery.mVideo">🎬 视频</button>
+        </div>
+        <div class="gallery-filter-group">
+          <button class="filter-chip active" data-album-filter="all" data-i18n="life.gallery.aAll">全部相册</button>
+          <button class="filter-chip" data-album-filter="travel" data-i18n="life.gallery.aTravel">🌏 旅行</button>
+          <button class="filter-chip" data-album-filter="sports" data-i18n="life.gallery.aSports">🏃‍♀️ 运动</button>
+          <button class="filter-chip" data-album-filter="daily" data-i18n="life.gallery.aDaily">🌿 日常</button>
+          <button class="filter-chip" data-album-filter="campus" data-i18n="life.gallery.aCampus">🎓 校园</button>
+        </div>
+      </section>
+
+      <section id="gallery-grid" class="gallery-masonry" aria-label="Photo and Video Gallery"></section>
+
+      <details class="gallery-upload-tip">
+        <summary data-i18n="life.gallery.tipSummary">💡 如何添加新的照片或视频？（零数据库 · 10 秒上手）</summary>
+        <div class="gallery-tip-body" data-i18n-html="life.gallery.tipBody">
+          <ul>
+            <li><strong>发照片</strong>：把压缩后的 JPG/WebP 放进 <code>me/media/photos/</code>，然后在 <code>me/data/gallery.json</code> 里加一条 <code>"type": "photo"</code> 记录。</li>
+            <li><strong>发短视频（&lt; 20MB）</strong>：把 MP4 放进 <code>me/media/videos/</code>，填 <code>"type": "video"</code> 和 <code>"videoSrc": "media/videos/xxx.mp4"</code>。</li>
+            <li><strong>发长视频 / 4K Vlog</strong>：传到 Bilibili 或 YouTube 后，直接把视频链接填到 <code>"embedUrl"</code>，自动高清嵌入播放、不占 Git 空间。</li>
+          </ul>
+        </div>
+      </details>
+
+      <footer id="footer">
+        <span>© 2026 Yaya's Life Space · 📷</span>
+        <a href="index.html" data-i18n="life.backOverview">← 返回 Life 总览</a>
+      </footer>
+    </div>
+
+    <!-- Fullscreen Cinema Lightbox -->
+    <div id="gallery-lightbox" class="gallery-lightbox" role="dialog" aria-modal="true" aria-hidden="true">
+      <div class="lightbox-dialog">
+        <div class="lightbox-topbar">
+          <span class="lightbox-counter">1 / 1</span>
+          <button class="lightbox-close" aria-label="Close">✕</button>
+        </div>
+        <div class="lightbox-main">
+          <button class="lightbox-nav lightbox-prev" aria-label="Previous">‹</button>
+          <div class="lightbox-stage"></div>
+          <button class="lightbox-nav lightbox-next" aria-label="Next">›</button>
+        </div>
+        <div class="lightbox-info"></div>
+      </div>
+    </div>
+
+    <script src="../i18n.js"></script>
+    <script src="life-ui.js"></script>
+    <script src="gallery.js"></script>
+  </body>
+</html>

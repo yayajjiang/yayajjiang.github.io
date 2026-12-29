@@ -4,7 +4,9 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>读书 · Yaya's Life 🐣</title>
-    <link rel="icon" href="../favicon.ico" />
+    <link rel="icon" type="image/svg+xml" href="../images/yaya-duck-logo.svg" />
+    <link rel="alternate icon" href="../favicon.ico" />
+    <link rel="apple-touch-icon" href="../images/yaya-duck-192.png" />
 
     <script>
       (function() {
@@ -23,7 +25,7 @@
     <link rel="stylesheet" href="blog-style.css" />
   </head>
 
-  <body id="body" class="life-home" data-category="reading">
+  <body id="body" class="life-home" data-category="reading" data-i18n-title="life.read.title">
     <div id="scroll-progress" class="life-scroll-progress" aria-hidden="true"></div>
     <div class="life-aurora-bg" aria-hidden="true">
       <div class="life-orb orb-a"></div>
@@ -35,14 +37,15 @@
     <div id="main">
       <header class="life-top-nav">
         <a href="index.html" class="life-brand">
-          <span class="life-brand-dot"></span>
-          <span>Yaya's Life 🐣</span>
+          <img src="../images/yaya-duck-logo.svg" class="brand-duck-logo" alt="Yaya Duck Logo" />
+          <span data-i18n="nav.lifeBrand">Yaya's Life</span>
         </a>
         <div class="life-nav-actions">
           <div class="mode-switcher">
-            <a href="../index.html" class="mode-pill">🎓 Academic</a>
-            <span class="mode-pill active">🐣 Life</span>
+            <a href="../index.html" class="mode-pill" data-i18n="nav.academic">🎓 Academic</a>
+            <span class="mode-pill active" data-i18n="nav.life">🐣 Life</span>
           </div>
+          <button id="lang-toggle" class="lang-toggle" onclick="SiteI18n.toggleLang()" aria-label="Switch language">EN</button>
           <button class="theme-toggle" onclick="toggleTheme()" aria-label="Toggle color theme">
             <span id="theme-icon">🌙</span>
           </button>
@@ -50,37 +53,42 @@
       </header>
 
       <nav class="life-subnav">
-        <a href="index.html">✨ 总览</a>
-        <a href="sports.html">🏃‍♀️ 运动</a>
-        <a href="exploring.html">🧭 在探索</a>
-        <a href="articles.html">✍️ 文章</a>
-        <a href="life.html">🌿 日常</a>
-        <a href="reading.html" class="active">📚 读书</a>
-        <a href="media.html">🎬 影视</a>
-        <a href="links.html">🔗 链接</a>
-        <a href="projects.html">🛠️ 项目</a>
+        <a href="index.html" data-i18n="life.nav.overview">✨ 总览</a>
+        <a href="sports.html" data-i18n="life.nav.sports">🏃‍♀️ 运动</a>
+        <a href="exploring.html" data-i18n="life.nav.exploring">🧭 在探索</a>
+        <a href="articles.html" data-i18n="life.nav.articles">✍️ 文章</a>
+        <a href="zpd.html" data-i18n="life.nav.zpd">🧠 认知边界</a>
+        <a href="prompts.html" data-i18n="life.nav.prompts">💡 Prompt库</a>
+        <a href="gallery.html" data-i18n="life.nav.gallery">📷 影集</a>
+        <a href="guestbook.html" data-i18n="life.nav.guestbook">💌 留言墙</a>
+        <a href="life.html" data-i18n="life.nav.daily">🌿 日常</a>
+        <a href="reading.html" class="active" data-i18n="life.nav.reading">📚 读书</a>
+        <a href="media.html" data-i18n="life.nav.media">🎬 影视</a>
+        <a href="links.html" data-i18n="life.nav.links">🔗 链接</a>
+        <a href="projects.html" data-i18n="life.nav.projects">🛠️ 项目</a>
       </nav>
 
       <section class="life-hero-card">
-        <div class="life-badge">📚 Reading Shelf</div>
-        <h1 class="life-hero-title">读书笔记</h1>
-        <p class="life-hero-desc">
+        <div class="life-badge" data-i18n="life.read.badge">📚 Reading Shelf</div>
+        <h1 class="life-hero-title" data-i18n="life.read.heroTitle">读书笔记</h1>
+        <p class="life-hero-desc" data-i18n="life.read.heroDesc">
           读过的好书、划线摘抄和那些让人突然顿悟的段落。
         </p>
       </section>
 
       <div class="section-head">
-        <h2>书架记录</h2>
-        <span>编辑 me/data/posts.json 更新</span>
+        <h2 data-i18n="life.read.listTitle">书架记录</h2>
+        <span data-i18n="life.read.listSub">编辑 me/data/posts.json 更新</span>
       </div>
       <div class="post-list"></div>
 
       <footer id="footer">
         <span>© 2026 Yaya's Life Space · 📚</span>
-        <a href="index.html">← 返回 Life 总览</a>
+        <a href="index.html" data-i18n="life.backOverview">← 返回 Life 总览</a>
       </footer>
     </div>
 
+    <script src="../i18n.js"></script>
     <script src="data-layer.js"></script>
     <script src="life-ui.js"></script>
     <script src="blog.js"></script>

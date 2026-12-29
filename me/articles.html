@@ -4,7 +4,9 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>文章 &amp; Blog · Yaya's Life 🐣</title>
-    <link rel="icon" href="../favicon.ico" />
+    <link rel="icon" type="image/svg+xml" href="../images/yaya-duck-logo.svg" />
+    <link rel="alternate icon" href="../favicon.ico" />
+    <link rel="apple-touch-icon" href="../images/yaya-duck-192.png" />
 
     <script>
       (function() {
@@ -17,13 +19,13 @@
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Noto+Sans+SC:wght@400;500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
 
     <link rel="stylesheet" href="../style.css" />
     <link rel="stylesheet" href="blog-style.css" />
   </head>
 
-  <body id="body" class="life-home" data-category="articles">
+  <body id="body" class="life-home editorial-page" data-category="articles" data-i18n-title="life.art.title">
     <div id="scroll-progress" class="life-scroll-progress" aria-hidden="true"></div>
     <div class="life-aurora-bg" aria-hidden="true">
       <div class="life-orb orb-a"></div>
@@ -31,18 +33,20 @@
       <div class="life-orb orb-c"></div>
     </div>
     <div class="life-grid-overlay" aria-hidden="true"></div>
+    <div class="film-grain-overlay" aria-hidden="true"></div>
 
     <div id="main">
       <header class="life-top-nav">
         <a href="index.html" class="life-brand">
-          <span class="life-brand-dot"></span>
-          <span>Yaya's Life 🐣</span>
+          <img src="../images/yaya-duck-logo.svg" class="brand-duck-logo" alt="Yaya Duck Logo" />
+          <span data-i18n="nav.lifeBrand">Yaya 的生活空间</span>
         </a>
         <div class="life-nav-actions">
           <div class="mode-switcher">
-            <a href="../index.html" class="mode-pill">🎓 Academic</a>
-            <span class="mode-pill active">🐣 Life</span>
+            <a href="../index.html" class="mode-pill" data-i18n="nav.academic">🎓 学术主页</a>
+            <span class="mode-pill active" data-i18n="nav.life">🐣 生活空间</span>
           </div>
+          <button id="lang-toggle" class="lang-toggle" onclick="SiteI18n.toggleLang()" aria-label="Switch language">EN</button>
           <button class="theme-toggle" onclick="toggleTheme()" aria-label="Toggle color theme">
             <span id="theme-icon">🌙</span>
           </button>
@@ -50,39 +54,238 @@
       </header>
 
       <nav class="life-subnav">
-        <a href="index.html">✨ 总览</a>
-        <a href="sports.html">🏃‍♀️ 运动</a>
-        <a href="exploring.html">🧭 在探索</a>
-        <a href="articles.html" class="active">✍️ 文章</a>
-        <a href="life.html">🌿 日常</a>
-        <a href="reading.html">📚 读书</a>
-        <a href="media.html">🎬 影视</a>
-        <a href="links.html">🔗 链接</a>
-        <a href="projects.html">🛠️ 项目</a>
+        <a href="index.html" data-i18n="life.nav.overview">✨ 总览</a>
+        <a href="sports.html" data-i18n="life.nav.sports">🏃‍♀️ 运动</a>
+        <a href="exploring.html" data-i18n="life.nav.exploring">🧭 在探索</a>
+        <a href="articles.html" class="active" data-i18n="life.nav.articles">✍️ 文章</a>
+        <a href="zpd.html" data-i18n="life.nav.zpd">🧠 认知边界</a>
+        <a href="prompts.html" data-i18n="life.nav.prompts">💡 Prompt库</a>
+        <a href="gallery.html" data-i18n="life.nav.gallery">📷 影集</a>
+        <a href="guestbook.html" data-i18n="life.nav.guestbook">💌 留言墙</a>
+        <a href="life.html" data-i18n="life.nav.daily">🌿 日常</a>
+        <a href="reading.html" data-i18n="life.nav.reading">📚 读书</a>
+        <a href="media.html" data-i18n="life.nav.media">🎬 影视</a>
+        <a href="links.html" data-i18n="life.nav.links">🔗 链接</a>
+        <a href="projects.html" data-i18n="life.nav.projects">🛠️ 项目</a>
       </nav>
 
-      <section class="life-hero-card">
-        <div class="life-badge">✍️ Blog &amp; Essays</div>
-        <h1 class="life-hero-title">个人文章 &amp; 博客</h1>
-        <p class="life-hero-desc">
-          写下来的思考才算真正属于自己。这里汇集关于 AI Agent、工程实践、科研心得与生活反思的长文。
+      <!-- Editorial Magazine Masthead -->
+      <section class="life-hero-card editorial-masthead">
+        <div class="editorial-masthead-top">
+          <div class="life-badge" data-i18n="life.art.badge">✍️ Vol. 01 · 大 Blog 时代</div>
+          <span class="editorial-issue-stamp">ISSN // YAYA·LOG · 2026</span>
+        </div>
+        <h1 class="life-hero-title editorial-serif-display" data-i18n="life.art.heroTitle">个人文章 &amp; 深度专栏</h1>
+        <p class="art-motto" data-i18n-html="life.art.motto">
+          写给 <em>大 Blog 时代</em> 的慢思考与长文本。
         </p>
+        <p class="life-hero-desc" data-i18n="life.art.heroDesc">
+          在信息碎片化时代认真写长文——汇集关于 AI Agent、工程实践、跨学科认知边界与生活思考的深度手记。
+        </p>
+        <div id="editorial-stats" class="gallery-stats"></div>
+      </section>
+
+      <!-- Lead Featured Essay (Front Page Spotlight) -->
+      <section id="editorial-featured" aria-label="Featured Essay"></section>
+
+      <!-- Filter & Search Toolbar -->
+      <section class="editorial-toolbar" aria-label="Filter and Search Essays">
+        <div class="editorial-filter-row" id="editorial-filters">
+          <button type="button" class="filter-chip active" data-essay-filter="all" data-i18n="life.art.fAll">✨ 全部长文</button>
+          <button type="button" class="filter-chip" data-essay-filter="articles" data-i18n="life.art.fBlog">✍️ 个人随笔</button>
+          <button type="button" class="filter-chip" data-essay-filter="zpd" data-i18n="life.art.fZpd">🧠 认知边界 ZPD</button>
+          <button type="button" class="filter-chip" data-essay-filter="exploring" data-i18n="life.art.fExp">🧭 探索笔记</button>
+        </div>
+        <div class="editorial-search-wrap">
+          <span class="editorial-search-icon" aria-hidden="true">⌕</span>
+          <input id="editorial-search" type="search" data-i18n-placeholder="life.art.searchPlaceholder" placeholder="搜索文章标题、主题或 #标签..." autocomplete="off" />
+        </div>
       </section>
 
       <div class="section-head">
-        <h2>全部文章</h2>
-        <span>编辑 me/posts/*.md 与 me/data/posts.json 发布</span>
+        <h2 data-i18n="life.art.listTitle">全部篇目索引</h2>
+        <span data-i18n="life.art.listSub">编辑 me/posts/*.md 与 me/data/posts.json 发布</span>
       </div>
-      <div class="post-list"></div>
+      <div id="editorial-essay-list" class="editorial-index-list"></div>
 
       <footer id="footer">
-        <span>© 2026 Yaya's Life Space · ✍️</span>
-        <a href="index.html">← 返回 Life 总览</a>
+        <span>© 2026 Yaya's Editorial Monograph · ✍️</span>
+        <a href="index.html" data-i18n="life.backOverview">← 返回 Life 总览</a>
       </footer>
     </div>
 
+    <script src="../i18n.js"></script>
     <script src="data-layer.js"></script>
     <script src="life-ui.js"></script>
     <script src="blog.js"></script>
+    <script>
+      (function initEditorialHub() {
+        var allEssays = [];
+        var activeFilter = 'all';
+        var searchQuery = '';
+
+        function isEssay(p) {
+          return Boolean(p && (p.markdown || p.category === 'articles' || p.category === 'zpd' || p.category === 'exploring'));
+        }
+
+        function renderStats() {
+          var el = document.getElementById('editorial-stats');
+          if (!el) return;
+          var isEn = currentLang() === 'en';
+          var mdCount = allEssays.filter(function(p) { return Boolean(p.markdown); }).length;
+          var tagSet = new Set();
+          allEssays.forEach(function(p) { (p.tags || []).forEach(function(t) { tagSet.add(t); }); });
+          el.innerHTML =
+            '<span class="gallery-stat-pill">✍️ <strong>' + allEssays.length + '</strong> ' + (isEn ? 'Essays & Notes' : '篇文章与笔记') + '</span>' +
+            '<span class="gallery-stat-pill">📖 <strong>' + mdCount + '</strong> ' + (isEn ? 'Long-Form Reads' : '篇深度长文') + '</span>' +
+            '<span class="gallery-stat-pill">🏷️ <strong>' + tagSet.size + '</strong> ' + (isEn ? 'Topics' : '个主题标签') + '</span>';
+        }
+
+        function renderFeatured() {
+          var host = document.getElementById('editorial-featured');
+          if (!host) return;
+          var lead = allEssays.find(function(p) { return Boolean(p.markdown); }) || allEssays[0];
+          if (!lead) { host.innerHTML = ''; return; }
+          var isEn = currentLang() === 'en';
+          var title = escapeHtml(pickField(lead, 'title'));
+          var excerpt = escapeHtml(pickField(lead, 'excerpt'));
+          var tags = (isEn && Array.isArray(lead.tags_en)) ? lead.tags_en : (lead.tags || []);
+          var catMeta = CATEGORY_META[lead.category] || { icon: '✍️', label: '文章', label_en: 'Essay', cls: 'cat-articles' };
+          var catLabel = isEn ? (catMeta.label_en || catMeta.label) : catMeta.label;
+          var href = lead.markdown ? ('article-detail.html?id=' + encodeURIComponent(lead.id)) : '#editorial-essay-list';
+
+          host.innerHTML =
+            '<a class="editorial-feature-card" href="' + href + '">' +
+              '<div class="editorial-feature-cover" aria-hidden="true">' +
+                '<div class="cover-grid-lines"></div>' +
+                '<div class="cover-issue-num">NO. 01</div>' +
+                '<svg class="cover-wave-svg" viewBox="0 0 360 120" fill="none">' +
+                  '<path d="M0 70 Q 60 20, 120 65 T 240 60 T 360 52" stroke="url(#edGrad)" stroke-width="2.2" opacity="0.9"/>' +
+                  '<path d="M0 84 Q 75 45, 145 78 T 275 74 T 360 66" stroke="url(#edGrad)" stroke-width="1.3" opacity="0.52"/>' +
+                  '<circle cx="120" cy="65" r="4" fill="#fde047"/>' +
+                  '<circle cx="240" cy="60" r="3.2" fill="#f472b6"/>' +
+                  '<defs><linearGradient id="edGrad" x1="0" y1="0" x2="360" y2="0"><stop stop-color="#fb923c"/><stop offset="0.55" stop-color="#ec4899"/><stop offset="1" stop-color="#8b5cf6"/></linearGradient></defs>' +
+                '</svg>' +
+                '<div class="cover-bottom-stamp">' + escapeHtml(formatDate(lead.date)) + (lead.domain ? ' · ' + escapeHtml(lead.domain) : '') + '</div>' +
+              '</div>' +
+              '<div class="editorial-feature-body">' +
+                '<div class="editorial-eyebrow-row">' +
+                  '<span class="editorial-kicker">' + (isEn ? 'FEATURED ESSAY // FRONT PAGE' : 'FEATURED ESSAY // 头版精选') + '</span>' +
+                  '<span class="post-cat-badge ' + catMeta.cls + '">' + catMeta.icon + ' ' + escapeHtml(catLabel) + '</span>' +
+                '</div>' +
+                '<h2 class="editorial-feature-title">' + title + '</h2>' +
+                '<p class="editorial-feature-excerpt">' + excerpt + '</p>' +
+                (tags.length ? '<div class="post-tags">' + tags.map(function(t) { return '<span class="post-tag">#' + escapeHtml(t) + '</span>'; }).join('') + '</div>' : '') +
+                '<span class="editorial-read-cta">' + (isEn ? 'Read Full Essay →' : '阅读完整长文 →') + '</span>' +
+              '</div>' +
+            '</a>';
+        }
+
+        function renderList() {
+          var listEl = document.getElementById('editorial-essay-list');
+          if (!listEl) return;
+          var isEn = currentLang() === 'en';
+          var q = searchQuery.trim().toLowerCase();
+
+          var items = allEssays.filter(function(p) {
+            var matchCat = activeFilter === 'all' || p.category === activeFilter;
+            if (!matchCat) return false;
+            if (!q) return true;
+            var hay = [
+              p.title, p.title_en, p.excerpt, p.excerpt_en, p.domain,
+              (p.tags || []).join(' '), (p.tags_en || []).join(' ')
+            ].filter(Boolean).join(' ').toLowerCase();
+            return hay.indexOf(q) !== -1;
+          });
+
+          if (!items.length) {
+            listEl.innerHTML =
+              '<div class="life-empty-state">' +
+                '<span class="empty-emoji">✍️</span>' +
+                '<div>' + (isEn ? 'No matching essays yet. Try another filter or add a new Markdown file in <code>me/posts/</code>.' : '没有找到匹配的文章，换个筛选条件或去 <code>me/posts/</code> 写一篇新长文吧。') + '</div>' +
+              '</div>';
+            return;
+          }
+
+          listEl.innerHTML = items.map(function(p, idx) {
+            var num = String(idx + 1).padStart(2, '0');
+            var title = escapeHtml(pickField(p, 'title'));
+            var excerpt = escapeHtml(pickField(p, 'excerpt'));
+            var tags = (isEn && Array.isArray(p.tags_en)) ? p.tags_en : (p.tags || []);
+            var catMeta = CATEGORY_META[p.category] || { icon: '✍️', label: '文章', label_en: 'Essay', cls: 'cat-articles' };
+            var catLabel = isEn ? (catMeta.label_en || catMeta.label) : catMeta.label;
+            var hasMd = Boolean(p.markdown || (p.content && String(p.content).trim()));
+            var href = hasMd ? ('article-detail.html?id=' + encodeURIComponent(p.id)) : '';
+            var stageBadges = {
+              seedling: '<span class="garden-badge garden-seedling">🌱 Seedling</span>',
+              budding: '<span class="garden-badge garden-budding">🌿 Budding</span>',
+              evergreen: '<span class="garden-badge garden-evergreen">🌳 Evergreen</span>'
+            };
+            var stageHtml = p.stage && stageBadges[p.stage] ? stageBadges[p.stage] : '';
+
+            return (
+              '<article class="editorial-row">' +
+                '<div class="editorial-row-num">' + num + '</div>' +
+                '<div class="editorial-row-main">' +
+                  '<div class="editorial-row-meta">' +
+                    '<span class="post-date-pill">' + escapeHtml(formatDate(p.date)) + '</span>' +
+                    '<span class="post-cat-badge ' + catMeta.cls + '">' + catMeta.icon + ' ' + escapeHtml(catLabel) + '</span>' +
+                    stageHtml +
+                    (p.domain ? '<span class="editorial-domain-pill">' + escapeHtml(p.domain) + '</span>' : '') +
+                  '</div>' +
+                  '<h3 class="editorial-row-title">' +
+                    (href ? ('<a href="' + href + '">' + title + '</a>') : title) +
+                  '</h3>' +
+                  (excerpt ? '<p class="editorial-row-excerpt">' + excerpt + '</p>' : '') +
+                  (tags.length ? '<div class="post-tags">' + tags.map(function(t) { return '<span class="post-tag">#' + escapeHtml(t) + '</span>'; }).join('') + '</div>' : '') +
+                '</div>' +
+                (href ? '<a class="editorial-row-arrow" href="' + href + '" aria-label="Read">→</a>' : '<span class="editorial-row-arrow muted">·</span>') +
+              '</article>'
+            );
+          }).join('');
+        }
+
+        function renderAll() {
+          renderStats();
+          renderFeatured();
+          renderList();
+        }
+
+        document.addEventListener('DOMContentLoaded', async function() {
+          var posts = await DataLayer.loadAll();
+          allEssays = (posts || []).filter(isEssay);
+          renderAll();
+
+          var filterWrap = document.getElementById('editorial-filters');
+          if (filterWrap) {
+            filterWrap.addEventListener('click', function(e) {
+              var btn = e.target.closest('[data-essay-filter]');
+              if (!btn) return;
+              activeFilter = btn.getAttribute('data-essay-filter') || 'all';
+              filterWrap.querySelectorAll('[data-essay-filter]').forEach(function(b) {
+                b.classList.toggle('active', b === btn);
+              });
+              renderList();
+            });
+          }
+
+          var searchInput = document.getElementById('editorial-search');
+          var initQ = new URLSearchParams(window.location.search).get('q');
+          if (initQ && searchInput) {
+            searchQuery = initQ;
+            searchInput.value = initQ;
+            renderList();
+          }
+          if (searchInput) {
+            searchInput.addEventListener('input', function(e) {
+              searchQuery = e.target.value || '';
+              renderList();
+            });
+          }
+
+          window.addEventListener('yaya-lang-change', renderAll);
+        });
+      })();
+    </script>
   </body>
 </html>
