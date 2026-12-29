@@ -81,7 +81,7 @@
           每天清晨 06:15，在 <em>易理、经典、经世与节气色</em> 中读懂东方智慧的底层操作系统。
         </p>
         <p class="life-hero-desc" data-i18n="life.classics.heroDesc">
-          围绕「易经八卦」「论语与先秦诸子」「管子·盐铁论经世史论」「二十四节气与传统中国色」四大脉络：逐字精读一段真实原典，还原历史语境与思想交锋，并连接现代认知、审美与生活实践。
+          围绕「易经八卦」「论语与先秦诸子」「管子·盐铁论经世史论」「为人处事心法」「二十四节气与传统中国色」五大脉络：逐字精读一段真实原典，还原历史语境与思想交锋，并连接现代认知、处世分寸、审美与生活实践。
         </p>
         <div id="classics-stats-strip" class="zpd-stats-strip" aria-label="Classics Stats"></div>
       </section>
@@ -113,6 +113,7 @@
           { key: 'yijing', zh: '易经八卦', en: 'I Ching & Bagua' },
           { key: 'lunyu-zi', zh: '论语与诸子', en: 'Analects & Philosophers' },
           { key: 'statecraft', zh: '管子·盐铁论经世', en: 'Guanzi & Salt-Iron Debate' },
+          { key: 'interpersonal', zh: '为人处事心法', en: 'Interpersonal Craft' },
           { key: 'solar-colors', zh: '节气与传统中国色', en: 'Solar Terms & Traditional Colors' }
         ];
 
@@ -137,7 +138,7 @@
 
           statsEl.innerHTML =
             '<span class="globe-stat-pill">🏮 ' + cachedPosts.length + ' ' + (isEn ? (cachedPosts.length === 1 ? 'Essay' : 'Essays') : '篇精读') + '</span>' +
-            '<span class="globe-stat-pill">📜 ' + activeCount + ' / 4 ' + (isEn ? 'Traditions' : '条文化脉络') + '</span>' +
+            '<span class="globe-stat-pill">📜 ' + activeCount + ' / 5 ' + (isEn ? 'Traditions' : '条文化脉络') + '</span>' +
             '<span class="globe-stat-pill">🕒 ' + (isEn ? 'Daily 06:15 · Latest ' : '每日 06:15 · 最新 ') + escapeHtml(latestDate) + '</span>';
 
           var btns = [

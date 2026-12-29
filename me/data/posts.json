@@ -1,5 +1,44 @@
 [
   {
+    "id": "classics-2026-12-29-eastern-wisdom-of-interpersonal-craft",
+    "category": "classics",
+    "pillar": "interpersonal",
+    "concept": "为人处事 · 十则心法",
+    "concept_en": "Interpersonal Craft · Ten Maxims",
+    "domain": "论语 × 管子 × 周易 × 处世智慧",
+    "domain_en": "Analects × Guanzi × I Ching × Interpersonal Craft",
+    "palette": [
+      "#2F5C56",
+      "#8F3D2E",
+      "#C9A86A",
+      "#4A4742",
+      "#F8F6F0"
+    ],
+    "design_practice": "处世不是圆滑讨好，而是「和而不同、先予后取、以直报怨、躬自厚而薄责于人」——内心有定见，外在有分寸。",
+    "design_practice_en": "True interpersonal craft is not flattery—it is harmony without conformity, giving value before taking, meeting unfairness with principled clarity, and holding oneself accountable first.",
+    "stage": "evergreen",
+    "title": "东方文脉 #02｜中国传统文化的「为人处事」总览：从《论语》《管子》到《周易》的十则处世心法",
+    "date": "2026-12-29",
+    "excerpt": "拒绝油腻世故：从「和而不同」「知予之为取」「谦卦六爻皆吉」到「以直报怨」，系统梳理待人分寸、合作共赢、沟通冲突、识人边界与修己定力五大维度的经典智慧。",
+    "markdown": "posts/classics-2026-12-29-eastern-wisdom-of-interpersonal-craft.md",
+    "tags": [
+      "东方文脉",
+      "为人处事",
+      "论语",
+      "管子",
+      "周易"
+    ],
+    "title_en": "Chinese Classics #02 | Interpersonal Craft in Chinese Classics: Ten Timeless Principles",
+    "excerpt_en": "Beyond cynicism or flattery: ten practical interpersonal principles distilled from the Analects, Guanzi, I Ching, and Caigentan—covering boundaries, collaboration, conflict, and discernment.",
+    "tags_en": [
+      "Chinese Classics",
+      "Interpersonal Craft",
+      "Analects",
+      "Guanzi",
+      "I Ching"
+    ]
+  },
+  {
     "id": "classics-2026-12-29-yijing-fu-hexagram-and-winter-solstice-colors",
     "category": "classics",
     "pillar": "yijing",

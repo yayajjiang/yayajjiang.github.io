@@ -263,7 +263,7 @@
       'life.classics.badge': '🏮 Chinese Classics · Daily Cultural Reading',
       'life.classics.heroTitle': 'Eastern Lineage · Chinese Classics',
       'life.classics.motto': 'Every morning at 06:15 — exploring <em>I Ching, Analects, Guanzi, Salt &amp; Iron, and Solar-Term Colors</em>.',
-      'life.classics.heroDesc': 'Across four enduring threads—I Ching hexagrams, Confucian & Taoist classics, Guanzi & Salt-Iron statecraft debates, and 24 solar terms & traditional Chinese colors: one authentic primary text each day with historical context and modern resonance.',
+      'life.classics.heroDesc': 'Across five enduring threads—I Ching hexagrams, Confucian & Taoist classics, Guanzi & Salt-Iron statecraft debates, interpersonal wisdom & conduct, and 24 solar terms & traditional Chinese colors: authentic primary texts paired with modern resonance.',
       'life.classics.listTitle': 'All Classics & Heritage Essays',
       'life.classics.listSub': 'Curated daily at 06:15 · Powered by me/data/posts.json',
 
@@ -608,7 +608,7 @@
       'life.classics.badge': '🏮 Chinese Classics · 每日国学与东方文脉',
       'life.classics.heroTitle': '东方文脉 · 中国传统文化',
       'life.classics.motto': '每天清晨 06:15，在 <em>易理、经典、经世与节气色</em> 中读懂东方智慧的底层操作系统。',
-      'life.classics.heroDesc': '围绕「易经八卦」「论语与先秦诸子」「管子·盐铁论经世史论」「二十四节气与传统中国色」四大脉络：逐字精读一段真实原典，还原历史语境与思想交锋，并连接现代认知、审美与生活实践。',
+      'life.classics.heroDesc': '围绕「易经八卦」「论语与先秦诸子」「管子·盐铁论经世史论」「为人处事心法」「二十四节气与传统中国色」五大脉络：逐字精读一段真实原典，还原历史语境与思想交锋，并连接现代认知、处世分寸、审美与生活实践。',
       'life.classics.listTitle': '全部国学与文脉篇目',
       'life.classics.listSub': '每日 06:15 自动精读 · 源自 me/data/posts.json',
 
