@@ -1,5 +1,161 @@
 [
   {
+    "id": "zpd-2026-12-29-pythagorean-comma-equal-temperament",
+    "category": "zpd",
+    "domain": "音乐声学 × 数学 × 感知心理学",
+    "difficulty": "L3",
+    "stage": "seedling",
+    "title": "为什么钢琴上永远调不出“绝对和谐”的纯律？——毕达哥拉斯音差与十二平均律的数学妥协",
+    "date": "2026-12-29",
+    "excerpt": "连续走 12 次纯五度永远不等于 7 个八度，因为 3¹² 是奇数而 2¹⁹ 是偶数。看朱载堉与十二平均律如何像模型量化一样，把“狼音”误差优雅地摊薄到人耳阈值之下。",
+    "markdown": "posts/zpd-2026-12-29-pythagorean-comma-equal-temperament.md",
+    "tags": [
+      "ZPD",
+      "音乐声学",
+      "数学",
+      "感知心理"
+    ],
+    "title_en": "Why Can't a Piano Be Perfectly Tuned? Pythagorean Comma & 12-Tone Equal Temperament",
+    "excerpt_en": "Twelve pure fifths never equal seven octaves because 3¹² is odd and 2¹⁹ is even. How 12-tone equal temperament spreads the Pythagorean comma like uniform quantization.",
+    "tags_en": [
+      "ZPD",
+      "Acoustics",
+      "Mathematics",
+      "Perception"
+    ],
+    "zpd_bridge": "从机器学习近似量化（Quantization）与 Pareto 权衡出发，理解 3¹² ≠ 2¹⁹ 的数论冲突与十二平均律革命"
+  },
+  {
+    "id": "zpd-2026-12-28-swiss-cheese-model-aviation-safety",
+    "category": "zpd",
+    "domain": "航空安全工程 × 组织心理学 × 系统韧性",
+    "difficulty": "L3",
+    "stage": "seedling",
+    "title": "为什么民航是人类最安全的复杂系统？——“瑞士奶酪模型”、无责复盘文化与纵深防御",
+    "date": "2026-12-28",
+    "excerpt": "民航安全的质变不靠“开除犯错的人”，而是承认人必犯错，用多层纵深防御错开显性失误与潜伏漏洞——这也正是构建 AI Agent 沙盒与护栏的核心哲学。",
+    "markdown": "posts/zpd-2026-12-28-swiss-cheese-model-aviation-safety.md",
+    "tags": [
+      "ZPD",
+      "安全工程",
+      "系统韧性",
+      "组织心理"
+    ],
+    "title_en": "Why Is Commercial Aviation So Safe? The Swiss Cheese Model & Blameless Learning",
+    "excerpt_en": "Aviation safety didn't come from punishing individual errors, but from layered defenses separating active failures from latent system conditions—the same philosophy behind AI agent sandboxes.",
+    "tags_en": [
+      "ZPD",
+      "Safety Engineering",
+      "Resilience",
+      "Systems"
+    ],
+    "zpd_bridge": "从 AI Agent 容器化沙盒护栏与评测（SkillsBench），理解 James Reason 的瑞士奶酪模型与“系统归因 vs. 个人追责”"
+  },
+  {
+    "id": "zpd-2026-12-27-cerebellum-forward-model-motor-learning",
+    "category": "zpd",
+    "domain": "认知神经科学 × 运动控制 × 计算大脑",
+    "difficulty": "L3",
+    "stage": "seedling",
+    "title": "羽毛球杀球只需 0.15 秒，大脑视觉延迟却要 0.2 秒：人类是怎么接住球的？——小脑前向模型与预测编码",
+    "date": "2026-12-27",
+    "excerpt": "等眼睛看清球再挥拍早就来不及了。大脑内置了生物版“投机解码”：小脑靠运动指令副本提前预测未来状态，再用迟到的感官预测误差在线校准。",
+    "markdown": "posts/zpd-2026-12-27-cerebellum-forward-model-motor-learning.md",
+    "tags": [
+      "ZPD",
+      "神经科学",
+      "运动控制",
+      "预测编码"
+    ],
+    "title_en": "How Do We Return a 150ms Smash With 200ms Neural Delay? Cerebellar Forward Models",
+    "excerpt_en": "Pure visual feedback is too slow for racket sports. The cerebellum runs biological speculative decoding—predicting body states via efference copy and learning from sensory prediction error.",
+    "tags_en": [
+      "ZPD",
+      "Neuroscience",
+      "Motor Control",
+      "Predictive Coding"
+    ],
+    "zpd_bridge": "从投机解码（SimSD：先草稿预测、再验证修正）出发，理解小脑的内部前向模型与感官预测误差学习"
+  },
+  {
+    "id": "zpd-2026-12-26-lorenz-chaos-predictability-horizon",
+    "category": "zpd",
+    "domain": "气象学 × 混沌理论 × 复杂系统",
+    "difficulty": "L3",
+    "stage": "seedling",
+    "title": "算力翻了亿万倍，为什么人类依然无法精准预报两周后的北京天气？——洛伦兹吸引子与可预报性视界",
+    "date": "2026-12-26",
+    "excerpt": "初值差万分之一就走向平行世界：最大李雅普诺夫指数与多尺度误差逆向级联把逐日预报锁在 ~14 天视界内，也启发了长程 Agent 评测为何必须看分布而非单条轨迹。",
+    "markdown": "posts/zpd-2026-12-26-lorenz-chaos-predictability-horizon.md",
+    "tags": [
+      "ZPD",
+      "气象学",
+      "混沌理论",
+      "复杂系统"
+    ],
+    "title_en": "Why Can't Supercomputers Forecast Weather Beyond Two Weeks? Lorenz Chaos & Predictability",
+    "excerpt_en": "Exponential error growth and upscale error cascades cap deterministic daily weather forecasting near ~14 days—mirroring trajectory divergence in long-horizon AI agents.",
+    "tags_en": [
+      "ZPD",
+      "Meteorology",
+      "Chaos Theory",
+      "Complex Systems"
+    ],
+    "zpd_bridge": "从长程 Agent 轨迹评测（SciTra）的误差累积与自回归发散，理解李雅普诺夫指数与 14 天大气可预报性上限"
+  },
+  {
+    "id": "zpd-2026-12-25-gale-shapley-matching-markets",
+    "category": "zpd",
+    "domain": "经济学 × 机制设计 × 算法博弈论",
+    "difficulty": "L3",
+    "stage": "seedling",
+    "title": "不靠价格竞拍，医学院匹配和择校系统如何做到“没有人想私下违约”？——盖尔-沙普利稳定匹配与机制设计",
+    "date": "2026-12-25",
+    "excerpt": "没有价格竞拍也能消灭私下毁约的“阻塞对”：7 页论文奠定的延迟接受算法，不仅拯救了美国住院医师市场，也揭示了提议方最优与激励相容的深层博弈。",
+    "markdown": "posts/zpd-2026-12-25-gale-shapley-matching-markets.md",
+    "tags": [
+      "ZPD",
+      "经济学",
+      "机制设计",
+      "博弈论"
+    ],
+    "title_en": "How Do Matching Markets Stay Stable Without Prices? Gale–Shapley & Mechanism Design",
+    "excerpt_en": "Eliminating blocking pairs without money: how the 7-page Gale–Shapley Deferred Acceptance algorithm guarantees stability and strategy-proofness for proposers.",
+    "tags_en": [
+      "ZPD",
+      "Economics",
+      "Mechanism Design",
+      "Game Theory"
+    ],
+    "zpd_bridge": "从多智能体资源调度（Multi-Agent Serving）的冲突消解，理解延迟接受算法（DA）与激励相容（Strategy-Proofness）"
+  },
+  {
+    "id": "zpd-2026-12-24-magnus-effect-racket-spin",
+    "category": "zpd",
+    "domain": "流体力学 × 物理 × 运动生物力学",
+    "difficulty": "L3",
+    "stage": "seedling",
+    "title": "为什么网球和乒乓球拉出强烈上旋后，会在空中“违背直觉”地突然下坠？——马格努斯效应与边界层分离",
+    "date": "2026-12-24",
+    "excerpt": "让上旋球急坠的并不只是简化版伯努利口诀，而是旋转导致的上下边界层分离点不对称与尾流偏转；网球表面的绒毛更是抑制“逆马格努斯反拐”的精妙工程设计。",
+    "markdown": "posts/zpd-2026-12-24-magnus-effect-racket-spin.md",
+    "tags": [
+      "ZPD",
+      "流体力学",
+      "物理",
+      "球拍运动"
+    ],
+    "title_en": "Why Do Topspin Shots Dive Sharply Mid-Air? Magnus Effect & Boundary-Layer Separation",
+    "excerpt_en": "Topspin dive comes from asymmetric boundary-layer separation and upward wake deflection—and tennis ball felt stabilizes turbulent flow to prevent chaotic reverse-Magnus flips.",
+    "tags_en": [
+      "ZPD",
+      "Fluid Dynamics",
+      "Physics",
+      "Racket Sports"
+    ],
+    "zpd_bridge": "从乒乓球弧圈与网球上旋的球场直觉，桥接到流体力学中的边界层分离、马格努斯升力与雷诺数临界跃迁"
+  },
+  {
     "id": "zpd-2026-12-23-speech-information-rate-39-bits",
     "category": "zpd",
     "domain": "语言学 × 信息论 × 听觉神经科学",
