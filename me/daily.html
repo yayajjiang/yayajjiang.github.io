@@ -73,9 +73,21 @@
         <div id="daily-hub-stats" class="zpd-stats-strip" aria-label="Daily Hub Stats"></div>
         <div class="daily-utility-bar">
           <button type="button" id="btn-serendipity" class="daily-util-btn">🎲 随缘重读一篇</button>
+          <button type="button" id="btn-canon-filter" class="daily-util-btn">⭐ 我的收藏 / 已读</button>
+          <button type="button" id="btn-graph-toggle" class="daily-util-btn">🕸️ 灵感星图</button>
           <button type="button" id="btn-export-journal" class="daily-util-btn">📒 导出我的感悟 (.md)</button>
           <a href="../rss.xml" target="_blank" rel="noopener" class="daily-util-btn">📡 RSS 订阅</a>
         </div>
+      </section>
+
+      <!-- Optional Interactive Knowledge Graph Canvas (Inspired by jzhao.xyz & Obsidian Graph) -->
+      <section id="daily-graph-panel" class="daily-graph-panel" style="display:none;" aria-label="Interactive Knowledge Graph">
+        <div class="daily-graph-head">
+          <span>🕸️ <strong>灵感星图 · Knowledge Graph</strong> — 按专题着色，共享标签自动连线；点击任意节点直达文章</span>
+          <button type="button" id="btn-graph-close" class="daily-sub-chip">收起</button>
+        </div>
+        <canvas id="daily-graph-canvas" class="daily-graph-canvas"></canvas>
+        <div id="daily-graph-tip" class="daily-graph-tip">悬停节点查看篇目，点击进入阅读</div>
       </section>
 
       <!-- Today's Morning Briefing Strip (Latest from each block) -->
@@ -119,11 +131,17 @@
         <div id="human-answers-grid" class="human-answers-grid"></div>
       </section>
 
-      <footer id="footer">
-        <span>© 2026 Yaya's Daily Space · ✦</span>
-        <div style="display:flex;gap:1rem;flex-wrap:wrap;">
-          <a href="../index.html" data-i18n="life.backAcademic">返回学术主页 🎓</a>
-          <a href="index.html" data-i18n="life.backOverview">← 返回 Life 总览</a>
+      <footer id="footer" class="daily-colophon-footer">
+        <div class="colophon-strip">
+          <span class="colophon-label">COLOPHON // 站点工艺</span>
+          <span>Pure Static HTML/CSS/JS · Zero DB · Synced to Obsidian Vault &amp; RSS · Typography: <em>Instrument Serif</em>, <em>Newsreader</em> &amp; <em>Noto Serif SC</em> · Slow Web, Ad-Free.</span>
+        </div>
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.8rem;width:100%;">
+          <span>© 2026 Yaya's Daily Space · ✦</span>
+          <div style="display:flex;gap:1rem;flex-wrap:wrap;">
+            <a href="../index.html" data-i18n="life.backAcademic">返回学术主页 🎓</a>
+            <a href="index.html" data-i18n="life.backOverview">← 返回 Life 总览</a>
+          </div>
         </div>
       </footer>
     </div>
@@ -139,6 +157,7 @@
         var activeBlock = 'all';
         var activeSub = 'all';
         var searchQuery = '';
+        var canonOnly = false;
 
         var BLOCKS = [
           { key: 'all', icon: '✦', zh: '全部每日', en: 'All Daily', time: '05:00–07:00', page: 'daily.html' },
@@ -325,7 +344,15 @@
           }
 
           var q = searchQuery.trim().toLowerCase();
+          var journalStore = {};
+          var likedList = [];
+          try { journalStore = JSON.parse(localStorage.getItem('yaya-daily-journal') || '{}'); } catch (_) {}
+          try { likedList = JSON.parse(localStorage.getItem('life_liked_posts') || '[]'); } catch (_) {}
           var filtered = allDailyPosts.filter(function(p) {
+            if (canonOnly) {
+              var isSaved = Boolean((journalStore[p.id] && (journalStore[p.id].read || (journalStore[p.id].note || '').trim())) || likedList.indexOf(p.id) !== -1);
+              if (!isSaved) return false;
+            }
             if (activeBlock !== 'all' && p.category !== activeBlock) return false;
             if (activeSub !== 'all' && p.pillar !== activeSub) return false;
             if (!q) return true;
@@ -374,6 +401,122 @@
             searchEl.addEventListener('input', function(e) {
               searchQuery = e.target.value || '';
               renderFeed();
+            });
+          }
+
+          // Personal Canon (Liked / Read / Noted) filter toggle
+          var canonBtn = document.getElementById('btn-canon-filter');
+          if (canonBtn) {
+            canonBtn.addEventListener('click', function() {
+              canonOnly = !canonOnly;
+              canonBtn.classList.toggle('active', canonOnly);
+              renderFeed();
+            });
+          }
+
+          // Interactive Knowledge Graph toggle & Canvas renderer
+          var graphPanel = document.getElementById('daily-graph-panel');
+          var graphToggle = document.getElementById('btn-graph-toggle');
+          var graphClose = document.getElementById('btn-graph-close');
+          var graphMounted = false;
+          function mountKnowledgeGraph() {
+            var canvas = document.getElementById('daily-graph-canvas');
+            var tipEl = document.getElementById('daily-graph-tip');
+            if (!canvas || !canvas.getContext || !allDailyPosts.length) return;
+            var ctx = canvas.getContext('2d');
+            var dpr = Math.min(window.devicePixelRatio || 1, 2);
+            var w = Math.max(300, canvas.getBoundingClientRect().width || 860);
+            var h = 290;
+            canvas.width = Math.floor(w * dpr);
+            canvas.height = Math.floor(h * dpr);
+            ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+            var colorMap = {
+              picks: '#9e4766', meaning: '#7a5486', aesthetics: '#b85d3b',
+              classics: '#2f5c56', wellness: '#3f7a52', wealth: '#a87c2e',
+              lifehacks: '#c46c48', zpd: '#2d4b8e', weekly: '#4a5568'
+            };
+            var nodes = allDailyPosts.slice(0, 36).map(function(p, idx, arr) {
+              var ang = (idx / arr.length) * Math.PI * 2;
+              var rad = Math.min(w, h) * (0.28 + (idx % 3) * 0.08);
+              return {
+                post: p,
+                x: w * 0.5 + Math.cos(ang) * rad * 1.45,
+                y: h * 0.5 + Math.sin(ang) * rad * 0.85,
+                r: 7.5,
+                color: colorMap[p.category] || '#2d4b8e',
+                tags: (p.tags || []).map(function(t) { return String(t).toLowerCase(); })
+              };
+            });
+            var edges = [];
+            for (var i = 0; i < nodes.length; i++) {
+              for (var j = i + 1; j < nodes.length; j++) {
+                var shared = nodes[i].tags.some(function(t) { return nodes[j].tags.indexOf(t) !== -1; });
+                if (shared || nodes[i].post.category === nodes[j].post.category) {
+                  edges.push([i, j, shared ? 0.32 : 0.12]);
+                }
+              }
+            }
+            var hovered = -1;
+            function drawGraph() {
+              ctx.clearRect(0, 0, w, h);
+              var isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+              edges.forEach(function(e) {
+                var a = nodes[e[0]], b = nodes[e[1]];
+                ctx.beginPath();
+                ctx.strokeStyle = isDark ? ('rgba(242,239,233,' + e[2] + ')') : ('rgba(23,22,20,' + e[2] + ')');
+                ctx.lineWidth = (hovered === e[0] || hovered === e[1]) ? 1.6 : 0.9;
+                ctx.moveTo(a.x, a.y);
+                ctx.lineTo(b.x, b.y);
+                ctx.stroke();
+              });
+              nodes.forEach(function(n, idx) {
+                ctx.beginPath();
+                ctx.fillStyle = n.color;
+                ctx.arc(n.x, n.y, hovered === idx ? 10.5 : n.r, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.strokeStyle = isDark ? 'rgba(255,255,255,0.45)' : 'rgba(255,255,255,0.9)';
+                ctx.lineWidth = 1.6;
+                ctx.stroke();
+              });
+            }
+            if (!graphMounted) {
+              graphMounted = true;
+              canvas.addEventListener('mousemove', function(e) {
+                var r = canvas.getBoundingClientRect();
+                var mx = e.clientX - r.left, my = e.clientY - r.top;
+                hovered = -1;
+                for (var i = 0; i < nodes.length; i++) {
+                  if (Math.hypot(mx - nodes[i].x, my - nodes[i].y) <= 14) { hovered = i; break; }
+                }
+                canvas.style.cursor = hovered >= 0 ? 'pointer' : 'default';
+                if (tipEl) {
+                  tipEl.textContent = hovered >= 0
+                    ? (pickField(nodes[hovered].post, 'title') + '  → 点击阅读')
+                    : '悬停节点查看篇目，点击进入阅读';
+                }
+                drawGraph();
+              });
+              canvas.addEventListener('click', function() {
+                if (hovered >= 0) {
+                  window.location.href = 'article-detail.html?id=' + encodeURIComponent(nodes[hovered].post.id);
+                }
+              });
+            }
+            drawGraph();
+          }
+          if (graphToggle && graphPanel) {
+            graphToggle.addEventListener('click', function() {
+              var show = graphPanel.style.display === 'none';
+              graphPanel.style.display = show ? '' : 'none';
+              graphToggle.classList.toggle('active', show);
+              if (show) setTimeout(mountKnowledgeGraph, 20);
+            });
+          }
+          if (graphClose && graphPanel) {
+            graphClose.addEventListener('click', function() {
+              graphPanel.style.display = 'none';
+              if (graphToggle) graphToggle.classList.remove('active');
             });
           }
 

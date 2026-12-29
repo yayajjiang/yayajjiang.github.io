@@ -4589,3 +4589,132 @@ body.daily-hub-page[data-theme="dark"] {
   color: var(--life-text-muted);
   margin-top: auto;
 }
+
+.daily-util-btn.active {
+  background: var(--life-gradient);
+  color: #ffffff !important;
+  border-color: transparent;
+}
+
+/* Interactive Knowledge Graph Panel */
+.daily-graph-panel {
+  margin: 0 0 1.25rem;
+  padding: 1rem 1.15rem;
+  border-radius: 20px;
+  background: var(--life-glass);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--life-glass-border);
+  box-shadow: var(--life-shadow);
+}
+
+.daily-graph-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: 0.82rem;
+  color: var(--life-text-secondary);
+  margin-bottom: 0.5rem;
+}
+
+.daily-graph-canvas {
+  width: 100%;
+  height: 290px;
+  display: block;
+  border-radius: 14px;
+  background: var(--life-glass-strong);
+  border: 1px solid var(--life-pill-border);
+}
+
+.daily-graph-tip {
+  margin-top: 0.45rem;
+  font-family: 'Newsreader', 'Noto Serif SC', Georgia, serif;
+  font-size: 0.84rem;
+  color: var(--life-text-muted);
+}
+
+/* Connected Ideas / Related Cross-Domain Links (article-detail.html) */
+.related-ideas-box {
+  margin: 1.5rem 0 1.2rem;
+  padding: 1.1rem 1.25rem;
+  border-radius: 18px;
+  background: var(--life-glass);
+  border: 1px solid var(--life-pill-border);
+}
+
+.related-head {
+  font-family: 'JetBrains Mono', 'Noto Sans SC', monospace;
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--life-text-muted);
+  margin-bottom: 0.75rem;
+}
+
+.related-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.7rem;
+}
+
+.related-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.42rem;
+  padding: 0.8rem 0.9rem;
+  border-radius: 14px;
+  background: var(--life-glass-strong);
+  border: 1px solid var(--life-pill-border);
+  color: var(--life-text) !important;
+  transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.related-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--life-accent-1);
+}
+
+.related-title {
+  font-family: 'Newsreader', 'Noto Serif SC', Georgia, serif;
+  font-size: 0.88rem;
+  font-weight: 600;
+  line-height: 1.42;
+  color: var(--life-text);
+}
+
+/* Colophon Strip */
+.daily-colophon-footer {
+  flex-direction: column !important;
+  gap: 0.9rem !important;
+}
+
+.colophon-strip {
+  width: 100%;
+  padding: 0.72rem 1rem;
+  border-radius: 14px;
+  background: var(--life-glass);
+  border: 1px solid var(--life-pill-border);
+  font-size: 0.76rem;
+  line-height: 1.6;
+  color: var(--life-text-muted);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  align-items: baseline;
+}
+
+.colophon-label {
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 0.69rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--life-accent-1);
+}
+
+@media (max-width: 720px) {
+  .related-grid {
+    grid-template-columns: 1fr;
+  }
+}

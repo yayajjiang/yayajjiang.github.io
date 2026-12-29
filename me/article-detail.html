@@ -135,6 +135,9 @@
             <div id="journal-status" class="journal-status"></div>
           </section>
 
+          <!-- Cross-Domain Connected Ideas (Digital Garden Backlinks / Related) -->
+          <section id="article-related-box" class="related-ideas-box" style="display:none;" aria-label="Connected Ideas"></section>
+
           <!-- Prev / Next Essay Navigation -->
           <nav id="article-prev-next" class="editorial-prev-next" aria-label="Adjacent Essays"></nav>
 
@@ -390,6 +393,48 @@
         } catch (_) {}
       }
 
+      async function renderRelatedIdeas(current) {
+        const host = document.getElementById('article-related-box');
+        if (!host || !current) return;
+        const posts = await DataLayer.loadAll();
+        const lang = SiteI18n.getLang('zh');
+        const isEn = lang === 'en';
+        const curTags = new Set((current.tags || []).concat(current.tags_en || []).map(function(t) { return String(t).toLowerCase(); }));
+        const curWords = String((current.domain || '') + ' ' + (current.concept || '')).toLowerCase();
+
+        const scored = (posts || [])
+          .filter(function(p) { return p && p.id !== current.id && p.markdown; })
+          .map(function(p) {
+            let score = 0;
+            const pTags = (p.tags || []).concat(p.tags_en || []).map(function(t) { return String(t).toLowerCase(); });
+            pTags.forEach(function(t) { if (curTags.has(t)) score += 3; });
+            if (p.category !== current.category) score += 1.5; // encourage cross-domain serendipity
+            if (p.pillar && p.pillar === current.pillar) score += 2;
+            if (curWords && p.domain && curWords.indexOf(String(p.domain).toLowerCase().slice(0, 4)) !== -1) score += 1.5;
+            return { post: p, score: score };
+          })
+          .sort(function(a, b) { return b.score - a.score; })
+          .slice(0, 3);
+
+        if (!scored.length) { host.style.display = 'none'; return; }
+        host.style.display = '';
+        host.innerHTML =
+          '<div class="related-head">' + (isEn ? '🕸️ Connected Ideas · Cross-Domain Links' : '🕸️ 跨界关联 · 延伸阅读连线') + '</div>' +
+          '<div class="related-grid">' +
+            scored.map(function(item) {
+              const p = item.post;
+              const cm = CATEGORY_META[p.category] || { icon: '✦', label: '文章', label_en: 'Essay', cls: 'cat-articles' };
+              const lbl = isEn ? (cm.label_en || cm.label) : cm.label;
+              return (
+                '<a class="related-card" href="article-detail.html?id=' + encodeURIComponent(p.id) + '">' +
+                  '<span class="post-cat-badge ' + cm.cls + '">' + cm.icon + ' ' + escapeHtml(lbl) + '</span>' +
+                  '<div class="related-title">' + escapeHtml(SiteI18n.pick(p, 'title', lang)) + '</div>' +
+                '</a>'
+              );
+            }).join('') +
+          '</div>';
+      }
+
       async function renderPrevNext(currentId) {
         const host = document.getElementById('article-prev-next');
         if (!host) return;
@@ -566,6 +611,7 @@
 
           buildTableOfContents();
           renderKaTeXIfAvailable();
+          renderRelatedIdeas(article);
           renderPrevNext(id);
         } else {
           document.getElementById('article-title').textContent = isEn ? 'Article not found' : '文章未找到';
