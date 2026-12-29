@@ -53,8 +53,11 @@ const CATEGORY_META = {
   articles: { label: '文章', label_en: 'Blog', icon: '✍️', cls: 'cat-articles' },
   zpd: { label: '认知边界', label_en: 'ZPD Daily', icon: '🧠', cls: 'cat-zpd' },
   aesthetics: { label: '每日美学', label_en: 'Aesthetics', icon: '✦', cls: 'cat-aesthetics' },
-  classics: { label: '东方文脉', label_en: 'Classics', icon: '🏮', cls: 'cat-classics' },
+  classics: { label: '温故知新', label_en: 'Timeless Classics', icon: '🏮', cls: 'cat-classics' },
   meaning: { label: 'AI与人的价值', label_en: 'Human Value', icon: '🕊️', cls: 'cat-meaning' },
+  wellness: { label: '身心与食养', label_en: 'Body & Mind', icon: '🌿', cls: 'cat-wellness' },
+  wealth: { label: '金融与自管', label_en: 'Finance & Self', icon: '🪙', cls: 'cat-wealth' },
+  lifehacks: { label: '生活小巧思', label_en: 'Life Craft', icon: '✨', cls: 'cat-lifehacks' },
   weekly: { label: '每周合辑', label_en: 'Weekly', icon: '🧭', cls: 'cat-weekly' },
   sports: { label: '运动', label_en: 'Sports', icon: '🏃‍♀️', cls: 'cat-sports' },
   exploring: { label: '探索', label_en: 'Exploring', icon: '🧭', cls: 'cat-exploring' },
@@ -351,18 +354,41 @@ function createPostElement(post) {
     if (hasDetail) {
       titleHTML = `<a href="article-detail.html?id=${encodeURIComponent(post.id)}">${title}</a>`;
     }
-  } else if (post.category === 'aesthetics' || post.category === 'classics' || post.category === 'meaning' || post.category === 'weekly') {
-    postItem.dataset.pillar = post.pillar || (post.category === 'classics' ? 'yijing' : (post.category === 'meaning' ? 'existential' : (post.category === 'weekly' ? 'synthesis' : 'philosophy')));
+  } else if (['aesthetics', 'classics', 'meaning', 'wellness', 'wealth', 'lifehacks', 'weekly'].includes(post.category)) {
+    const defaultPillar = {
+      classics: 'yijing',
+      meaning: 'existential',
+      wellness: 'nutrition',
+      wealth: 'finance',
+      lifehacks: 'space',
+      weekly: 'synthesis',
+      aesthetics: 'philosophy'
+    }[post.category] || 'philosophy';
+    postItem.dataset.pillar = post.pillar || defaultPillar;
     postItem.dataset.domain = pickField(post, 'domain') || '';
     const concept = pickField(post, 'concept');
     const dom = pickField(post, 'domain');
     const metaParts = [];
-    const pillCls = post.category === 'classics'
-      ? 'cls-concept-pill'
-      : (post.category === 'meaning'
-          ? 'mng-concept-pill'
-          : (post.category === 'weekly' ? 'wk-concept-pill' : 'aes-concept-pill'));
-    const pillIcon = post.category === 'classics' ? '📜' : (post.category === 'meaning' ? '🕊️' : (post.category === 'weekly' ? '🧭' : '✦'));
+    const pillClsMap = {
+      classics: 'cls-concept-pill',
+      meaning: 'mng-concept-pill',
+      wellness: 'wl-concept-pill',
+      wealth: 'wf-concept-pill',
+      lifehacks: 'lh-concept-pill',
+      weekly: 'wk-concept-pill',
+      aesthetics: 'aes-concept-pill'
+    };
+    const pillIconMap = {
+      classics: '📜',
+      meaning: '🕊️',
+      wellness: '🌿',
+      wealth: '🪙',
+      lifehacks: '✨',
+      weekly: '🧭',
+      aesthetics: '✦'
+    };
+    const pillCls = pillClsMap[post.category] || 'aes-concept-pill';
+    const pillIcon = pillIconMap[post.category] || '✦';
     if (concept) metaParts.push(`<span class="${pillCls}">${pillIcon} ${escapeHtml(concept)}</span>`);
     if (dom) metaParts.push(`<span class="aes-domain-pill">${escapeHtml(dom)}</span>`);
     if (Array.isArray(post.palette) && post.palette.length > 0) {

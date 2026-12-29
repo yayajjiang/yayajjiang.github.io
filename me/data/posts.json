@@ -1,5 +1,116 @@
 [
   {
+    "id": "wellness-2026-12-29-protein-sleep-and-racket-recovery",
+    "category": "wellness",
+    "pillar": "nutrition",
+    "concept": "好好养自己 · 生理底层三角",
+    "concept_en": "Self-Care · The Biological Triad",
+    "domain": "营养食养 × 科学运动 × 睡眠修复",
+    "domain_en": "Nutrition × Racket Fitness × Sleep Recovery",
+    "palette": [
+      "#FAF8F4",
+      "#265938",
+      "#6B8F71",
+      "#D9A86C",
+      "#333633"
+    ],
+    "design_practice": "下一顿饭先改「进食顺序」（先蔬菜→再蛋白质→后主食），今晚睡前 30 分钟关掉冷白主灯并拉伸 5 分钟。",
+    "design_practice_en": "Keep the same meal but change the eating order (veggies → protein → carbs), and switch to warm light + 5 min stretching 30 minutes before bed.",
+    "stage": "seedling",
+    "title": "身心与食养 #01｜好好养自己的底层三角：为什么稳住血糖、睡前 90 分钟与蛋白质节奏，比拼命自律更管用？",
+    "date": "2026-12-29",
+    "excerpt": "拒绝消耗型自律：不节食也能稳住下午精力的进食顺序法则、球类运动后的蛋白质恢复节奏，以及让深睡眠翻倍的睡前 90 分钟体温开关。",
+    "markdown": "posts/wellness-2026-12-29-protein-sleep-and-racket-recovery.md",
+    "tags": [
+      "身心与食养",
+      "好好养自己",
+      "科学饮食",
+      "睡眠修复"
+    ],
+    "title_en": "Body & Mind #01 | The Biological Triad: Glucose Order, Protein Rhythm & 90-Min Sleep Wind-Down",
+    "excerpt_en": "Sustainable self-care over willpower burnout: meal sequencing for steady afternoon energy, protein recovery for racket sports, and a 90-minute thermal cue for deep sleep.",
+    "tags_en": [
+      "Wellness",
+      "Nutrition",
+      "Sleep",
+      "Self-Care"
+    ]
+  },
+  {
+    "id": "wealth-2026-12-29-compound-margin-of-safety-and-energy-budget",
+    "category": "wealth",
+    "pillar": "finance",
+    "concept": "复利与安全边际 · 人生资产表",
+    "concept_en": "Compounding & Margin of Safety",
+    "domain": "个人金融 × 自我管理 × 长期主义",
+    "domain_en": "Personal Finance × Self-Management × Long-Termism",
+    "palette": [
+      "#FAF7F0",
+      "#7C5817",
+      "#C9A86A",
+      "#2D4B8E",
+      "#24221F"
+    ],
+    "design_practice": "算出自己 6–12 个月基础生活费的「安心现金护城河」，并把今天待办划掉一半，只锁死 1 件最重要的深度任务。",
+    "design_practice_en": "Calculate your 6–12 month calm-cash runway, and cut today's to-do list in half to protect one deep-work priority.",
+    "stage": "seedling",
+    "title": "金融与自我管理 #01｜把人生当成一家公司来经营：复利、安全边际与「精力资产负债表」",
+    "date": "2026-12-29",
+    "excerpt": "金融思维与自我管理的底层完全相通：用现金护城河守住复利牌桌，用安全边际给日程留容错，学会区分持续生息的「资产」与暗中抽血的「负债」。",
+    "markdown": "posts/wealth-2026-12-29-compound-margin-of-safety-and-energy-budget.md",
+    "tags": [
+      "金融与自管",
+      "复利思维",
+      "安全边际",
+      "精力管理"
+    ],
+    "title_en": "Finance & Self #01 | Running Life Like a Great Company: Compounding, Margin of Safety & Energy Balance",
+    "excerpt_en": "Finance and self-management share one core logic: protect your runway to stay in the compounding game, build a margin of safety, and separate true assets from hidden energy liabilities.",
+    "tags_en": [
+      "Personal Finance",
+      "Compounding",
+      "Self-Management",
+      "Deep Work"
+    ]
+  },
+  {
+    "id": "lifehacks-2026-12-29-friction-design-and-three-micro-crafts",
+    "category": "lifehacks",
+    "pillar": "space",
+    "concept": "摩擦力设计 · 五个生活小巧思",
+    "concept_en": "Friction Design · Five Everyday Crafts",
+    "domain": "生活小巧思 × 空间动线 × 日常质感",
+    "domain_en": "Life Craft × Space Flow × Everyday Joy",
+    "palette": [
+      "#FAF6F0",
+      "#C46C48",
+      "#E3B79A",
+      "#5C6B57",
+      "#2B2623"
+    ],
+    "design_practice": "今晚挑一件立刻试用：日落后关掉冷白顶灯改开 2700K 暖光，或在随手放钥匙/耳机处摆一只小托盘。",
+    "design_practice_en": "Try one tonight: switch off harsh overhead white light for a warm 2700K lamp after sunset, or place a catch-all ceramic tray right where you drop your keys.",
+    "stage": "seedling",
+    "title": "生活小巧思 #01｜让日常质感翻倍的 5 个低成本巧思：从「2 分钟动线法则」到一盏 2700K 暖光",
+    "date": "2026-12-29",
+    "excerpt": "好生活不必昂贵：顺着懒惰做收纳的 2 分钟动线盘、30 元换酒店氛围的 2700K 暖光、手机拍照下拉曝光 -0.3、常驻运动胶囊包与温柔有边界的拒绝话术。",
+    "markdown": "posts/lifehacks-2026-12-29-friction-design-and-three-micro-crafts.md",
+    "tags": [
+      "生活小巧思",
+      "收纳动线",
+      "拍照技巧",
+      "日常幸福感"
+    ],
+    "title_en": "Life Craft #01 | Five Low-Cost Everyday Hacks: From the 2-Minute Flow Tray to 2700K Warm Light",
+    "excerpt_en": "Better daily texture doesn't require spending big: friction-free catch-all trays, warm 2700K evening light, -0.3 exposure mobile photography, ready-to-go sports kits, and kind boundaries.",
+    "tags_en": [
+      "Life Hacks",
+      "Everyday Craft",
+      "Photography",
+      "Minimalism"
+    ]
+  },
+  {
     "id": "meaning-2026-12-29-human-value-in-the-age-of-ai",
     "category": "meaning",
     "pillar": "existential",
@@ -54,18 +165,18 @@
     "design_practice": "处世不是圆滑讨好，而是「和而不同、先予后取、以直报怨、躬自厚而薄责于人」——内心有定见，外在有分寸。",
     "design_practice_en": "True interpersonal craft is not flattery—it is harmony without conformity, giving value before taking, meeting unfairness with principled clarity, and holding oneself accountable first.",
     "stage": "evergreen",
-    "title": "东方文脉 #02｜中国传统文化的「为人处事」总览：从《论语》《管子》到《周易》的十则处世心法",
+    "title": "温故知新 #02｜中国传统文化的「为人处事」总览：从《论语》《管子》到《周易》的十则处世心法",
     "date": "2026-12-29",
     "excerpt": "拒绝油腻世故：从「和而不同」「知予之为取」「谦卦六爻皆吉」到「以直报怨」，系统梳理待人分寸、合作共赢、沟通冲突、识人边界与修己定力五大维度的经典智慧。",
     "markdown": "posts/classics-2026-12-29-eastern-wisdom-of-interpersonal-craft.md",
     "tags": [
-      "东方文脉",
+      "温故知新",
       "为人处事",
       "论语",
       "管子",
       "周易"
     ],
-    "title_en": "Chinese Classics #02 | Interpersonal Craft in Chinese Classics: Ten Timeless Principles",
+    "title_en": "Timeless Classics #02 | Interpersonal Craft in Chinese Classics: Ten Timeless Principles",
     "excerpt_en": "Beyond cynicism or flattery: ten practical interpersonal principles distilled from the Analects, Guanzi, I Ching, and Caigentan—covering boundaries, collaboration, conflict, and discernment.",
     "tags_en": [
       "Chinese Classics",
@@ -93,17 +204,17 @@
     "design_practice": "「至日闭关，安静以养微阳」：面对一个刚萌芽的新想法或新习惯，先给它留出不受外界喧嚣打扰的静养窗口，不急于求成，也不急于用成熟标准否定它。",
     "design_practice_en": "Protect fragile beginnings in quietness ('closing the passes at solstice'): give a newly sparked idea or habit an uninterrupted incubation window before judging it by mature standards.",
     "stage": "seedling",
-    "title": "东方文脉 #01｜《易经·复卦（䷗）》与冬至节气色：为什么古人在最黑的冬天，看见「一阳来复」？",
+    "title": "温故知新 #01｜《易经·复卦（䷗）》与冬至节气色：为什么古人在最黑的冬天，看见「一阳来复」？",
     "date": "2026-12-29",
     "excerpt": "上坤下震、五阴压一阳：拆解冬至对应的「地雷复卦」为何讲究“至日闭关、静养微阳”，并从玄青、黛绿、梅染与素缣四色中读懂中国传统冬色的克制生机。",
     "markdown": "posts/classics-2026-12-29-yijing-fu-hexagram-and-winter-solstice-colors.md",
     "tags": [
-      "东方文脉",
+      "温故知新",
       "易经八卦",
       "二十四节气",
       "传统中国色"
     ],
-    "title_en": "Chinese Classics #01 | I Ching Hexagram Fu (䷗) & Winter Solstice Colors",
+    "title_en": "Timeless Classics #01 | I Ching Hexagram Fu (䷗) & Winter Solstice Colors",
     "excerpt_en": "Five yin lines above one rising yang line: why the I Ching's Return hexagram counsels stillness at the winter solstice, and how traditional winter colors mirror that quiet spark.",
     "tags_en": [
       "Chinese Classics",

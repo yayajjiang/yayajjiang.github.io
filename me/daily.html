@@ -59,15 +59,15 @@
       <!-- Editorial Masthead -->
       <section class="life-hero-card daily-hub-masthead">
         <div class="editorial-masthead-top">
-          <div class="life-badge daily-hub-badge" data-i18n="life.dailyHub.badge">✦ Daily Space · Work &amp; Life 之外的第三空间</div>
-          <span class="editorial-issue-stamp">05:00 – 06:30 CST // DAILY CADENCE</span>
+          <div class="life-badge daily-hub-badge" data-i18n="life.dailyHub.badge">✦ Daily Space · 好好养自己的第三空间</div>
+          <span class="editorial-issue-stamp">05:00 – 07:00 CST // DAILY CADENCE</span>
         </div>
-        <h1 class="life-hero-title editorial-serif-display" data-i18n="life.dailyHub.heroTitle">每日更新 · 认知、美学、文脉与人的价值</h1>
+        <h1 class="life-hero-title editorial-serif-display" data-i18n="life.dailyHub.heroTitle">每日更新 · 好好养自己与自我成长</h1>
         <p class="art-motto" data-i18n-html="life.dailyHub.motto">
-          在 <em>效率与算法加速</em> 的时代，每天留出十五分钟，练习思考、审美、处世与追问意义。
+          在 <em>算法加速</em> 的时代，每天清晨留出十五分钟：滋养头脑、身体、审美、钱包与心性。
         </p>
         <p class="life-hero-desc" data-i18n="life.dailyHub.heroDesc">
-          把每天清晨自动更新的四大长期专栏汇集在一处：跨学科认知边界（ZPD）、每日美学胶囊、东方文脉与为人处事，以及面向 AI 时代的「人生意义与人的价值」探讨。你可以按时间线通读，也可以随时切换分块精读。
+          汇集七大每日清晨自动更新专栏：认知边界 ZPD、每日美学、温故知新（国学与处世）、AI 与人的价值、身心与食养、金融与自我管理、生活小巧思，以及周日思维合辑。按心情挑着看，同步沉淀到 Obsidian 知识库。
         </p>
 
         <div id="daily-hub-stats" class="zpd-stats-strip" aria-label="Daily Hub Stats"></div>
@@ -134,19 +134,22 @@
     <script src="blog.js"></script>
     <script>
       (function initDailyHub() {
-        var DAILY_CATEGORIES = ['meaning', 'aesthetics', 'classics', 'zpd', 'weekly'];
+        var DAILY_CATEGORIES = ['meaning', 'aesthetics', 'classics', 'wellness', 'wealth', 'lifehacks', 'zpd', 'weekly'];
         var allDailyPosts = [];
         var activeBlock = 'all';
         var activeSub = 'all';
         var searchQuery = '';
 
         var BLOCKS = [
-          { key: 'all', icon: '✦', zh: '全部每日', en: 'All Daily', time: '05:00–06:30', page: 'daily.html' },
-          { key: 'meaning', icon: '🕊️', zh: 'AI 与人的价值', en: 'Human Value & AI', time: '06:30', page: 'daily.html#meaning' },
+          { key: 'all', icon: '✦', zh: '全部每日', en: 'All Daily', time: '05:00–07:00', page: 'daily.html' },
+          { key: 'meaning', icon: '🕊️', zh: 'AI 与人的价值', en: 'Human Value & AI', time: '06:20', page: 'daily.html#meaning' },
           { key: 'aesthetics', icon: '◈', zh: '每日美学', en: 'Daily Aesthetics', time: '06:00', page: 'aesthetics.html' },
-          { key: 'classics', icon: '🏮', zh: '东方文脉与处世', en: 'Classics & Conduct', time: '06:15', page: 'classics.html' },
+          { key: 'classics', icon: '🏮', zh: '温故知新', en: 'Timeless Classics', time: '06:10', page: 'classics.html' },
+          { key: 'wellness', icon: '🌿', zh: '身心与食养', en: 'Body & Mind', time: '06:30', page: 'daily.html#wellness' },
+          { key: 'wealth', icon: '🪙', zh: '金融与自我管理', en: 'Finance & Self', time: '06:40', page: 'daily.html#wealth' },
+          { key: 'lifehacks', icon: '✨', zh: '生活小巧思', en: 'Life Craft', time: '06:50', page: 'daily.html#lifehacks' },
           { key: 'zpd', icon: '🧠', zh: '认知边界 ZPD', en: 'ZPD Frontier', time: '05:00', page: 'zpd.html' },
-          { key: 'weekly', icon: '🧭', zh: '每周思维合辑', en: 'Weekly Synthesis', time: 'Sun 07:00', page: 'daily.html#weekly' }
+          { key: 'weekly', icon: '🧭', zh: '每周合辑', en: 'Weekly Synthesis', time: 'Sun 07:05', page: 'daily.html#weekly' }
         ];
 
         var SUB_MAP = {
@@ -168,6 +171,23 @@
             { key: 'lunyu-zi', zh: '论语与诸子', en: 'Analects & Philosophers' },
             { key: 'statecraft', zh: '管子·盐铁论经世', en: 'Guanzi & Salt-Iron' },
             { key: 'solar-colors', zh: '节气与传统中国色', en: 'Solar Terms & Colors' }
+          ],
+          wellness: [
+            { key: 'nutrition', zh: '营养食养', en: 'Nutrition & Diet' },
+            { key: 'fitness', zh: '科学健身与体能', en: 'Fitness & Sports' },
+            { key: 'sleep-energy', zh: '睡眠与精力修复', en: 'Sleep & Energy' },
+            { key: 'mind-care', zh: '情绪稳态与养生', en: 'Emotional Care' }
+          ],
+          wealth: [
+            { key: 'finance', zh: '个人金融与投资', en: 'Personal Finance' },
+            { key: 'self-mgmt', zh: '自我管理与习惯', en: 'Self-Management' },
+            { key: 'economics', zh: '经济周期与决策', en: 'Economic Thinking' }
+          ],
+          lifehacks: [
+            { key: 'space', zh: '空间与收纳', en: 'Space & Tidying' },
+            { key: 'style-photo', zh: '穿搭与拍照巧思', en: 'Style & Photo' },
+            { key: 'workflow', zh: '效率与工具捷径', en: 'Workflow Hacks' },
+            { key: 'rituals', zh: '低成本幸福感', en: 'Small Joys' }
           ]
         };
 
@@ -190,7 +210,7 @@
           var todayCount = allDailyPosts.filter(function(p) { return p.date === latestDate; }).length;
           el.innerHTML =
             '<span class="globe-stat-pill">✦ ' + allDailyPosts.length + ' ' + (isEn ? 'Total Daily Issues' : '篇每日沉淀') + '</span>' +
-            '<span class="globe-stat-pill">◈ 4 ' + (isEn ? 'Curated Pillars' : '大每日分块') + '</span>' +
+            '<span class="globe-stat-pill">◈ 7 ' + (isEn ? 'Daily Pillars' : '大每日专题') + '</span>' +
             '<span class="globe-stat-pill">☀️ ' + (isEn ? 'Latest ' : '最新 ') + escapeHtml(latestDate) + ' (' + todayCount + (isEn ? ' posts' : ' 篇') + ')</span>';
         }
 
@@ -198,7 +218,7 @@
           var host = document.getElementById('daily-briefing-strip');
           if (!host) return;
           var isEn = getLang() === 'en';
-          var cards = BLOCKS.slice(1, 5).map(function(b) {
+          var cards = BLOCKS.slice(1, 8).map(function(b) {
             var posts = allDailyPosts.filter(function(p) { return p.category === b.key; });
             var latest = posts[0];
             var isSelected = activeBlock === b.key;

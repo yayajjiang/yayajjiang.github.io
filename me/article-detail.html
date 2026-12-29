@@ -480,12 +480,10 @@
             const domLabel = SiteI18n.pick(article, 'domain', lang);
             const conceptLabel = SiteI18n.pick(article, 'concept', lang);
             if (conceptLabel) {
-              const cCls = article.category === 'classics'
-                ? 'cls-concept-pill'
-                : (article.category === 'meaning' ? 'mng-concept-pill' : 'aes-concept-pill');
-              const cIcon = article.category === 'classics'
-                ? '📜 '
-                : (article.category === 'meaning' ? '🕊️ ' : '✦ ');
+              const clsMap = { classics: 'cls-concept-pill', meaning: 'mng-concept-pill', wellness: 'wl-concept-pill', wealth: 'wf-concept-pill', lifehacks: 'lh-concept-pill', weekly: 'wk-concept-pill' };
+              const iconMap = { classics: '📜 ', meaning: '🕊️ ', wellness: '🌿 ', wealth: '🪙 ', lifehacks: '✨ ', weekly: '🧭 ' };
+              const cCls = clsMap[article.category] || 'aes-concept-pill';
+              const cIcon = iconMap[article.category] || '✦ ';
               html += '<span class="' + cCls + '">' + cIcon + escapeHtml(conceptLabel) + '</span>';
             }
             if (domLabel) html += '<span class="editorial-domain-pill">' + escapeHtml(domLabel) + '</span>';
@@ -517,11 +515,15 @@
               bridgeEl.innerHTML = '<strong>🌉 ' + (isEn ? 'Mental Model Bridge: ' : '认知桥梁：') + '</strong>' + escapeHtml(article.zpd_bridge);
             } else if (practiceText) {
               bridgeEl.style.display = '';
-              const label = article.category === 'classics'
-                ? (isEn ? '🏮 Modern Resonance · Takeaway: ' : '🏮 古今对照 · 今日思辨：')
-                : (article.category === 'meaning'
-                    ? (isEn ? '🕊️ Human Question · Reflection: ' : '🕊️ 人的价值 · 今日追问：')
-                    : (isEn ? '✦ Applied Eye · Practice: ' : '审美迁移 · 今日练习：'));
+              const labelMap = {
+                classics: isEn ? '🏮 Timeless Resonance · Takeaway: ' : '🏮 温故知新 · 今日思辨：',
+                meaning: isEn ? '🕊️ Human Question · Reflection: ' : '🕊️ 人的价值 · 今日追问：',
+                wellness: isEn ? '🌿 Self-Care · Action Today: ' : '🌿 好好养自己 · 今日行动：',
+                wealth: isEn ? '🪙 Wealth & Self · Principle: ' : '🪙 金融与自管 · 今日原则：',
+                lifehacks: isEn ? '✨ Life Craft · Try Today: ' : '✨ 生活小巧思 · 今日即用：',
+                weekly: isEn ? '🧭 Weekly Synthesis · Focus: ' : '🧭 本周连线 · 下周实验：'
+              };
+              const label = labelMap[article.category] || (isEn ? '✦ Applied Eye · Practice: ' : '✦ 审美迁移 · 今日练习：');
               bridgeEl.innerHTML = '<strong>' + label + '</strong>' + escapeHtml(practiceText);
             } else {
               bridgeEl.style.display = 'none';

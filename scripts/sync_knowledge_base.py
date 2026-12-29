@@ -35,24 +35,45 @@ CATEGORY_VAULT_MAP = {
         "web_path": "/me/aesthetics.html",
     },
     "classics": {
-        "dir": "东方文脉",
-        "moc": "00-MOC-东方文脉总览.md",
-        "title": "东方文脉与为人处事总览 · Chinese Classics MOC",
-        "desc": "每天 06:15（北京时间）围绕易经八卦、论语诸子、管子与盐铁论经世、为人处事心法、二十四节气中国色自动精读，并同步发布至 `/me/daily.html#classics`。",
+        "dir": "温故知新",
+        "moc": "00-MOC-温故知新总览.md",
+        "title": "温故知新 · 国学与处世总览 · Timeless Classics MOC",
+        "desc": "每天 06:10（北京时间）围绕易经八卦、论语诸子、管子与盐铁论经世、为人处事心法、二十四节气中国色自动精读，并同步发布至 `/me/daily.html#classics`。",
         "web_path": "/me/classics.html",
     },
     "meaning": {
         "dir": "AI与人的价值",
         "moc": "00-MOC-AI与人的价值总览.md",
         "title": "AI 与人的价值总览 · Human Value & Meaning MOC",
-        "desc": "每天 06:30（北京时间）围绕存在意义、人的主体性、爱与关系、具身在场探讨 AI 时代的人类不可替代价值，并同步发布至 `/me/daily.html#meaning`。",
+        "desc": "每天 06:20（北京时间）围绕存在意义、人的主体性、爱与关系、具身在场探讨 AI 时代的人类不可替代价值，并同步发布至 `/me/daily.html#meaning`。",
         "web_path": "/me/daily.html#meaning",
+    },
+    "wellness": {
+        "dir": "身心与食养",
+        "moc": "00-MOC-身心与食养总览.md",
+        "title": "身心与食养 · 好好养自己总览 · Body & Mind MOC",
+        "desc": "每天 06:30（北京时间）围绕营养食养、科学健身与球类体能、睡眠精力修复、情绪稳态自动沉淀，并同步发布至 `/me/daily.html#wellness`。",
+        "web_path": "/me/daily.html#wellness",
+    },
+    "wealth": {
+        "dir": "金融与自我管理",
+        "moc": "00-MOC-金融与自我管理总览.md",
+        "title": "金融与自我管理总览 · Finance & Self MOC",
+        "desc": "每天 06:40（北京时间）围绕个人金融、复利与安全边际、经济周期、深度工作与习惯系统自动沉淀，并同步发布至 `/me/daily.html#wealth`。",
+        "web_path": "/me/daily.html#wealth",
+    },
+    "lifehacks": {
+        "dir": "生活小巧思",
+        "moc": "00-MOC-生活小巧思总览.md",
+        "title": "生活小巧思总览 · Everyday Life Craft MOC",
+        "desc": "每天 06:50（北京时间）围绕空间收纳动线、拍照与穿搭色彩、效率工具与低成本幸福感自动沉淀，并同步发布至 `/me/daily.html#lifehacks`。",
+        "web_path": "/me/daily.html#lifehacks",
     },
     "weekly": {
         "dir": "每周思维合辑",
         "moc": "00-MOC-每周思维合辑总览.md",
         "title": "每周思维连线合辑 · Weekly Synthesis MOC",
-        "desc": "每周日 07:00（北京时间）将一周的认知边界、美学、东方文脉与人的价值串联为跨学科思维地图，并同步发布至 `/me/daily.html#weekly`。",
+        "desc": "每周日 07:05（北京时间）将一周的认知边界、美学、温故知新、人的价值与好好养自己串联为跨学科思维地图，并同步发布至 `/me/daily.html#weekly`。",
         "web_path": "/me/daily.html#weekly",
     },
 }
@@ -189,10 +210,13 @@ def sync_obsidian(posts: list[dict]) -> dict[str, int]:
         "| --- | --- | --- | --- |",
         f"| `05:00` | 🧠 认知边界 ZPD | [[ZPD-认知边界/00-MOC-认知边界总览\\|认知边界总览]] | {zpd_count} 篇 |",
         "| `05:15` | 💡 Prompt 百宝箱 | `Prompt-百宝箱/` | 持续更新 |",
-        f"| `06:00` | ✦ 每日美学 | [[每日美学/00-MOC-每日美学总览\\|每日美学总览]] | {counts.get('aesthetics', 0)} 篇 |",
-        f"| `06:15` | 🏮 东方文脉与处世 | [[东方文脉/00-MOC-东方文脉总览\\|东方文脉总览]] | {counts.get('classics', 0)} 篇 |",
-        f"| `06:30` | 🕊️ AI 与人的价值 | [[AI与人的价值/00-MOC-AI与人的价值总览\\|AI 与人的价值总览]] | {counts.get('meaning', 0)} 篇 |",
-        f"| `周日 07:00` | 🧭 每周思维合辑 | [[每周思维合辑/00-MOC-每周思维合辑总览\\|每周思维合辑总览]] | {counts.get('weekly', 0)} 篇 |",
+        f"| `06:00` | ◈ 每日美学 | [[每日美学/00-MOC-每日美学总览\\|每日美学总览]] | {counts.get('aesthetics', 0)} 篇 |",
+        f"| `06:10` | 🏮 温故知新 | [[温故知新/00-MOC-温故知新总览\\|温故知新总览]] | {counts.get('classics', 0)} 篇 |",
+        f"| `06:20` | 🕊️ AI 与人的价值 | [[AI与人的价值/00-MOC-AI与人的价值总览\\|AI 与人的价值总览]] | {counts.get('meaning', 0)} 篇 |",
+        f"| `06:30` | 🌿 身心与食养 | [[身心与食养/00-MOC-身心与食养总览\\|身心与食养总览]] | {counts.get('wellness', 0)} 篇 |",
+        f"| `06:40` | 🪙 金融与自我管理 | [[金融与自我管理/00-MOC-金融与自我管理总览\\|金融与自我管理总览]] | {counts.get('wealth', 0)} 篇 |",
+        f"| `06:50` | ✨ 生活小巧思 | [[生活小巧思/00-MOC-生活小巧思总览\\|生活小巧思总览]] | {counts.get('lifehacks', 0)} 篇 |",
+        f"| `周日 07:05` | 🧭 每周思维合辑 | [[每周思维合辑/00-MOC-每周思维合辑总览\\|每周思维合辑总览]] | {counts.get('weekly', 0)} 篇 |",
         "",
         "## 使用方式",
         "- 每日文章由自动化脚本同步写入对应文件夹，并自动更新各模块的 `00-MOC` 索引。",
@@ -220,7 +244,7 @@ def generate_rss(posts: list[dict]) -> int:
         p
         for p in posts
         if p.get("markdown")
-        or p.get("category") in {"daily", "meaning", "aesthetics", "classics", "zpd", "weekly", "articles"}
+        or p.get("category") in {"daily", "meaning", "aesthetics", "classics", "wellness", "wealth", "lifehacks", "zpd", "weekly", "articles"}
     ]
     feed_posts.sort(key=lambda p: str(p.get("date", "")), reverse=True)
     now_rfc = email.utils.format_datetime(
