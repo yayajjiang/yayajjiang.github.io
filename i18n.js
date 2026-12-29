@@ -243,6 +243,7 @@
       'life.zpd.heroDesc': 'Guided by Vygotsky\'s Zone of Proximal Development: GhostBot writes one cross-disciplinary essay every day at 05:00 with verified sources, Socratic prompts, and 3 concrete checks—synced from Obsidian.',
       'life.zpd.listTitle': 'All ZPD Essays',
       'life.zpd.listSub': 'Auto-synced from Obsidian · Public essay & checks only',
+      'life.zpd.inspiredBy': '✨ Methodology & Inspiration (WeChat Article) ↗',
 
       'life.prompts.title': "Useful Prompts · Yaya's Life 🐣",
       'life.prompts.badge': '✨ Prompt Lab · Useful & Fun',
@@ -565,6 +566,7 @@
       'life.zpd.heroDesc': '结合维果茨基「最近发展区」理论，由 GhostBot 每天 05:00 主动探索一个跨学科陌生领域：借用已有心智模型做脚手架，配真实可核实来源、反问引导与 3 道非开放性原理检验题，并同步沉淀到 Obsidian 知识库。',
       'life.zpd.listTitle': '全部认知拓展篇目',
       'life.zpd.listSub': 'GhostBot × Obsidian 自动同步 · 仅公开正文与检验题',
+      'life.zpd.inspiredBy': '✨ 灵感与方法论来源（微信文章） ↗',
 
       'life.prompts.title': "好用 Prompt 专题 · Yaya's Life 🐣",
       'life.prompts.badge': '✨ Prompt Lab · 有趣又好用',
