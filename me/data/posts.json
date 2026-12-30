@@ -1,5 +1,31 @@
 [
   {
+    "id": "zpd-2026-12-30-space-syntax-least-angle-urban-movement",
+    "category": "zpd",
+    "domain": "建筑学 × 城市学 × 空间认知",
+    "difficulty": "L3",
+    "stage": "seedling",
+    "title": "为什么行人宁愿绕远路，也不愿多拐两个弯？——空间句法、对偶图与“自然移动”的城市密码",
+    "date": "2026-12-30",
+    "excerpt": "仅凭街道构型就能预测人群的“自然移动”，而商业吸引物只是乘数。翻转成对偶图后，整合度与穿行度分别对应接近中心性与介数中心性——实测显示行人往往偏爱少转弯而非纯米数最短路。",
+    "markdown": "posts/zpd-2026-12-30-space-syntax-least-angle-urban-movement.md",
+    "tags": [
+      "ZPD",
+      "空间句法",
+      "城市学",
+      "图论"
+    ],
+    "title_en": "Why Do Pedestrians Walk Farther Just to Make Fewer Turns? Space Syntax, Dual Graphs & Natural Movement",
+    "excerpt_en": "Street grid configuration predicts natural pedestrian movement before counting shops. On a dual axial graph, integration and choice mirror closeness and betweenness centrality—and empirical studies show walkers favor least directional change over pure metric distance.",
+    "tags_en": [
+      "ZPD",
+      "Space Syntax",
+      "Urbanism",
+      "Graph Theory"
+    ],
+    "zpd_bridge": "从图论对偶图、中心性指标（Closeness/Betweenness）与多智能体通信拓扑出发，理解空间句法的最少转角寻路与“自然移动”规律"
+  },
+  {
     "id": "picks-2026-12-29-daily-picks-01",
     "category": "picks",
     "pillar": "gallery",
@@ -557,6 +583,25 @@
     "tags_en": [
       "San Diego",
       "Sunset"
+    ]
+  },
+  {
+    "id": "friend-rosen-site",
+    "category": "links",
+    "stage": "evergreen",
+    "title": "Rosen的个人站",
+    "title_en": "Rosen的个人站",
+    "url": "https://r05en.lol",
+    "date": "2026-12-30",
+    "excerpt": "友链 · r05en.lol",
+    "excerpt_en": "Friend's personal site · r05en.lol",
+    "tags": [
+      "友链",
+      "个人网站"
+    ],
+    "tags_en": [
+      "Friends",
+      "Personal Site"
     ]
   },
   {
