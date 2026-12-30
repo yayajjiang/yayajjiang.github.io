@@ -586,6 +586,25 @@
     ]
   },
   {
+    "id": "friend-xinxiang-site",
+    "category": "links",
+    "stage": "evergreen",
+    "title": "Xinxiang",
+    "title_en": "Xinxiang",
+    "url": "https://pearyin.github.io/",
+    "date": "2026-12-30",
+    "excerpt": "友链 · pearyin.github.io",
+    "excerpt_en": "Friend's personal site · pearyin.github.io",
+    "tags": [
+      "友链",
+      "个人网站"
+    ],
+    "tags_en": [
+      "Friends",
+      "Personal Site"
+    ]
+  },
+  {
     "id": "friend-rosen-site",
     "category": "links",
     "stage": "evergreen",
